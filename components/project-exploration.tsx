@@ -20,6 +20,10 @@ const customRooms = {
   "bid-master": dynamic(() => import("./bid-room"), { loading: RoomLoading }),
   "voc-analyzer": dynamic(() => import("./voc-room"), { loading: RoomLoading }),
   "local-browser-agent": dynamic(() => import("./agent-room"), { loading: RoomLoading }),
+  "ga4-validator": dynamic(() => import("./ga4-room"), { loading: RoomLoading }),
+  "text-to-sql": dynamic(() => import("./sql-room"), { loading: RoomLoading }),
+  "instagram-insight": dynamic(() => import("./insta-room"), { loading: RoomLoading }),
+  "review-classifier": dynamic(() => import("./review-room"), { loading: RoomLoading }),
 };
 const museumPage = "https://hallwylskamuseet.se/en/visit-us/visit-at-your-own-pace/the-great-drawing-room/";
 const modernGallerySource = "https://sketchfab.com/3d-models/art-gallery-720b507d814740278c713d100def4c99";
@@ -69,8 +73,10 @@ function portfolioStory<const Id extends string>(id: Id, media: string) {
   };
 }
 
+// Same order as the walking route in modern-gallery-scene.tsx stops.
 const modernStories = [
   galleryStories[2],
+  portfolioStory("ga4-validator", "/project-media/ga4-validator.png"),
   {
     id: "local-browser-agent",
     name: "Local Browser Agent",
@@ -81,13 +87,19 @@ const modernStories = [
     media: "/project-media/local-browser-agent.png",
   },
   galleryStories[1],
+  portfolioStory("text-to-sql", "/project-media/text-to-sql-room.png"),
   galleryStories[0],
   galleryStories[3],
   portfolioStory("snap-p", "/project-media/snap-p.webp"),
-  portfolioStory("voc-analyzer", "/project-media/voc-collector.webp"),
   portfolioStory("exam-forge", "/project-media/exam-forge.webp"),
+  portfolioStory("review-classifier", "/project-media/review-classifier.png"),
+  portfolioStory("voc-analyzer", "/project-media/voc-collector.webp"),
+  portfolioStory("instagram-insight", "/project-media/instagram-insight.png"),
 ] as const;
 const modernGalleryImages = modernStories.map((story) => story.media);
+// User's pick (11-30): these hang in large frames, the rest in smaller ones.
+const featuredIds: string[] = ["byeoljari", "amazon-ads-agent", "voc-analyzer", "review-classifier"];
+const modernFeatured = modernStories.map((story) => featuredIds.includes(story.id));
 
 const rooms = {
   "amazon-ads-agent": { theme: "control", name: "데이터 관제실", action: "리포트 검증 체험" },
@@ -98,6 +110,10 @@ const rooms = {
   "snap-p": { theme: "control", name: "상품 콘텐츠 제작" },
   "voc-analyzer": { theme: "control", name: "상담 데이터 분석" },
   "exam-forge": { theme: "control", name: "수학 문항 제작" },
+  "review-classifier": { theme: "control", name: "리뷰 판독실" },
+  "ga4-validator": { theme: "control", name: "계측 점검실" },
+  "text-to-sql": { theme: "control", name: "데이터 질문 창구" },
+  "instagram-insight": { theme: "control", name: "댓글 분류대" },
 } as const;
 
 export function ProjectExploration({ scene = "modern" }: { scene?: "museum" | "modern" }) {
@@ -256,7 +272,7 @@ export function ProjectExploration({ scene = "modern" }: { scene?: "museum" | "m
           <div className={styles.galleryCanvas} data-ready={sceneReady} aria-hidden="true">
             {!reduced && (
               <SceneBoundary onError={() => setSceneFailed(true)}>
-                <ModernScene images={modernGalleryImages}
+                <ModernScene images={modernGalleryImages} featured={modernFeatured}
                   onOpen={openPreview} onReady={onSceneReady} exhibitRequest={exhibitRequest}
                   paused={scenePaused} onExhibit={setModernExhibit} startIndex={modernExhibit} />
               </SceneBoundary>

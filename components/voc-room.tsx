@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./voc-room.module.css";
 
 // Invented conversations. Summaries stand in for the LLM; categories come from fixed rules,
@@ -50,6 +50,11 @@ function classify(text: string) {
   return { category: "기타", word: "" };
 }
 const results = chats.map((chat) => classify(chat.lines.filter(([who]) => who === "고객").map(([, text]) => text).join(" ")));
+// Why rules: asked three times, an LLM names the same delivery chat three different ways,
+// so this month's 122 delivery chats split across three labels and no trend can be read.
+const llmLabels = ["배송 문의", "물류 관련", "출고 지연"];
+const monthTotal = 122;
+const llmSplit: [string, number][] = [["배송 문의", 47], ["물류 관련", 38], ["출고 지연", 37]];
 
 function Highlight({ text, word }: { text: string; word: string }) {
   if (!word || !text.includes(word)) return text;
@@ -60,6 +65,29 @@ function Highlight({ text, word }: { text: string; word: string }) {
 export default function VocRoom() {
   const [done, setDone] = useState(0);
   const [running, setRunning] = useState(false);
+  const [runs, setRuns] = useState<string[]>([]);
+  const [ruled, setRuled] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const ruleButton = useRef<HTMLButtonElement>(null);
+  const openButton = useRef<HTMLButtonElement>(null);
+  const appHeading = useRef<HTMLHeadingElement>(null);
+  const test = results[0];
+
+  useEffect(() => {
+    if (!opened) return;
+    appHeading.current?.focus({ preventScroll: true });
+    appHeading.current?.scrollIntoView({ block: "nearest" });
+  }, [opened]);
+
+  // Buttons disable or vanish after use, so hand focus to the next step's button.
+  function askLlm() {
+    setRuns([...runs, llmLabels[runs.length]]);
+    if (runs.length === 2) requestAnimationFrame(() => ruleButton.current?.focus());
+  }
+  function applyRules() {
+    setRuled(true);
+    requestAnimationFrame(() => openButton.current?.focus());
+  }
 
   useEffect(() => {
     if (!running) return;
@@ -79,19 +107,58 @@ export default function VocRoom() {
   return <div className={styles.room}>
     <header className={styles.toolbar}>
       <form method="dialog"><button type="submit" autoFocus>← 전시관으로 돌아가기</button></form>
-      <Link href="/projects/voc-analyzer" prefetch={false}>프로젝트 자세히 보기 ↗</Link>
+      <div className={styles.toolbarActions}>
+        {!opened && <button type="button" onClick={() => setOpened(true)}>바로 분석기 보기</button>}
+        <Link href="/projects/voc-analyzer" prefetch={false}>프로젝트 자세히 보기 ↗</Link>
+      </div>
     </header>
     <div className={styles.body}>
       <div className={styles.intro}>
         <p className={styles.roomName}>상담 분류실</p>
         <h1 id="project-preview-title">VOC Counseling Analyzer</h1>
-        <p><strong>요약은 LLM이, 분류는 고정된 규칙이</strong> 맡습니다. 같은 상담이 날마다 다른 분류로 바뀌면 통계를 낼 수 없기 때문입니다.</p>
+        {opened
+          ? <p><strong>요약은 LLM이, 분류는 고정된 규칙이</strong> 맡습니다. 같은 상담이 날마다 다른 분류로 바뀌면 통계를 낼 수 없기 때문입니다.</p>
+          : <p>상담 분류를 AI에게 통째로 맡기면 어떻게 될까요? <strong>같은 상담을 세 번 분류해 보세요.</strong></p>}
       </div>
 
-      <div className={styles.app}>
+      {!opened ? <section className={styles.test} aria-labelledby="test-title">
+        <h2 id="test-title">같은 상담, 세 번 분류하기</h2>
+        <article className={styles.testChat}>
+          <header><span>{chats[0].time} · {chats[0].customer}</span><small>개인정보 가림</small></header>
+          <ul className={styles.lines}>
+            {chats[0].lines.map(([who, text]) => <li key={text} data-who={who}><b>{who}</b> {who === "고객" ? <Highlight text={text} word={ruled ? test.word : ""} /> : text}</li>)}
+          </ul>
+        </article>
+        <div className={styles.testActions}>
+          <button type="button" className={styles.start} onClick={askLlm} disabled={runs.length === llmLabels.length}>
+            AI에게 분류 맡기기 ({runs.length}/{llmLabels.length})
+          </button>
+          {runs.length === llmLabels.length && <button ref={ruleButton} type="button" className={styles.start} data-kind="rule" onClick={applyRules} disabled={ruled}>
+            규칙으로 분류하기
+          </button>}
+        </div>
+        <ol className={styles.runs} aria-live="polite">
+          {runs.map((label, index) => <li key={label}>
+            <span>{index + 1}번째</span>
+            <span className={styles.tag} data-kind="llm">AI</span> <b data-off={ruled}>{label}</b>
+            {ruled && <>→ <span className={styles.tag} data-kind="rule">규칙</span> <b>{test.category}</b> <small>“{test.word}” 포함</small></>}
+          </li>)}
+        </ol>
+        {runs.length === llmLabels.length && <figure className={styles.month}>
+          <figcaption aria-live="polite">{ruled
+            ? `이번 달 배송 상담 ${monthTotal}건이 한 칸에 모입니다. 지난달과 비교할 수 있습니다.`
+            : `이번 달 배송 상담 ${monthTotal}건이 세 칸으로 쪼개져, 늘었는지 줄었는지 알 수 없습니다.`}</figcaption>
+          <ul data-ruled={ruled}>
+            {(ruled ? [[test.category, monthTotal] as [string, number]] : llmSplit).map(([label, count]) => <li key={label}>
+              <span>{label}</span><i style={{ width: `${count / monthTotal * 100}%` }} /><b>{count}건</b>
+            </li>)}
+          </ul>
+        </figure>}
+        {ruled && <button ref={openButton} type="button" className={styles.start} onClick={() => setOpened(true)}>그래서 만든 분석기 열기 →</button>}
+      </section> : <div className={styles.app}>
         <div className={styles.titlebar}>
           <span aria-hidden="true">● ● ●</span>
-          <b>VOC Analyzer.exe</b>
+          <h2 ref={appHeading} tabIndex={-1}>VOC Analyzer.exe</h2>
           <button type="button" className={styles.start} onClick={start} disabled={running}>
             {running ? "분석 중…" : done ? "다시 분석" : "분석 실행"}
           </button>
@@ -129,7 +196,7 @@ export default function VocRoom() {
             </div>
           </section>
         </div>
-      </div>
+      </div>}
 
       <dl className={styles.facts}>
         <div><dt>반복 업무</dt><dd>약 40% 절감</dd></div>

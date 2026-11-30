@@ -121,6 +121,32 @@
 .shot[data-slot="8"] { background: linear-gradient(160deg, #3a2c4d, #1f1829); color: #ffd1ef; }
 .box { width: 32%; aspect-ratio: 1.2; border-radius: .2rem; background: linear-gradient(90deg, transparent 44%, #ffd1ef 44% 56%, transparent 56%), #c26b8f; }
 
+.toolbarActions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; }
+
+/* Plain mode: one vague request, nine look-alike shots */
+.room .prompt { margin: 0 0 1rem; padding: .75rem .95rem; border: 1px solid var(--edge); border-radius: .7rem; background: var(--surface); font-size: 1rem; }
+.problems { display: grid; gap: .45rem; margin: 1.1rem 0 1rem; padding: 0; list-style: none; color: #ffb3b3; font-size: .9rem; line-height: 1.5; animation: write .5s ease-out; }
+.problems li::before { content: "✗ "; font-weight: 800; }
+.shot[data-same] { background: #fff; }
+
+/* Studio: the brief drives the shots, and each shot traces back to one brief line */
+.brief dl > div { margin: -.3rem -.45rem; padding: .3rem .45rem; border-radius: .4rem; transition: background-color .25s; }
+.brief dl > div[data-hit="true"] { background: #ffd1ef33; box-shadow: inset 3px 0 0 var(--accent); }
+.targets { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .2rem; }
+.room .targets button { min-height: 36px; padding: .3rem .7rem; border: 1px solid var(--edge); border-radius: 99px; background: transparent; color: var(--secondary); font-size: .84rem; }
+.room .targets button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--base); font-weight: 700; }
+.room .trace { margin: .7rem 0 0; color: var(--accent); font-size: .86rem; line-height: 1.55; }
+.room .pick { display: block; width: 100%; padding: 0; border: 0; border-radius: .45rem; background: none; cursor: pointer; }
+.room .pick:disabled { cursor: default; opacity: 1; color: inherit; }
+.pick[data-hit="true"] .shot { outline: 3px solid var(--accent); outline-offset: -3px; }
+/* Drawn outside the photo so it shows on the white main image too */
+.pick[aria-pressed="true"] .shot { outline: 3px solid #fff; outline-offset: 3px; }
+.side h1:focus { outline: none; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pick:hover .shot { filter: brightness(1.05); }
+.shot[data-slot="6"][data-target="camp"] { background: linear-gradient(180deg, #2c4a5e, #23392f 62%, #4a3626); }
+.shot[data-slot="6"][data-target="camp"] .sun { top: auto; bottom: 30%; right: 16%; width: 12%; background: #ffb347; box-shadow: 0 0 .9rem .3rem #ff8c3a99; }
+
 @keyframes flash { from { filter: brightness(2.2); } }
 @keyframes write { from { opacity: 0; transform: translateY(.3rem); } }
 @media (max-width: 860px) {
@@ -128,6 +154,6 @@
   .grid { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shot, .brief dl { animation: none; }
+  .shot, .brief dl, .problems { animation: none; }
   .brief { transition: none; }
 }

@@ -1,0 +1,82 @@
+.room {
+  --base: #17130d;
+  --surface: #2a2218;
+  --edge: #5a4a33;
+  --accent: #ffc35a;
+  --ink: #fbf6ee;
+  --secondary: #d9cbb5;
+  --bad: #ff8a7a;
+  --good: #9fe0a8;
+  min-height: 100%;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 80% 0, #5a3f1a66, transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 2.9rem, #ffc35a08 2.9rem 3rem),
+    var(--base);
+}
+.toolbar, .body { width: min(92%, 84rem); margin-inline: auto; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem 1.2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--edge); }
+.toolbar form { margin: 0; }
+.toolbarActions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.2rem; }
+.toolbar a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); text-underline-offset: .3em; text-decoration: underline; }
+.room .toolbar button { background: var(--surface); color: var(--ink); border: 1px solid var(--edge); padding: .55rem .8rem; border-radius: .45rem; }
+.room .toolbar button:hover { background: var(--accent); color: var(--base); border-color: var(--accent); }
+
+.body { display: grid; grid-template-columns: minmax(16rem, .8fr) minmax(0, 1.2fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: start; padding-block: clamp(1.4rem, 4vw, 2.6rem) 2.4rem; }
+.room .roomName { margin: 0 0 .4rem; color: var(--accent); font-weight: 700; }
+.side h1 { margin: 0; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.02; letter-spacing: -.05em; }
+.room .stageTitle { margin: 1.1rem 0 0; font-size: 1.2rem; }
+.room .lead { margin: .9rem 0 1rem; color: var(--secondary); line-height: 1.65; }
+.lead strong { color: var(--ink); }
+.room .start { min-height: 48px; padding: .7rem 1.3rem; border: 0; border-radius: .5rem; background: var(--accent); color: var(--base); font-weight: 700; font-size: 1rem; }
+.room .start:disabled { opacity: .55; cursor: progress; }
+.room .say { min-height: 1.4em; margin: .8rem 0; color: var(--secondary); font-size: .9rem; }
+.checklist { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.checklist li { display: flex; justify-content: space-between; padding: .5rem .7rem; border: 1px solid var(--edge); border-radius: .45rem; color: var(--secondary); }
+.checklist li[data-done="true"] { color: var(--ink); border-color: var(--good); }
+.checklist span { color: var(--good); font-weight: 700; }
+
+/* Phone with the sample shop */
+.panel { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; min-width: 0; }
+.phone { width: min(100%, 17.5rem); overflow: hidden; border: .55rem solid #0c0a07; border-radius: 1.6rem; background: #fff; color: #1d1a16; box-shadow: 0 1.2rem 3rem #0009; }
+.phoneBar { padding: .35rem .7rem; background: #f1ede6; color: #6b6153; font-size: .7rem; text-align: center; }
+.phoneScreen { display: grid; gap: .9rem; min-height: 22rem; align-content: start; padding: 1rem; }
+.room .phoneTitle { margin: 0; color: #1d1a16; font-weight: 800; }
+.product { display: flex; gap: .8rem; align-items: center; }
+.product div { display: grid; gap: .2rem; font-size: .88rem; }
+.product span { color: #6b6153; }
+.tee { width: 4.4rem; height: 4.4rem; border-radius: .4rem; background: linear-gradient(#fff, #fff) 50% 70% / 56% 62% no-repeat, linear-gradient(#fff, #fff) 50% 30% / 86% 20% no-repeat, #e4ded3; }
+.room .buy { min-height: 46px; border: 0; border-radius: .5rem; background: #1d1a16; color: #fff; font-weight: 700; }
+.room .buy:disabled { opacity: .5; }
+.room .done { display: grid; gap: .3rem; margin: 0; padding: 1rem; border-radius: .5rem; background: #e7f6ea; color: #17652a; font-weight: 800; text-align: center; }
+.done small { color: #43604a; font-weight: 600; }
+
+/* GA4 report two weeks later */
+.report { flex: 1 1 15rem; padding: 1rem; border-radius: .6rem; background: #fff; color: #202124; animation: rise .4s ease-out; }
+.report h3 { margin: 0 0 .7rem; font-size: .9rem; }
+.report dl { display: grid; gap: .4rem; margin: 0; }
+.report dl div { display: flex; justify-content: space-between; padding: .5rem .6rem; border-radius: .35rem; background: #f4f5f7; }
+.report dt { font-family: ui-monospace, monospace; font-size: .82rem; }
+.report dd { margin: 0; font-weight: 800; }
+.report div[data-bad="true"] { background: #fde7e4; color: #b3261e; }
+
+/* Validator result */
+.results { flex: 1 1 100%; width: 100%; border-collapse: collapse; border: 1px solid var(--edge); background: var(--surface); font-size: .9rem; }
+.results caption { padding-bottom: .5rem; color: var(--secondary); font-size: .8rem; text-align: left; }
+.results th, .results td { padding: .55rem .7rem; border-bottom: 1px solid var(--edge); text-align: left; }
+.results thead th { color: var(--secondary); font-size: .78rem; }
+.room .results tbody th button { min-height: 40px; padding: .3rem .6rem; border: 1px solid var(--edge); border-radius: .4rem; background: transparent; color: var(--ink); font-weight: 700; text-align: left; }
+.room .results tbody th button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--base); }
+.room .results tbody th button:disabled { opacity: .5; }
+.results tr[data-ran="true"] td { animation: rise .3s ease-out; }
+.results td:nth-of-type(1) { white-space: nowrap; }
+.results td[data-state="ok"] { color: var(--good); font-weight: 700; }
+.results td[data-state="missing"], .results td[data-state="partial"] { color: var(--bad); font-weight: 700; }
+.evidence { flex: 1 1 100%; min-width: 0; padding: .8rem; border: 1px dashed var(--edge); border-radius: .5rem; }
+.room .evidence p { margin: 0; color: var(--secondary); font-size: .85rem; }
+.evidence code { color: var(--accent); }
+.evidence pre { overflow-x: auto; margin: .6rem 0 0; padding: .7rem; border-radius: .4rem; background: #0e0b07; color: #f4e7d0; font-size: .78rem; line-height: 1.5; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(.4rem); } }
+@media (max-width: 860px) { .body { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .report, .results tr[data-ran="true"] td { animation: none; } }

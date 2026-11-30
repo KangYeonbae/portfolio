@@ -15,6 +15,8 @@ type Point = [number, number, number];
 type View = { eye: Point; target: Point };
 type SceneProps = {
   images: string[];
+  // true = large frame for the featured projects, false = smaller frame.
+  featured: boolean[];
   onOpen: (index: number) => void;
   onReady: () => void;
   startIndex: number;
@@ -32,19 +34,32 @@ const eastWall: View = { eye: [17.85, -.58, 3.85], target: [18.9, -.48, 7.46] };
 const rearPartition: View = { eye: [-3.65, 1.55, .85], target: [-.73, 1.65, .85] };
 const westWall: View = { eye: [-6.85, 1.55, -3.0], target: [-9.96, 1.65, -3.0] };
 const rearSouthWall: View = { eye: [-4.4, 1.55, 4.35], target: [-4.4, 1.65, 7.46] };
+const rearNorthWall: View = { eye: [-4.4, 1.55, -4.35], target: [-4.4, 1.65, -7.46] };
+const westSouthWall: View = { eye: [-6.85, 1.55, 3.0], target: [-9.96, 1.65, 3.0] };
+const southMidWall: View = { eye: [1.6, 1.55, 4.45], target: [1.6, 1.7, 7.45] };
+const northMidWall: View = { eye: [10.4, 1.55, -3.55], target: [10.4, 1.62, -7.46] };
 
-const stops = [statueWall, southWall, northWall, lowerHall, eastWall, rearPartition, westWall, rearSouthWall];
+// Ordered along the walking route so "next" never doubles back past other frames.
+const stops = [statueWall, southMidWall, southWall, northWall, northMidWall, lowerHall, eastWall,
+  rearPartition, rearSouthWall, westSouthWall, westWall, rearNorthWall];
 
-const frames: { center: Point; angle: number; width: number; maxHeight: number }[] = [
-  { center: statueWall.target, angle: Math.PI / 2, width: 3.05, maxHeight: 1.68 },
-  { center: southWall.target, angle: Math.PI, width: 3, maxHeight: 1.65 },
-  { center: northWall.target, angle: 0, width: 2.75, maxHeight: 1.55 },
-  { center: lowerHall.target, angle: 0, width: 2.7, maxHeight: 1.58 },
-  { center: eastWall.target, angle: Math.PI, width: 2.45, maxHeight: 1.6 },
-  { center: rearPartition.target, angle: -Math.PI / 2, width: 2.85, maxHeight: 1.62 },
-  { center: westWall.target, angle: Math.PI / 2, width: 2.8, maxHeight: 1.6 },
-  { center: rearSouthWall.target, angle: Math.PI, width: 2.85, maxHeight: 1.62 },
-];
+// Same order as stops: frame i hangs at the target of stop i.
+const frameSizes = new Map<View, { angle: number; width: number; maxHeight: number }>([
+  [statueWall, { angle: Math.PI / 2, width: 3.05, maxHeight: 1.68 }],
+  [southWall, { angle: Math.PI, width: 3, maxHeight: 1.65 }],
+  [northWall, { angle: 0, width: 2.75, maxHeight: 1.55 }],
+  [lowerHall, { angle: 0, width: 2.7, maxHeight: 1.58 }],
+  [eastWall, { angle: Math.PI, width: 2.45, maxHeight: 1.6 }],
+  [rearPartition, { angle: -Math.PI / 2, width: 2.85, maxHeight: 1.62 }],
+  [westWall, { angle: Math.PI / 2, width: 2.8, maxHeight: 1.6 }],
+  [rearSouthWall, { angle: Math.PI, width: 2.85, maxHeight: 1.62 }],
+  [rearNorthWall, { angle: 0, width: 2.85, maxHeight: 1.62 }],
+  [westSouthWall, { angle: Math.PI / 2, width: 2.8, maxHeight: 1.6 }],
+  [southMidWall, { angle: Math.PI, width: 2.8, maxHeight: 1.6 }],
+  [northMidWall, { angle: 0, width: 2.75, maxHeight: 1.55 }],
+]);
+const frames: { center: Point; angle: number; width: number; maxHeight: number }[] =
+  stops.map((stop) => ({ center: stop.target, ...frameSizes.get(stop)! }));
 
 // These triangles carry the original emissive glass, distinct from the mullions.
 // Indices match the Zeps3D CC BY 4.0 GLB export stored with this scene.
@@ -100,8 +115,9 @@ function createArtworkLabel() {
   return label;
 }
 
-function ProjectArtwork({ index, texture, label, actor, paused, onOpen }: {
+function ProjectArtwork({ index, large, texture, label, actor, paused, onOpen }: {
   index: number;
+  large: boolean;
   texture: Texture<HTMLImageElement>;
   label: Texture;
   actor: RefObject<Group | null>;
@@ -110,7 +126,8 @@ function ProjectArtwork({ index, texture, label, actor, paused, onOpen }: {
 }) {
   const frame = frames[index];
   const aspect = texture.image.width / texture.image.height;
-  const width = Math.min(frame.width, frame.maxHeight * aspect);
+  const scale = large ? 1.1 : .72;
+  const width = Math.min(frame.width * scale, frame.maxHeight * scale * aspect);
   const height = width / aspect;
   const { wood, brass } = useMemo(() => ({
     wood: rectangularRing(width + .24, height + .24, .085, .12, .018),
@@ -214,7 +231,7 @@ function ProjectArtwork({ index, texture, label, actor, paused, onOpen }: {
   );
 }
 
-function Gallery({ assets, images, onOpen, onReady, ...navigation }: SceneProps & { assets: GalleryAssets }) {
+function Gallery({ assets, images, featured, onOpen, onReady, ...navigation }: SceneProps & { assets: GalleryAssets }) {
   const { building: { scene }, walker, daylight, artworks: textures } = assets;
   const [destination, setDestination] = useState<Vector3 | null>(null);
   const actor = useRef<Group>(null);
@@ -328,7 +345,7 @@ function Gallery({ assets, images, onOpen, onReady, ...navigation }: SceneProps 
           if (event.delta < 8 && isGalleryFloor(event.object.name)) setDestination(event.point.clone());
         }} />
       {textures.map((texture, index) => (
-        <ProjectArtwork key={images[index]} index={index} texture={texture} label={label}
+        <ProjectArtwork key={images[index]} index={index} large={featured[index]} texture={texture} label={label}
           actor={actor} paused={navigation.paused} onOpen={onOpen} />
       ))}
       <GalleryWalker stops={stops} entrance={entrance} onActor={onActor} building={building} model={walker}

@@ -40,6 +40,23 @@
 .room .lead { margin: .9rem 0 1rem; color: var(--secondary); line-height: 1.65; }
 .lead strong { color: var(--ink); }
 .room .goal { margin: 0 0 .8rem; padding: .7rem .85rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--surface); }
+.room h2.goal { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.toolbarActions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.2rem; }
+.room .stageTitle { margin: 1rem 0 0; font-size: 1.2rem; }
+.askActions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .4rem; }
+.room .askActions button { min-height: 44px; padding: .55rem 1rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--surface); color: var(--ink); font-weight: 650; }
+.room .askActions button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--base); }
+.side .start + .say, .side .say + .start { margin-top: .8rem; }
+
+/* Customer order screen that must not leave the PC */
+.orders { position: absolute; inset: 8% 5% auto; width: 90%; border-collapse: collapse; font-size: clamp(.55rem, 1.1vw, .8rem); }
+.orders th, .orders td { padding: .5em .6em; border-bottom: 1px solid #e1e4e0; text-align: left; white-space: nowrap; }
+.orders th { color: #66736a; font-weight: 650; }
+.stamp { position: absolute; left: 50%; top: 56%; display: grid; gap: .2rem; margin: 0; padding: .6rem 1.2rem; border: 4px solid #d93a3a; border-radius: .4rem; color: #d93a3a; background: #fffffff0; font-size: clamp(1rem, 2.6vw, 1.7rem); font-weight: 900; text-align: center; transform: translate(-50%, -50%) rotate(-8deg); animation: pop .3s ease-out; }
+.stamp small { font-size: .5em; font-weight: 700; }
+.room .stamp, .room .stamp small { color: #c42e2e; } /* beat shared .galleryDialog p color */
+.miss { position: absolute; z-index: 1; display: grid; justify-items: center; color: #d93a3a; font-size: 1.3rem; font-weight: 900; line-height: 1; transform: translate(-50%, -50%); animation: pop .3s ease-out; }
+.miss small { padding: .1rem .3rem; border-radius: .2rem; background: #fff; font-size: .62rem; font-weight: 700; }
 .goal span { display: block; margin-bottom: .2rem; color: var(--accent); font-size: .72rem; font-weight: 700; }
 .room .start { min-height: 48px; padding: .7rem 1.4rem; border: 0; border-radius: .5rem; background: var(--accent); color: var(--base); font-weight: 700; font-size: 1rem; }
 .room .start:disabled { opacity: .55; cursor: progress; }
@@ -87,7 +104,8 @@
 .photo { position: absolute; inset: 8% 10% 22%; border-radius: .25rem; background: #e9ece8; }
 .photo[data-sku="흰 티셔츠"] { background: linear-gradient(#fff, #fff) 50% 70% / 56% 62% no-repeat, linear-gradient(#fff, #fff) 50% 30% / 86% 20% no-repeat, #dfe5e0; }
 .photo[data-sku="청바지"] { background: linear-gradient(90deg, transparent 47%, #dfe5e0 47% 53%, transparent 53%) 50% 60% / 56% 80% no-repeat, linear-gradient(#5b7fb0, #5b7fb0) 50% 60% / 56% 80% no-repeat, #e9ece8; }
-.photo[data-sku="모자"] { background: radial-gradient(ellipse 34% 26% at 50% 52%, #c56a4a 98%, transparent), radial-gradient(ellipse 44% 8% at 58% 66%, #a9573c 98%, transparent), #e9ece8; }
+/* Cap = half-ellipse crown + flat brim sticking out to the right, so it does not read as a ball. */
+.photo[data-sku="모자"] { background: radial-gradient(circle, #8f452e 98%, transparent) 45% 24% / 8% 5% no-repeat, radial-gradient(ellipse 50% 100% at 50% 100%, #c56a4a 98%, transparent) 45% 42% / 56% 36% no-repeat, radial-gradient(ellipse 50% 50%, #a9573c 98%, transparent) 80% 66% / 50% 12% no-repeat, #e9ece8; }
 .hero { position: absolute; left: 4%; top: 20%; width: 42%; height: 70%; }
 .hero .photo { inset: 0; }
 .mark {
@@ -131,5 +149,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor, .el, .plan li, .fallback span { transition: none; }
-  .mark, .toast, .cursor[data-click="true"]::after { animation: none; }
+  .mark, .toast, .stamp, .miss, .cursor[data-click="true"]::after { animation: none; }
 }
