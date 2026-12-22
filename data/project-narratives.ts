@@ -16,6 +16,14 @@ export type ProjectNarrative = {
   user: string;
   need: string;
   success: string;
+  scenario?: {
+    headline: string;
+    dialogue: [friend: string, developer: string];
+    intent: string;
+    situation: string;
+    action: string;
+    outcome: string;
+  };
   experiences: NarrativeItem[];
   ownership: string[];
   outcomes: NarrativeItem[];
@@ -23,6 +31,29 @@ export type ProjectNarrative = {
 };
 
 export const projectNarratives: Record<string, ProjectNarrative> = {
+  "department-ai": {
+    kind: "실무 프로젝트",
+    team: "AI 디렉터 · 9개 부서와 협업",
+    user: "운영·수강·학습·강사관리·마케팅·인사 등 부서 실무자",
+    need: "부서마다 흩어진 데이터와 반복 업무, 서로 다른 완료 기준",
+    success: "문제 발견에서 개선 실행, 이후 결과 확인까지 이어지는 업무 흐름",
+    experiences: [
+      { title: "부서 데이터 연결", detail: "화면마다 따로 모으던 자료를 같은 원본에서 읽는 구조로 전환" },
+      { title: "업무 브리핑", detail: "여러 부서의 업무일지를 매일 아침 핵심 업무별로 정리" },
+      { title: "상담 지원", detail: "통화 받아쓰기와 상담 정리, 고객 문의 답변 초안" },
+      { title: "사내 AI 교육", detail: "AI에 맡길 일과 사람이 정할 기준을 직접 찾아보는 실습형 교육" },
+    ],
+    ownership: [
+      "결정한 것 · 부서별 AI 적용 방향, 우선순위, AI와 사람의 역할 구분",
+      "직접 만든 것 · 데이터 연결, 업무 브리핑, 상담 지원 기능, 교육 자료",
+      "함께한 것 · 부서 담당자가 만든 페이지의 통합과 오류 해결, 실사용 검토",
+    ],
+    outcomes: [
+      { title: "9개 부서 연결", detail: "부서별 업무 사이트의 데이터 사용처 330곳을 공통 원본에 직접 연결" },
+      { title: "받아쓰기 약 2배 단축", detail: "12분 합성 음성 시험에서 20~23초를 9~11초로 단축, 중간 문장 누락 해소" },
+      { title: "사내 AI 교육 2회", detail: "부서 대상 교육 진행과 개발팀용 교육 자료 제작" },
+    ],
+  },
   "amazon-ads-agent": {
     kind: "실무 프로젝트",
     team: "단독 개발 · 광고 운영팀 협업",
@@ -58,6 +89,14 @@ export const projectNarratives: Record<string, ProjectNarrative> = {
     user: "여러 언어의 의료 콘텐츠를 운영하는 마케팅 담당자",
     need: "언어별 번역·검수·발행 시점 차이와 반복적인 수동 관리",
     success: "언어마다 독립적인 상태 관리와 검색 노출용 데이터의 일관된 발행",
+    scenario: {
+      headline: "한국어 글은 준비됐는데, 영어 번역은 아직 검수 중이다.",
+      intent: "한 언어의 검수가 늦어져도, 준비된 안내는 제때 공개할 수 있게 만들었다.",
+      dialogue: ["한국어 공지는 오늘 나가야 하는데, 영어 번역은 검수가 안 끝났어.", "그럼 한국어만 올리고, 영어는 검수가 끝날 때까지 비공개로 두자."],
+      situation: "월요일에 안내 글을 내보내야 한다. 한국어 원고는 승인됐지만 영어 번역은 검토가 끝나지 않았다. 두 버전을 같이 관리하면 어느 쪽을 지금 공개해도 되는지 헷갈린다.",
+      action: "운영자는 CMS에서 한국어 버전만 발행하고 영어 버전은 검수 상태로 둔다. 각 버전의 검색 제목과 구조화 데이터도 발행 전에 확인한다.",
+      outcome: "준비된 안내는 제때 공개하고, 영어 번역은 검수가 끝날 때까지 비공개로 둘 수 있다.",
+    },
     experiences: [
       { title: "언어별 작업 상태", detail: "초안·검수·발행의 독립 관리" },
       { title: "콘텐츠 편집", detail: "Tiptap 기반 본문·미디어 편집과 미리보기" },
@@ -226,6 +265,14 @@ export const projectNarratives: Record<string, ProjectNarrative> = {
     user: "폐쇄망에서 여러 디스플레이를 운영하는 관리자",
     need: "대용량 미디어·스케줄·단말 상태의 안정적인 내부망 관리",
     success: "외부 인터넷 의존 없는 콘텐츠 배포와 단말 상태 확인",
+    scenario: {
+      headline: "안내 영상을 바꿔야 하는데, 한 화면이 응답하지 않는다.",
+      intent: "운영자가 매번 층마다 돌며 확인하는 대신, 문제가 있는 화면부터 찾아갈 수 있게 만들었다.",
+      dialogue: ["안내 영상을 바꿨는데 화면 한 대가 응답이 없어. 어느 층부터 가야 하지?", "관리 화면에서 각 층의 연결 상태부터 보자. 문제가 있는 단말을 찾을 수 있어."],
+      situation: "건물 여러 층에서 새 안내 영상을 틀어야 한다. 디스플레이는 인터넷이 차단된 내부망에 있고, 운영자는 어떤 단말부터 점검해야 할지 확인해야 한다.",
+      action: "운영자는 내부망 CMS에 영상을 올리고 재생 시간을 편성한다. 단말 연결 상태를 확인해 응답이 없는 화면을 찾는다.",
+      outcome: "연결된 화면은 중앙에서 운영하고, 현장 점검은 응답이 없는 단말부터 시작할 수 있다.",
+    },
     experiences: [
       { title: "콘텐츠 관리", detail: "미디어 등록과 스케줄 편성" },
       { title: "단말 제어", detail: "재생 명령과 연결 상태 확인" },
@@ -290,6 +337,14 @@ export const projectNarratives: Record<string, ProjectNarrative> = {
     user: "설치 제한 환경에서 다국어 회의를 진행하는 참가자",
     need: "전문용어 오인식과 이미 읽은 번역 자막의 뒤늦은 변경",
     success: "무설치 접속, 빠르고 안정적인 자막, 회의 이후 기록 활용",
+    scenario: {
+      headline: "영어 회의가 시작됐는데, 회사 PC에 자막 앱을 설치할 수 없다.",
+      intent: "설치 권한이 없는 회사 PC에서도 회의 내용을 따라가고, 결정 사항을 다시 찾을 수 있게 만들었다.",
+      dialogue: ["영어 회의 곧 시작인데, 회사 노트북에 자막 앱을 깔 수가 없어.", "회의 탭 소리만 공유해 봐. 브라우저에서 한국어 자막을 같이 볼 수 있어."],
+      situation: "해외 팀이 익숙하지 않은 제품명을 말하며 다음 배포 일정을 논의한다. 자막을 읽는 중에 그 문장이 다시 바뀌면 바로 다음 발언을 놓치기 쉽다.",
+      action: "참가자는 브라우저에서 회의 탭의 소리를 공유하고 제품명을 용어집에 넣는다. 확정된 발화는 번역 자막으로 읽고, 회의가 끝나면 기록을 다시 펼친다.",
+      outcome: "설치 권한 없이도 논의를 따라가고, 놓친 내용은 회의록에서 확인할 수 있다.",
+    },
     experiences: [
       { title: "브라우저 오디오", detail: "Teams·Zoom 탭 소리의 무설치 캡처" },
       { title: "실시간 자막", detail: "Deepgram STT와 한·영 번역" },
@@ -348,6 +403,14 @@ export const projectNarratives: Record<string, ProjectNarrative> = {
     user: "여러 SNS 채널을 함께 운영하는 소규모 사업자",
     need: "아이디어·카피·이미지·예약 발행으로 흩어진 반복 작업",
     success: "짧은 입력에서 채널별 결과 생성과 예약 게시까지의 단일 흐름",
+    scenario: {
+      headline: "오늘 신메뉴를 올려야 하는데, 메모 한 줄만 써뒀다.",
+      intent: "가게를 운영하는 사람이 짧게 남겨둔 아이디어를 게시 일정까지 이어갈 수 있게 만들었다.",
+      dialogue: ["신메뉴를 인스타에도 페북에도 올려야 하는데, 메모 한 줄밖에 못 썼어.", "그 메모로 채널별 문구랑 이미지를 만들고, 확인한 뒤 시간을 잡아두자."],
+      situation: "가게를 운영하며 인스타그램과 페이스북에 신메뉴를 알려야 한다. 사진에 붙일 문구를 두 번 쓰고, 각 채널에서 발행 시간을 설정할 여유가 없다.",
+      action: "운영자는 메뉴와 출시일을 짧게 적고 채널별 문구와 게시 이미지를 만든다. 결과를 확인한 뒤 각 채널의 게시 시간을 지정한다.",
+      outcome: "한 줄짜리 메모에서 두 채널의 게시 일정까지 한 흐름으로 준비할 수 있다.",
+    },
     experiences: [
       { title: "아이디어 확장", detail: "짧은 메모의 채널별 카피 변환" },
       { title: "이미지 생성", detail: "게시 목적에 맞춘 시각물 제작" },
@@ -365,6 +428,14 @@ export const projectNarratives: Record<string, ProjectNarrative> = {
     user: "여러 GCP 프로젝트의 Cloud Run을 관리하는 개발자",
     need: "콘솔 전환과 별도 서비스 계정 키 등록이 필요한 모니터링 과정",
     success: "기존 사용자 IAM 범위 안에서 상태·로그를 한 화면에 통합",
+    scenario: {
+      headline: "오류 알림이 왔다. 어느 프로젝트의 서비스부터 봐야 할까?",
+      intent: "장애 알림을 받은 개발자가 기존 권한으로 여러 프로젝트의 상태를 한곳에서 살펴볼 수 있는지 검토했다.",
+      dialogue: ["오류 알림이 왔는데, GCP 프로젝트를 하나씩 열어봐야 해?", "네 Google 계정으로 볼 수 있는 서비스와 로그를 한 화면에 모아보는 건 어때?"],
+      situation: "여러 GCP 프로젝트에 서비스가 흩어져 있다. 원인을 확인하려면 콘솔에서 프로젝트를 바꾸며 서비스 상태와 로그를 번갈아 열어야 한다.",
+      action: "Cloud Run Monitor 프로토타입에서는 개발자가 Google 계정으로 로그인해 접근 권한이 있는 서비스와 관련 로그를 한 화면에서 확인하는 흐름을 검토한다.",
+      outcome: "서비스 계정 키를 따로 등록하지 않고, 기존 권한으로 장애 확인을 시작하는 것이 목표다.",
+    },
     experiences: [
       { title: "Google 로그인", detail: "사용자 OAuth 기반 권한 연결" },
       { title: "서비스 통합", detail: "여러 프로젝트의 Cloud Run 상태 조회" },
@@ -382,6 +453,14 @@ export const projectNarratives: Record<string, ProjectNarrative> = {
     user: "폐기물 이름이나 배출 방법을 모르는 사용자",
     need: "사진 속 폐기물의 종류와 올바른 처리 방법을 따로 찾아야 하는 불편",
     success: "사진 판별부터 배출 안내·추천·음성 상담까지의 연결",
+    scenario: {
+      headline: "분리수거함 앞인데, 손에 든 물건을 어디에 버릴지 모르겠다.",
+      intent: "분리배출 방법을 찾는 사람이 물건 이름이나 재질을 몰라도 사진으로 질문을 시작할 수 있게 만들었다.",
+      dialogue: ["이 용기, 플라스틱으로 버리면 되나? 표시가 안 보여.", "사진 찍어 봐. 어떤 재질로 보이는지랑 배출 방법을 같이 알려줘."],
+      situation: "포장재에 분리배출 표시가 잘 보이지 않는다. 재질 이름도 확실하지 않아 검색창에 뭘 써야 할지부터 막힌다.",
+      action: "사용자는 사진을 찍어 분류 결과와 배출 안내를 함께 확인한다. 배출 전에 더 궁금한 점은 음성으로 물어볼 수 있다.",
+      outcome: "물건 이름을 몰라도 사진에서 출발해 어디에 배출할지 판단할 수 있다.",
+    },
     experiences: [
       { title: "이미지 판별", detail: "촬영·업로드한 폐기물 분류" },
       { title: "배출 안내", detail: "분류 결과에 맞는 처리 방법" },
@@ -400,6 +479,14 @@ export const projectNarratives: Record<string, ProjectNarrative> = {
     user: "목적에 맞는 공간을 찾고 예약하는 사용자",
     need: "검색·공간 정보·예약 상태를 하나의 흐름으로 연결하는 팀 개발 경험",
     success: "독립 서비스의 API를 통합한 일관된 검색·예약 화면",
+    scenario: {
+      headline: "토요일 모임 장소를 찾았다. 원하는 시간에 예약할 수 있을까?",
+      intent: "모임 담당자가 적합한 공간을 찾은 뒤 이용 가능 여부를 확인하고 예약까지 이어갈 수 있게 만들었다.",
+      dialogue: ["여기 여덟 명 들어갈 수 있대. 토요일 오후에도 비어 있을까?", "상세 화면에서 예약 가능 상태를 보고, 비어 있으면 거기서 바로 예약해 봐."],
+      situation: "모임 담당자가 인원에 맞는 공간을 찾았다. 공간이 마음에 들어도 원하는 시간에 이용할 수 있는지 확인해야 단체 채팅방에 장소를 공유할 수 있다.",
+      action: "담당자는 조건으로 공간을 좁힌 뒤 상세 페이지에서 예약 가능 상태를 확인하고 예약을 진행한다.",
+      outcome: "공간 후보를 고르는 단계에서 실제 예약 결과를 확인하는 단계까지 이어진다.",
+    },
     experiences: [
       { title: "공간 검색", detail: "조건 기반 공간 탐색" },
       { title: "상세 확인", detail: "공간 정보와 예약 가능 상태" },

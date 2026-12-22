@@ -116,7 +116,7 @@ const rooms = {
   "instagram-insight": { theme: "control", name: "댓글 분류대" },
 } as const;
 
-export function ProjectExploration({ scene = "modern" }: { scene?: "museum" | "modern" }) {
+export function ProjectExploration({ scene = "modern", children }: { scene?: "museum" | "modern"; children?: ReactNode }) {
   const [progress, setProgress] = useState(0);
   const [reduced, setReduced] = useState(true);
   const [selected, setSelected] = useState(0);
@@ -246,6 +246,7 @@ export function ProjectExploration({ scene = "modern" }: { scene?: "museum" | "m
   return <main className={styles.exploration}>
     <header className={styles.exploreNav} data-scene={scene}>
       <Link href="/">홈으로 돌아가기</Link>
+      {modern && children && <a href="#project-stories">프로젝트 스토리 ↓</a>}
       {!modern && <Link href="/explore" prefetch={false}>모던 갤러리</Link>}
       {/* 할빌 박물관은 코드만 남겨 둠(/explore?scene=museum). 다시 보이려면 아래 줄 주석 해제
       {modern && <Link href="/explore?scene=museum" prefetch={false}>할빌 박물관</Link>} */}
@@ -341,6 +342,7 @@ export function ProjectExploration({ scene = "modern" }: { scene?: "museum" | "m
       </div>
       </>)}
     </dialog>
+    {children}
     {modern && <footer className={styles.galleryCredits}>
       <a href={modernGallerySource} target="_blank" rel="noreferrer">Art Gallery · Zeps3D · CC BY 4.0 · 수정하여 사용</a>
       <a href={walkerSource} target="_blank" rel="noreferrer">Nathan · Renderpeople · CC BY 4.0 · 대기 모션 추가</a>

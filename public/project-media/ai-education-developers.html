@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개발팀 AI 활용 교육 — AI는 어떤 존재인가</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700&family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root {
+  --ink: #16181D;
+  --ink-2: #22262E;
+  --paper: #F4F1EA;
+  --paper-2: #E9E4D8;
+  --amber: #E3A94F;
+  --amber-deep: #9A5F12;
+  --muted: #4A4F57;
+  --muted-dark: #B7BBC2;
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: var(--ink); color: var(--paper); }
+section.dark2 { background: var(--ink-2); color: var(--paper); }
+section.accent { background: var(--amber); color: var(--ink); }
+section.paper2 { background: var(--paper-2); }
+section.center { justify-content: center; }
+
+h1, h2, .serif { font-family: 'Noto Serif KR', Georgia, serif; font-weight: 700; margin: 0; }
+h1 { font-size: 120px; line-height: 1.15; }
+h2 { font-size: 72px; line-height: 1.2; }
+h3 { font-size: 44px; line-height: 1.3; margin: 0; font-weight: 700; }
+p { font-size: 36px; line-height: 1.55; margin: 0; }
+.small { font-size: 28px; line-height: 1.5; }
+.lead { font-size: 44px; line-height: 1.45; }
+.big { font-size: 120px; line-height: 1.1; font-family: 'Noto Serif KR', Georgia, serif; font-weight: 700; }
+
+.eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 0.12em; color: var(--amber-deep); }
+.dark .eyebrow, .dark2 .eyebrow { color: var(--amber); }
+.accent .eyebrow { color: var(--ink); }
+
+.muted { color: var(--muted); }
+.dark .muted, .dark2 .muted { color: var(--muted-dark); }
+.hl { color: var(--amber-deep); }
+.dark .hl, .dark2 .hl { color: var(--amber); }
+
+.mono { font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; }
+.code {
+  font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace;
+  font-size: 36px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 28px 36px;
+  border-radius: 12px;
+}
+.dark .code, .dark2 .code { background: #0E1014; }
+
+.row { display: flex; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.spacer { flex: 1; }
+
+.card {
+  background: #FBFAF6;
+  border: 2px solid #D9D2C3;
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dark .card, .dark2 .card { background: #1E2128; border-color: #353A44; }
+.card .num { font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--amber-deep); }
+.dark .card .num, .dark2 .card .num { color: var(--amber); }
+.card .body { font-size: 32px; line-height: 1.5; }
+
+.rule { border-left: 6px solid var(--amber); padding-left: 32px; }
+
+.trait {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  border-top: 2px solid #D9D2C3;
+  padding-top: 22px;
+}
+.trait .n { font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-size: 36px; font-weight: 700; color: var(--amber-deep); width: 64px; }
+.trait .t { font-size: 36px; font-weight: 700; width: 820px; }
+.trait .d { font-size: 32px; line-height: 1.45; color: var(--muted); width: 700px; }
+
+table.cut { border-collapse: collapse; width: 100%; }
+table.cut th { font-size: 28px; text-align: left; color: var(--muted); padding: 0 24px 20px 0; border-bottom: 3px solid var(--ink); }
+table.cut td { font-size: 34px; padding: 16px 24px 16px 0; border-bottom: 2px solid #D9D2C3; }
+table.cut tr.me td { font-weight: 700; }
+
+.btn {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 36px;
+  font-weight: 700;
+  padding: 28px 48px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.tip {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  border-top: 2px solid #D9D2C3;
+  padding-top: 18px;
+}
+.tip .c { font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--amber-deep); width: 300px; }
+.tip .t { font-size: 36px; font-weight: 700; width: 600px; }
+.tip .d { font-size: 30px; line-height: 1.45; color: var(--muted); width: 668px; }
+
+.req { display: flex; gap: 32px; align-items: center; }
+.req .lab { font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-size: 28px; color: var(--muted-dark); width: 140px; }
+.req .bar { display: flex; height: 64px; border-radius: 8px; overflow: hidden; }
+.req .seg { display: flex; align-items: center; padding: 0 20px; font-size: 28px; background: #353A44; color: var(--paper); border-right: 2px solid var(--ink); }
+.req .seg.new { background: var(--amber); color: var(--ink); font-weight: 700; }
+
+table.eff { border-collapse: collapse; width: 100%; }
+table.eff th { font-size: 28px; text-align: left; padding: 0 12px 16px 0; border-bottom: 3px solid var(--ink); color: var(--ink); }
+table.eff td { font-size: 30px; padding: 18px 12px 18px 0; border-bottom: 2px solid #D9D2C3; font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; }
+table.eff td.e { font-family: 'Noto Sans KR', Arial, sans-serif; font-weight: 700; color: var(--muted); }
+table.eff td.pick { color: var(--amber-deep); font-weight: 700; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 1.4s ease-out both; }
+.d1 { animation-delay: 0.8s; }
+.d2 { animation-delay: 1.6s; }
+.d3 { animation-delay: 2.4s; }
+.d4 { animation-delay: 3.2s; }
+.d5 { animation-delay: 4s; }
+
+.fragment { opacity: 0.15; transition: opacity 1s; }
+.fragment.visible { opacity: 1; }
+.card h3.s { font-size: 36px; line-height: 1.35; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+.pop { animation: pop 1s ease-out both; }
+.late1 { animation-delay: 3.9s; }
+.late2 { animation-delay: 4.5s; }
+.fragment.swap { opacity: 0; }
+.fragment.swap.visible { opacity: 1; }
+.wlab { position: absolute; width: 120px; font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--amber-deep); }
+.inbox { position: absolute; left: 0; width: 270px; height: 68px; box-sizing: border-box; background: #FBFAF6; border: 2px solid #D9D2C3; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+.inbox p { font-size: 28px; }
+.inbox .v { font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-weight: 700; }
+
+.ev { position: absolute; animation: rise 0.8s ease-out both; }
+.ev .y { font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--amber); }
+.ev .tx { font-size: 28px; line-height: 1.4; color: var(--muted-dark); }
+.hcard { position: absolute; top: 432px; box-sizing: border-box; background: #1E2128; border: 3px solid var(--amber); border-radius: 12px; padding: 12px 18px; display: flex; flex-direction: column; gap: 2px; animation: rise 0.5s ease-out both; }
+.hcard .y { font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-size: 32px; font-weight: 700; color: var(--amber); }
+.hcard .ti { font-size: 32px; font-weight: 700; color: var(--paper); }
+.hcard .de { font-size: 28px; line-height: 1.4; color: var(--muted-dark); }
+.hcard.winter { border-color: #7C93B8; }
+.hcard.winter .y { color: #9FB3D1; }
+.wtag { position: absolute; width: 72px; text-align: center; font-family: 'JetBrains Mono', 'Noto Sans KR', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--amber); background: var(--ink); border-radius: 6px; }
+
+/* 클릭해서 나타나기 */
+.fragment.rv { opacity: 0; transform: translateY(24px); transition: opacity 1s ease-out, transform 1s ease-out; animation: none; }
+.fragment.rv.visible { opacity: 1; transform: none; }
+
+/* 출처 줄 */
+.src { font-size: 24px; }
+/* effort 표 색 */
+table.eff td.good { background: #D3EBCF; color: var(--ink); font-weight: 700; }
+table.eff td.bad { background: #F5CFC9; color: var(--ink); }
+.legend { display:inline-block; width:28px; height:20px; border-radius:4px; vertical-align:middle; margin-right:8px; }
+
+</style>
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+* { animation: none !important; transition: none !important; }
+html, body { margin: 0; }
+section { position: relative; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; }
+#teams * { box-sizing: border-box; }
+:is(#stormtime, #stt2, #stt3, #stt4) .tbar { margin-bottom: 44px; }
+x-shape { display: block; }
+x-shape[kind=ellipse] { border-radius: 50%; }
+@media screen {
+  body { height: 100dvh; overflow: hidden; background: #111; touch-action: pan-y pinch-zoom; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #stage > section:not(.on) { display: none !important; }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #111; color: #eee; font: 14px 'Noto Sans KR', sans-serif; }
+  #nav button { min-width: 64px; height: 44px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  #nav button:disabled { opacity: .35; cursor: default; }
+  #nav button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+  #count { min-width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
+}
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #nav { display: none; }
+  section { break-after: page; }
+  section:last-of-type { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="개발팀 AI 활용 교육 — AI는 어떤 존재인가">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">개발팀 AI 활용 교육 · 1부</p>
+<div class="spacer"></div>
+<h1 class="rise d1">AI는 어떤<br>존재인가</h1>
+<p class="lead muted rise d2">도구의 원리를 알아야, 믿고 쓸 수 있다</p>
+<div class="spacer"></div>
+<p class="small muted rise d3">강연배 · 2026. 12</p>
+
+</section>
+
+<section id="agenda">
+<p class="eyebrow">오늘의 흐름</p>
+<h2>다섯 개의 질문</h2>
+<div class="col grow" style="gap:0;justify-content:space-between;">
+<div class="trait rise"><p class="n">01</p><p class="t">AI는 이해하는가?</p><p class="d">튜링 테스트와 중국어 방</p></div>
+<div class="trait rise d1"><p class="n">02</p><p class="t">AI는 어떻게 만들어지는가?</p><p class="d">뉴런과 가중치</p></div>
+<div class="trait rise d2"><p class="n">03</p><p class="t">규칙만 주면 무슨 일이 생기나?</p><p class="d">숨바꼭질 영상과 박스 서핑</p></div>
+<div class="trait rise d3"><p class="n">04</p><p class="t">AI는 어떤 성질을 가졌나?</p><p class="d">일곱 가지 성질과 쓰는 법</p></div>
+<div class="trait rise d4"><p class="n">05</p><p class="t">그럼 개발자는?</p><p class="d">판단하는 사람</p></div>
+</div>
+
+</section>
+
+<section id="sec-1" class="paper2">
+<p class="eyebrow rise">오늘의 흐름 · 01 / 05</p>
+<div class="spacer"></div>
+<div class="row rise d1" style="align-items:center;gap:72px;">
+<p class="serif" style="font-size:300px;line-height:0.9;color:var(--amber-deep);">01</p>
+<div class="col" style="gap:20px;">
+<h1 style="font-size:96px;line-height:1.2;">AI는 이해하는가?</h1>
+<p class="lead muted">튜링 테스트와 중국어 방</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="row rise d2" style="gap:24px;align-items:flex-start;">
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:var(--amber);"></div><p style="font-size:26px;line-height:1.4;color:var(--ink);font-weight:700;"><span class="mono">01</span> AI는 이해하는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">02</span> AI는 어떻게 만들어지는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">03</span> 규칙만 주면 무슨 일이 생기나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">04</span> AI는 어떤 성질을 가졌나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">05</span> 그럼 개발자는?</p></div>
+</div>
+
+</section>
+
+<section id="turing-test" class="paper2">
+<p class="eyebrow">01 · 튜링 테스트 (앨런 튜링, 1950)</p>
+<h2>기계가 생각하는지,<br>어떻게 알 수 있을까?</h2>
+<div class="row grow" style="align-items:center;gap:48px;">
+<div class="rise d1" style="position:relative;width:1100px;height:430px;">
+<svg aria-label="왼쪽의 심사위원이 모니터 앞에 앉아 있고, 가운데 칸막이 너머 오른쪽 위에는 사람, 아래에는 로봇이 각자 모니터 앞에 있다. 메시지가 칸막이의 작은 틈을 통해 심사위원과 양쪽 사이를 오간다" style="position:absolute;left:0;top:0;" width="1100" height="430" viewBox="0 0 1100 430">
+<rect x="20" y="330" width="420" height="10" rx="5" fill="#D9D2C3"/>
+<circle cx="150" cy="150" r="44" fill="#16181D"/>
+<rect x="88" y="204" width="124" height="126" rx="30" fill="#16181D"/>
+<rect x="250" y="200" width="150" height="100" rx="10" fill="#FBFAF6" stroke="#16181D" stroke-width="5"/>
+<rect x="305" y="300" width="40" height="30" fill="#16181D"/>
+<rect x="270" y="222" width="90" height="8" rx="4" fill="#D9D2C3"/>
+<rect x="270" y="242" width="110" height="8" rx="4" fill="#D9D2C3"/>
+<rect x="270" y="262" width="70" height="8" rx="4" fill="#D9D2C3"/>
+<rect x="520" y="10" width="40" height="190" rx="6" fill="#9A5F12"/>
+<rect x="520" y="250" width="40" height="170" rx="6" fill="#9A5F12"/>
+<line x1="540" y1="30" x2="540" y2="180" stroke="#B9782A" stroke-width="3"/>
+<line x1="540" y1="270" x2="540" y2="400" stroke="#B9782A" stroke-width="3"/>
+<rect x="640" y="190" width="440" height="8" rx="4" fill="#D9D2C3"/>
+<circle cx="740" cy="62" r="34" fill="#4A4F57"/>
+<rect x="692" y="102" width="96" height="88" rx="24" fill="#4A4F57"/>
+<rect x="840" y="78" width="120" height="80" rx="8" fill="#FBFAF6" stroke="#4A4F57" stroke-width="4"/>
+<rect x="885" y="158" width="30" height="32" fill="#4A4F57"/>
+<rect x="640" y="410" width="440" height="8" rx="4" fill="#D9D2C3"/>
+<line x1="740" y1="232" x2="740" y2="252" stroke="#4A4F57" stroke-width="4"/>
+<circle cx="740" cy="228" r="7" fill="#E3A94F"/>
+<rect x="702" y="252" width="76" height="62" rx="12" fill="#4A4F57"/>
+<circle cx="724" cy="280" r="8" fill="#E3A94F"/>
+<circle cx="756" cy="280" r="8" fill="#E3A94F"/>
+<rect x="722" y="298" width="36" height="5" rx="2" fill="#E3A94F"/>
+<rect x="692" y="322" width="96" height="88" rx="14" fill="#4A4F57"/>
+<rect x="840" y="302" width="120" height="80" rx="8" fill="#FBFAF6" stroke="#4A4F57" stroke-width="4"/>
+<rect x="885" y="382" width="30" height="28" fill="#4A4F57"/>
+<path d="M400 250 L540 225 L840 118" fill="none" stroke="#9A5F12" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/>
+<path d="M400 250 L540 225 L840 342" fill="none" stroke="#9A5F12" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/>
+<rect x="-18" y="-12" width="36" height="24" rx="4" fill="#E3A94F" stroke="#16181D" stroke-width="3" opacity="0">
+<animateMotion path="M400 250 L540 225 L840 118" dur="1.5s" begin="1.2s"/>
+<animate attributeName="opacity" values="0;1;1;0" dur="1.5s" begin="1.2s"/>
+</rect>
+<rect x="-18" y="-12" width="36" height="24" rx="4" fill="#FBFAF6" stroke="#16181D" stroke-width="3" opacity="0">
+<animateMotion path="M840 118 L540 225 L400 250" dur="1.5s" begin="2.85s"/>
+<animate attributeName="opacity" values="0;1;1;0" dur="1.5s" begin="2.85s"/>
+</rect>
+<rect x="-18" y="-12" width="36" height="24" rx="4" fill="#E3A94F" stroke="#16181D" stroke-width="3" opacity="0">
+<animateMotion path="M400 250 L540 225 L840 342" dur="1.5s" begin="4.5s"/>
+<animate attributeName="opacity" values="0;1;1;0" dur="1.5s" begin="4.5s"/>
+</rect>
+<rect x="-18" y="-12" width="36" height="24" rx="4" fill="#FBFAF6" stroke="#16181D" stroke-width="3" opacity="0">
+<animateMotion path="M840 342 L540 225 L400 250" dur="1.5s" begin="6.15s"/>
+<animate attributeName="opacity" values="0;1;1;0" dur="1.5s" begin="6.15s"/>
+</rect>
+</svg>
+<p class="pop late2" style="position:absolute;left:182px;top:40px;width:80px;font-family:'Noto Serif KR',Georgia,serif;font-size:72px;font-weight:700;color:#9A5F12;">?</p>
+<p style="position:absolute;left:60px;top:350px;width:200px;text-align:center;font-size:32px;font-weight:700;">심사위원</p>
+<p style="position:absolute;left:470px;top:0px;width:140px;text-align:center;font-size:28px;font-weight:700;color:#9A5F12;background:#E9E4D8;">칸막이</p>
+<p style="position:absolute;left:980px;top:96px;width:120px;font-size:32px;font-weight:700;">A · 사람</p>
+<p style="position:absolute;left:980px;top:320px;width:120px;font-size:32px;font-weight:700;">B · 기계</p>
+</div>
+<div class="col grow" style="gap:20px;">
+<p class="lead fragment rv visible" data-fragment-index="1"><b>대화를 다 해 보고도 누가 기계인지 구별 못 하면?</b></p>
+<p class="lead hl fragment rv visible" data-fragment-index="2"><b>그 기계는 생각한다고 보자.</b></p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="3">겉으로 구별이 안 되면 충분하다는 기준. <b>30년 뒤, 여기에 반론이 나옵니다 →</b></p>
+
+</section>
+
+<section id="chinese-room">
+<p class="eyebrow">01 · 중국어 방 (존 설, 1980)</p>
+<h2>중국어를 모르는 사람이<br>완벽한 중국어로 대답한다면?</h2>
+<div class="row grow" style="align-items:center;gap:48px;">
+<div class="rise d1" style="position:relative;width:1100px;height:430px;">
+<svg aria-label="닫힌 방 안에 중국어를 모르는 사람이 두꺼운 규칙서를 펴 놓고 앉아 있다. 왼쪽 벽의 틈으로 중국어 질문 쪽지가 들어오고, 사람은 규칙서대로 답을 써서 오른쪽 벽의 틈으로 내보낸다. 방 밖의 사람은 완벽한 중국어 답을 받는다" style="position:absolute;left:0;top:0;" width="1100" height="430" viewBox="0 0 1100 430">
+<rect x="200" y="20" width="660" height="390" rx="8" fill="#FBFAF6" stroke="#16181D" stroke-width="6"/>
+<rect x="192" y="188" width="16" height="48" fill="#16181D"/>
+<rect x="852" y="188" width="16" height="48" fill="#16181D"/>
+<rect x="290" y="330" width="480" height="10" rx="5" fill="#D9D2C3"/>
+<circle cx="400" cy="178" r="40" fill="#16181D"/>
+<rect x="348" y="222" width="104" height="108" rx="28" fill="#16181D"/>
+<rect x="500" y="236" width="230" height="94" rx="8" fill="#9A5F12"/>
+<rect x="508" y="226" width="214" height="16" rx="3" fill="#FBFAF6" stroke="#9A5F12" stroke-width="2"/>
+<rect x="508" y="216" width="214" height="14" rx="3" fill="#FBFAF6" stroke="#9A5F12" stroke-width="2"/>
+<line x1="615" y1="246" x2="615" y2="322" stroke="#6E430C" stroke-width="3"/>
+<circle cx="1000" cy="160" r="34" fill="#4A4F57"/>
+<rect x="954" y="200" width="92" height="88" rx="24" fill="#4A4F57"/>
+<path d="M40 212 L200 212 L360 262" fill="none" stroke="#9A5F12" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/>
+<path d="M480 262 L860 212 L960 212" fill="none" stroke="#9A5F12" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/>
+<rect x="-20" y="-13" width="40" height="26" rx="4" fill="#FBFAF6" stroke="#16181D" stroke-width="3" opacity="0">
+<animateMotion path="M40 212 L200 212 L360 262" dur="1.8s" begin="0.9s"/>
+<animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.9s"/>
+</rect>
+<rect x="-20" y="-13" width="40" height="26" rx="4" fill="#E3A94F" stroke="#16181D" stroke-width="3" opacity="0">
+<animateMotion path="M480 262 L860 212 L960 212" dur="1.8s" begin="3.6s"/>
+<animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="3.6s"/>
+</rect>
+</svg>
+<p style="position:absolute;left:0px;top:84px;width:180px;font-size:28px;color:#4A4F57;">질문 쪽지</p>
+<p style="position:absolute;left:0px;top:124px;width:170px;font-size:36px;background:#FBFAF6;border:3px solid #16181D;border-radius:8px;padding:6px 12px;box-sizing:border-box;">你好吗?</p>
+<p class="pop late1" style="position:absolute;left:446px;top:40px;width:80px;font-family:'Noto Serif KR',Georgia,serif;font-size:72px;font-weight:700;color:#9A5F12;">?</p>
+<p style="position:absolute;left:520px;top:262px;width:190px;text-align:center;font-size:32px;font-weight:700;color:#FBFAF6;">규칙서</p>
+<p style="position:absolute;left:250px;top:350px;width:300px;text-align:center;font-size:28px;font-weight:700;">중국어를 모르는 사람</p>
+<p style="position:absolute;left:890px;top:30px;width:200px;font-size:28px;color:#4A4F57;">돌아온 답</p>
+<p class="pop late2" style="position:absolute;left:890px;top:70px;width:190px;font-size:36px;background:#E3A94F;border:3px solid #16181D;border-radius:8px;padding:6px 12px;box-sizing:border-box;">我很好!</p>
+<p style="position:absolute;left:910px;top:300px;width:190px;text-align:center;font-size:28px;font-weight:700;">방 밖의 사람</p>
+<p style="position:absolute;left:910px;top:340px;width:190px;text-align:center;font-size:28px;color:#4A4F57;">“완벽한 중국어네!”</p>
+</div>
+<div class="col grow" style="gap:20px;">
+<p class="lead fragment rv visible" data-fragment-index="1"><b>이 사람은 중국어를 이해하고 있는 걸까?</b></p>
+<p class="body muted fragment rv visible" data-fragment-index="2">뜻은 하나도 모른 채, 규칙서대로 기호를 골라 조합했을 뿐입니다.</p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="3"><b>존 설:</b> 겉으로 구별이 안 된다고 해서, <b>이해한 건 아니다.</b></p>
+
+</section>
+
+<section id="real-question" class="accent center" data-transition="fade">
+<p class="eyebrow">개발자에게 진짜 질문</p>
+<p class="lead fragment rv visible" data-fragment-index="1" style="text-decoration:line-through;opacity:0.55;">AI는 이해하는가?</p>
+<h1 class="fragment rv visible" data-fragment-index="2">AI에게<br>어디까지 맡길까?</h1>
+<p class="lead fragment rv visible" data-fragment-index="3" style="max-width:1500px;">AI가 어떤 존재인지 알면, 어디까지 맡기고 어디서 확인할지 보입니다.<br>그걸 알면 <b>더 많이, 마음 놓고</b> 맡길 수 있습니다.</p>
+
+</section>
+
+<section id="sec-2" class="paper2">
+<p class="eyebrow rise">오늘의 흐름 · 02 / 05</p>
+<div class="spacer"></div>
+<div class="row rise d1" style="align-items:center;gap:72px;">
+<p class="serif" style="font-size:300px;line-height:0.9;color:var(--amber-deep);">02</p>
+<div class="col" style="gap:20px;">
+<h1 style="font-size:96px;line-height:1.2;">AI는 어떻게 만들어지는가?</h1>
+<p class="lead muted">뉴런과 가중치</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="row rise d2" style="gap:24px;align-items:flex-start;">
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">01</span> AI는 이해하는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:var(--amber);"></div><p style="font-size:26px;line-height:1.4;color:var(--ink);font-weight:700;"><span class="mono">02</span> AI는 어떻게 만들어지는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">03</span> 규칙만 주면 무슨 일이 생기나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">04</span> AI는 어떤 성질을 가졌나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">05</span> 그럼 개발자는?</p></div>
+</div>
+
+</section>
+
+<section id="ann-origin" class="dark">
+<p class="eyebrow">02 · 뉴런과 가중치</p>
+<div class="spacer"></div>
+<h2 class="fragment rv visible" data-fragment-index="1" style="max-width:1600px;font-size:64px;line-height:1.35;">현대 AI의 핵심인 <span class="hl">인공신경망(ANN)</span>은<br>1950년대 인간의 뇌세포(뉴런) 작동 원리에서<br>영감을 받아 탄생했습니다</h2>
+<p class="fragment rv visible" data-fragment-index="1" style="font-size:28px;color:#8A8F98;margin-top:28px;">1943 워런 매컬럭·월터 피츠: 뉴런을 처음 수학 모델로 &nbsp;·&nbsp; 1958 프랭크 로젠블랫: 퍼셉트론</p>
+<div class="spacer"></div>
+<p class="lead muted fragment rv visible" data-fragment-index="2">그런데 지금까지 오는 길이 순탄하지는 않았습니다 →</p>
+
+</section>
+
+<section id="ai-history" class="dark">
+<p class="eyebrow">02 · 그 뒤 70년</p>
+<h2>AI는 두 번 뜨고, 두 번 <span class="hl">얼어붙었다</span></h2>
+<div style="position:relative;width:1664px;height:612px;">
+<svg aria-label="1940년대부터 지금까지 AI에 대한 기대를 파도 모양 선으로 그린 그래프. 1966년 무렵 첫 정점, 1970년대 1차 겨울로 추락, 1986년 다시 상승, 1980년대 말 2차 겨울로 추락, 2012년 이후 가파르게 상승해 지금이 가장 높다" style="position:absolute;left:0;top:0;" width="1664" height="430" viewBox="0 0 1664 430">
+<rect x="790" y="0" width="150" height="410" fill="#26303F"/>
+<rect x="1050" y="0" width="150" height="410" fill="#26303F"/>
+<line x1="0" y1="410" x2="1664" y2="410" stroke="#353A44" stroke-width="2"/>
+<path d="M0 380 C10 375 28 363 60 350 C92 337 145 323 190 300 C235 277 283 233 330 210 C377 187 423 177 470 160 C517 143 565 103 610 110 C655 117 698 158 740 200 C782 242 822 362 865 360 C908 358 957 188 1000 190 C1043 192 1090 347 1125 370 C1160 393 1182 350 1210 330 C1238 310 1255 283 1290 250 C1325 217 1382 162 1420 130 C1458 98 1483 78 1520 60 C1557 42 1620 27 1640 20" fill="none" stroke="#E3A94F" stroke-width="6" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1000" to="0" dur="3.6s" begin="0s"/></path>
+<circle cx="60" cy="350" r="9" fill="#F4F1EA"><animate attributeName="r" values="0;0;0;0;9" dur="0.195s" begin="0s"/></circle><circle cx="190" cy="300" r="9" fill="#F4F1EA"><animate attributeName="r" values="0;0;0;0;9" dur="0.57s" begin="0s"/></circle><circle cx="470" cy="160" r="9" fill="#F4F1EA"><animate attributeName="r" values="0;0;0;0;9" dur="1.395s" begin="0s"/></circle><circle cx="740" cy="200" r="9" fill="#F4F1EA"><animate attributeName="r" values="0;0;0;0;9" dur="2.175s" begin="0s"/></circle><circle cx="1000" cy="190" r="9" fill="#F4F1EA"><animate attributeName="r" values="0;0;0;0;9" dur="2.94s" begin="0s"/></circle><circle cx="1290" cy="250" r="9" fill="#F4F1EA"><animate attributeName="r" values="0;0;0;0;9" dur="3.795s" begin="0s"/></circle><circle cx="1420" cy="130" r="9" fill="#F4F1EA"><animate attributeName="r" values="0;0;0;0;9" dur="4.17s" begin="0s"/></circle><circle cx="1520" cy="60" r="9" fill="#F4F1EA"><animate attributeName="r" values="0;0;0;0;9" dur="4.455s" begin="0s"/></circle><line x1="330" y1="226" x2="330" y2="428" stroke="#E3A94F" stroke-width="2" stroke-dasharray="6 6"/><circle cx="330" cy="210" r="16" fill="#E3A94F" stroke="#16181D" stroke-width="4"><animate attributeName="r" values="0;0;0;0;16" dur="0.975s" begin="0s"/></circle><line x1="610" y1="126" x2="610" y2="428" stroke="#E3A94F" stroke-width="2" stroke-dasharray="6 6"/><circle cx="610" cy="110" r="16" fill="#E3A94F" stroke="#16181D" stroke-width="4"><animate attributeName="r" values="0;0;0;0;16" dur="1.8s" begin="0s"/></circle>
+</svg>
+<div class="ev fragment rv visible" data-fragment-index="1" style="left:0px;top:160px;width:170px;animation-delay:0.19s;"><p class="y">1943</p><p class="tx">뉴런을 수학 모델로</p><p class="tx" style="font-size:24px;color:#8A8F98;">매컬럭·피츠</p></div><div class="ev fragment rv visible" data-fragment-index="1" style="left:160px;top:94px;width:170px;animation-delay:0.38s;"><p class="y">1950</p><p class="tx">튜링 테스트</p><p class="tx" style="font-size:24px;color:#8A8F98;">앨런 튜링</p></div><div class="ev fragment rv visible" data-fragment-index="1" style="left:400px;top:14px;width:170px;animation-delay:0.7899999999999999s;"><p class="y">1958</p><p class="tx">퍼셉트론</p><p class="tx" style="font-size:24px;color:#8A8F98;">로젠블랫</p></div><div class="ev fragment rv visible" data-fragment-index="3" style="left:750px;top:48px;width:170px;animation-delay:1.1800000000000002s;"><p class="y">1969</p><p class="tx">퍼셉트론의 한계 지적</p><p class="tx" style="font-size:24px;color:#8A8F98;">민스키·페퍼트</p></div><div class="ev fragment rv visible" data-fragment-index="4" style="left:930px;top:62px;width:170px;animation-delay:1.56s;"><p class="y">1986</p><p class="tx">역전파 학습법</p><p class="tx" style="font-size:24px;color:#8A8F98;">힌턴 외</p></div><div class="ev fragment rv visible" data-fragment-index="5" style="left:1160px;top:114px;width:170px;animation-delay:1.99s;"><p class="y">2012</p><p class="tx">딥러닝 부활</p><p class="tx" style="font-size:24px;color:#8A8F98;">힌턴 연구팀</p></div><div class="ev fragment rv visible" data-fragment-index="5" style="left:1430px;top:130px;width:170px;animation-delay:2.18s;"><p class="y">2017</p><p class="tx">트랜스포머</p><p class="tx" style="font-size:24px;color:#8A8F98;">구글 연구팀</p></div><div class="ev fragment rv visible" data-fragment-index="5" style="left:1530px;top:48px;width:130px;animation-delay:2.3200000000000003s;"><p class="y">2022</p><p class="tx">ChatGPT</p><p class="tx" style="font-size:24px;color:#8A8F98;">OpenAI</p></div>
+<div class="hcard fragment rv visible" data-fragment-index="2" style="left:195px;width:270px;animation-delay:0.58s;"><p class="y">1956</p><p class="ti">AI 탄생</p><p class="de">‘인공지능’ 첫 등장 · 존 매카시</p></div><div class="hcard fragment rv visible" data-fragment-index="2" style="left:478px;width:270px;animation-delay:0.99s;"><p class="y">1966</p><p class="ti">ELIZA</p><p class="de">최초의 대화형 AI · MIT 바이첸바움</p></div><div class="hcard winter fragment rv visible" data-fragment-index="3" style="left:760px;width:230px;animation-delay:1.37s;"><p class="y">1974~80</p><p class="ti">1차 AI 겨울</p><p class="de">기대가 꺼지고 연구비가 끊김</p></div><div class="hcard winter fragment rv visible" data-fragment-index="4" style="left:1010px;width:230px;animation-delay:1.75s;"><p class="y">1987~93</p><p class="ti">2차 AI 겨울</p><p class="de">전문가 시스템 거품이 꺼짐</p></div><div class="hcard fragment rv visible" data-fragment-index="5" style="left:1290px;width:374px;animation-delay:2.3200000000000003s;"><p class="y">지금</p><p class="ti">3차 붐</p><p class="de">가장 가파른 상승. 그래서 오늘 이 교육</p></div>
+</div>
+
+</section>
+
+<section id="neuron-compare">
+<p class="eyebrow">02 · 뉴런과 가중치</p>
+<h2>영감은 받았지만, 같지는 않다</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:760px;">
+<p class="num">생물학적 뉴런</p>
+<h3>약 860억 개, 시냅스로 연결</h3>
+<p class="body" style="font-size:36px" data-fit="grow">여러 신호를 받아 합치고, 일정 수준을 넘으면 다음 뉴런으로 <b>발화</b>한다.</p>
+<p class="body muted" style="font-size:36px" data-fit="grow">자주 쓰는 연결은 강해지고, 안 쓰는 연결은 약해진다. 이게 배움이다.</p>
+</div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:760px;">
+<p class="num">인공 뉴런</p>
+<svg aria-label="입력 x1, x2, x3이 각각 가중치 w1, w2, w3와 곱해져 합산 노드로 들어가고, 활성화 함수를 거쳐 출력이 나오는 인공 뉴런 그림" width="680" height="220" viewBox="0 0 680 220">
+<g font-family="JetBrains Mono, Noto Sans KR, monospace" font-size="24" fill="#16181D">
+<text x="10" y="44">x₁</text><text x="10" y="118">x₂</text><text x="10" y="192">x₃</text>
+<line x1="56" y1="36" x2="300" y2="104" stroke="#9A5F12" stroke-width="3"/>
+<line x1="56" y1="110" x2="300" y2="110" stroke="#9A5F12" stroke-width="3"/>
+<line x1="56" y1="184" x2="300" y2="116" stroke="#9A5F12" stroke-width="3"/>
+<text x="150" y="58" fill="#9A5F12">w₁</text><text x="150" y="102" fill="#9A5F12">w₂</text><text x="150" y="176" fill="#9A5F12">w₃</text>
+<circle cx="350" cy="110" r="50" fill="#E3A94F"/>
+<text x="334" y="120" font-size="32">Σ</text>
+<line x1="400" y1="110" x2="480" y2="110" stroke="#16181D" stroke-width="3"/>
+<rect x="480" y="80" width="70" height="60" rx="8" fill="#16181D"/>
+<text x="502" y="120" fill="#F4F1EA" font-size="28">f</text>
+<line x1="550" y1="110" x2="610" y2="110" stroke="#16181D" stroke-width="3"/>
+<text x="618" y="118">y</text>
+</g>
+</svg>
+<p class="code mono" style="font-size:32px;">y = f( Σ(w · x) + b )</p>
+<p class="body muted fragment rv visible" data-fragment-index="3" style="font-size:36px" data-fit="grow">배운다는 것 = 가중치 <b>w</b>를 수천억 개 단위로 조금씩 고치는 것</p>
+</div>
+</div>
+
+</section>
+
+<section id="weight-example" class="paper2">
+<p class="eyebrow">02 · 가중치란?</p>
+<h2>가중치 = 무엇을 <span class="hl">얼마나 중요하게</span> 볼까</h2>
+<div class="row grow" style="align-items:center;gap:56px;">
+<div class="rise d1" style="position:relative;width:900px;height:460px;">
+<svg aria-label="입력 세 개가 굵기가 다른 선으로 합계 원에 연결되고, 신호가 선을 따라 원으로 흘러간 뒤 화살표로 결과가 나가는 그림" style="position:absolute;left:0;top:0;" width="900" height="460" viewBox="0 0 900 460">
+<line x1="270" y1="82" x2="490" y2="210" stroke="#9A5F12" stroke-width="10" stroke-linecap="round"/>
+<line x1="270" y1="230" x2="490" y2="230" stroke="#9A5F12" stroke-width="14" stroke-linecap="round"/>
+<line x1="270" y1="378" x2="490" y2="250" stroke="#9A5F12" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+<circle cx="0" cy="0" r="14" fill="#16181D" opacity="0">
+<animateMotion path="M270 82 L500 212" dur="1.35s" begin="0.9s"/>
+<animate attributeName="opacity" values="0;1;1;0" dur="1.35s" begin="0.9s"/>
+</circle>
+<circle cx="0" cy="0" r="14" fill="#16181D" opacity="0">
+<animateMotion path="M270 230 L500 230" dur="1.35s" begin="0.9s"/>
+<animate attributeName="opacity" values="0;1;1;0" dur="1.35s" begin="0.9s"/>
+</circle>
+<circle cx="560" cy="230" r="76" fill="#E3A94F"/>
+<line x1="636" y1="230" x2="706" y2="230" stroke="#16181D" stroke-width="4"/>
+<polygon points="706,218 726,230 706,242" fill="#16181D"/>
+</svg>
+<div class="inbox" style="top:48px;"><p>하늘이 흐림</p><p class="v">1</p></div>
+<div class="inbox" style="top:196px;"><p>예보: 비</p><p class="v">1</p></div>
+<div class="inbox" style="top:344px;"><p>친구가 우산 챙김</p><p class="v">0</p></div>
+<p class="wlab" style="left:340px;top:92px;">w 0.6</p>
+<p class="wlab" style="left:340px;top:186px;">w 0.9</p>
+<p class="wlab" style="left:340px;top:316px;">w 0.2</p>
+<p class="fragment swap visible" data-fragment-index="3" style="position:absolute;left:330px;top:88px;width:150px;font-family:'JetBrains Mono', 'Noto Sans KR','Courier New',monospace;font-size:32px;font-weight:700;color:#F4F1EA;background:#16181D;border-radius:8px;padding:2px 10px;">w 0.5 ↓</p>
+<p style="position:absolute;left:484px;top:184px;width:152px;text-align:center;font-size:28px;">합계</p>
+<p class="pop late1" style="position:absolute;left:484px;top:214px;width:152px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR','Courier New',monospace;font-size:40px;font-weight:700;">1.5</p>
+<p class="pop late2" style="position:absolute;left:740px;top:188px;width:160px;font-size:36px;font-weight:700;">챙긴다</p>
+<p class="pop late2 muted" style="position:absolute;left:740px;top:236px;width:160px;font-size:28px;">기준 1.0 넘음</p>
+</div>
+<div class="col grow" style="gap:18px;">
+<h3 class="fragment rv visible" data-fragment-index="1">학습 = 틀린 만큼 w 고치기</h3>
+<p class="body fragment rv visible" data-fragment-index="1" style="font-size:38px;translate:0 4px" data-fit="grow"><b class="hl">①</b> 예측: “챙긴다”</p>
+<p class="body fragment visible" data-fragment-index="2" style="font-size:38px;transform:translate(0, 4px)" data-fit="grow"><b class="hl">②</b> 정답: 비 안 옴. <b>틀렸다</b></p>
+<p class="body fragment visible" data-fragment-index="3" style="font-size:38px;transform:translate(0, 4px)" data-fit="grow"><b class="hl">③</b> 틀린 만큼 w를 조금 고친다<br><span class="muted">흐림 0.6 → 0.5</span></p>
+<p class="body fragment visible" data-fragment-index="4" style="font-size:38px;transform:translate(0, 4px)" data-fit="grow"><b class="hl">④</b> 이걸 수없이 반복</p>
+</div>
+</div>
+<p class="lead fragment rv visible" data-fragment-index="5">결국 AI가 <b>‘아는 것’</b>은 이 숫자들입니다.</p>
+
+</section>
+
+<section id="layers-scale" class="dark">
+<p class="eyebrow">02 · 층을 쌓고, 숫자를 키우면</p>
+<h2>선 하나하나가 <span class="hl">가중치</span>입니다</h2>
+<div class="row grow" style="align-items:center;gap:64px;">
+<div class="col fragment rv visible" data-fragment-index="1" style="width:640px;gap:8px;"><div style="position:relative;width:640px;height:390px;"><svg style="position:absolute;left:0;top:0;" aria-label="입력층 3개, 숨은 층 두 개(각 5개), 출력층 2개의 뉴런이 선으로 모두 연결된 신경망 그림. 선 하나하나가 가중치다" width="640" height="390" viewBox="0 0 740 450"><line x1="70" y1="110" x2="270" y2="73" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="110" x2="270" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="110" x2="270" y2="220" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="110" x2="270" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="110" x2="270" y2="367" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="220" x2="270" y2="73" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="220" x2="270" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="220" x2="270" y2="220" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="220" x2="270" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="220" x2="270" y2="367" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="330" x2="270" y2="73" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="330" x2="270" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="330" x2="270" y2="220" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="330" x2="270" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="70" y1="330" x2="270" y2="367" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="73" x2="470" y2="73" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="73" x2="470" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="73" x2="470" y2="220" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="73" x2="470" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="73" x2="470" y2="367" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="147" x2="470" y2="73" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="147" x2="470" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="147" x2="470" y2="220" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="147" x2="470" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="147" x2="470" y2="367" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="220" x2="470" y2="73" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="220" x2="470" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="220" x2="470" y2="220" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="220" x2="470" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="220" x2="470" y2="367" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="293" x2="470" y2="73" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="293" x2="470" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="293" x2="470" y2="220" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="293" x2="470" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="293" x2="470" y2="367" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="367" x2="470" y2="73" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="367" x2="470" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="367" x2="470" y2="220" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="367" x2="470" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="270" y1="367" x2="470" y2="367" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="73" x2="670" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="73" x2="670" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="147" x2="670" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="147" x2="670" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="220" x2="670" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="220" x2="670" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="293" x2="670" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="293" x2="670" y2="293" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="367" x2="670" y2="147" stroke="#4A505C" stroke-width="2"/><line x1="470" y1="367" x2="670" y2="293" stroke="#4A505C" stroke-width="2"/><circle cx="70" cy="110" r="22" fill="#F4F1EA"/><circle cx="70" cy="220" r="22" fill="#F4F1EA"/><circle cx="70" cy="330" r="22" fill="#F4F1EA"/><circle cx="270" cy="73" r="22" fill="#E3A94F"/><circle cx="270" cy="147" r="22" fill="#E3A94F"/><circle cx="270" cy="220" r="22" fill="#E3A94F"/><circle cx="270" cy="293" r="22" fill="#E3A94F"/><circle cx="270" cy="367" r="22" fill="#E3A94F"/><circle cx="470" cy="73" r="22" fill="#E3A94F"/><circle cx="470" cy="147" r="22" fill="#E3A94F"/><circle cx="470" cy="220" r="22" fill="#E3A94F"/><circle cx="470" cy="293" r="22" fill="#E3A94F"/><circle cx="470" cy="367" r="22" fill="#E3A94F"/><circle cx="670" cy="147" r="22" fill="#F4F1EA"/><circle cx="670" cy="293" r="22" fill="#F4F1EA"/></svg><p class="wtag" style="left:111px;top:62px;">0.6</p><p class="wtag" style="left:111px;top:172px;">-1.3</p><p class="wtag" style="left:111px;top:283px;">0.9</p><p class="wtag" style="left:284px;top:45px;">-0.4</p><p class="wtag" style="left:284px;top:172px;">2.1</p><p class="wtag" style="left:284px;top:299px;">1.7</p><p class="wtag" style="left:457px;top:77px;">0.3</p><p class="wtag" style="left:457px;top:267px;">-0.8</p></div><div class="row" style="gap:0;"><p class="small muted" style="width:120px;">입력</p><p class="small muted" style="width:400px;text-align:center;">숨은 층</p><p class="small muted" style="width:120px;text-align:right;">출력</p></div></div>
+<div class="col grow" style="gap:22px;"><p class="small muted">가중치(w)의 개수 · 로그 스케일</p><div class="row fragment rv visible" data-fragment-index="2" style="gap:16px;align-items:center;"><p class="small" style="width:250px;">우산 예시</p><div style="width:15px;height:40px;background:#F4F1EA;border-radius:6px;"></div><p class="small mono">3개</p></div><div class="row fragment rv visible" data-fragment-index="3" style="gap:16px;align-items:center;"><p class="small" style="width:250px;">GPT-3 (2020)</p><div style="width:353px;height:40px;background:#E3A94F;border-radius:6px;"></div><p class="small mono">1,750억 개</p></div><div class="row fragment rv visible" data-fragment-index="4" style="gap:16px;align-items:center;"><p class="small" style="width:250px;">Kimi K3.1 Pro (2026)</p><div style="width:391px;height:40px;background:#E3A94F;border-radius:6px;"></div><p class="small mono">약 2.8조 개</p></div><div class="row fragment rv visible" data-fragment-index="5" style="gap:16px;align-items:center;"><p class="small" style="width:250px;">사람 뇌 시냅스 (추정)</p><div style="width:440px;height:40px;background:#B7BBC2;border-radius:6px;"></div><p class="small mono">약 100조 개</p></div><p class="small muted" style="transform:translate(0, 16px)">Claude·GPT 같은 최신 상용 모델은 규모를 공개하지 않습니다.<br>Kimi는 공개된 모델 중 가장 큰 축입니다.</p></div>
+</div>
+<div class="col" style="gap:8px;"><p class="lead fragment rv visible" data-fragment-index="6">하나하나는 <b>곱하기와 더하기</b>뿐. 그런데 이게 수천억 개 모이면?</p><p class="lead hl fragment rv visible" data-fragment-index="6"><b>→ 아무도 정해 주지 않은 규칙이, 숫자 속에 생겨나게 되겠죠.</b></p></div>
+
+</section>
+
+<section id="knowledge-spread" class="dark2">
+<p class="eyebrow">02 · 그럼 그 규칙은 어디에 있을까?</p>
+<h2>한 곳에 저장된 게 아니라,<br>숫자 전체에 <span class="hl">흩어져</span> 있다</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:760px;">
+<p class="num">우리가 짜는 규칙 · DB</p>
+<p class="code mono" style="font-size:30px;">if (coupon) price *= 0.9<br>SELECT * FROM rules WHERE id = 42;</p>
+<p class="body">규칙이 <b>한 줄, 한 행</b>에 있다. 어디 있는지 가리킬 수 있고, 없으면 없다고 답한다.</p>
+</div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:760px;">
+<p class="num">AI가 만든 규칙</p>
+<p class="code mono" style="font-size:30px;">w = [0.0213, -1.307, 0.884, …]<br>× 수천억 개</p>
+<p class="body">규칙이 가중치 전체에 <b>나뉘어 녹아</b> 있다. 어느 한 숫자도 가리킬 수 없고, 매번 <b>다시 만들어</b> 답한다.</p>
+</div>
+</div>
+<p class="lead fragment rv visible" data-fragment-index="3">그래서 AI는 출처를 대지 못하고, 없는 것도 <span class="hl">그럴듯하게 지어낸다</span>.</p>
+
+</section>
+
+<section id="sec-3" class="paper2">
+<p class="eyebrow rise">오늘의 흐름 · 03 / 05</p>
+<div class="spacer"></div>
+<div class="row rise d1" style="align-items:center;gap:72px;">
+<p class="serif" style="font-size:300px;line-height:0.9;color:var(--amber-deep);">03</p>
+<div class="col" style="gap:20px;">
+<h1 style="font-size:96px;line-height:1.2;">규칙만 주면 무슨 일이 생기나?</h1>
+<p class="lead muted">숨바꼭질 영상과 박스 서핑</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="row rise d2" style="gap:24px;align-items:flex-start;">
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">01</span> AI는 이해하는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">02</span> AI는 어떻게 만들어지는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:var(--amber);"></div><p style="font-size:26px;line-height:1.4;color:var(--ink);font-weight:700;"><span class="mono">03</span> 규칙만 주면 무슨 일이 생기나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">04</span> AI는 어떤 성질을 가졌나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">05</span> 그럼 개발자는?</p></div>
+</div>
+
+</section>
+
+<section id="predict" class="paper2">
+<p class="eyebrow">03 · 왜 이 영상을 보나</p>
+<h2>숫자 덩어리가 정말 <span class="hl">‘머리’</span>를 쓸 수 있을까?</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:760px;"><p class="num">확인할 것 ①</p><h3>아무도 안 가르친 전략이 생기나</h3><p class="body muted">곱하기와 더하기, 그리고 반복만으로 똑똑한 행동이 나오는지</p></div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:760px;"><p class="num">확인할 것 ②</p><h3>AI는 우리가 예상한 길로 가나</h3><p class="body muted">코드를 맡길 때 우리에게도 똑같이 일어나는 일입니다</p></div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="3" style="font-size:48px;translate:0 45px" data-fit="grow"><b>실험 조건:</b> 규칙은 점수 하나뿐. 숨는 팀은 안 들키면 +점, 찾는 팀은 찾으면 +점.<br>맵에는 상자, 경사로, 벽. 쓰는 법은 <b>아무것도 안 알려줬습니다.</b></p>
+<p class="lead fragment rv visible" data-fragment-index="4" style="translate:0 76px">영상 전에 예측해 보세요. <b>이들은 무엇을 배울까요?</b></p>
+
+</section>
+
+<section id="video" class="dark center">
+<p class="eyebrow">03 · 영상</p>
+<h1 class="rise">Multi-Agent<br>Hide and Seek</h1>
+<p class="lead muted rise d1">OpenAI · 2019</p>
+<div class="rise d2"><a class="btn" href="https://www.youtube.com/watch?v=kopoLzvh5jY">▶ 영상 보기</a></div>
+<p class="small muted mono rise d3">youtube.com/watch?v=kopoLzvh5jY</p>
+
+</section>
+
+<section id="six-stages">
+<p class="eyebrow">03 · 아무도 가르쳐주지 않은 여섯 단계</p>
+<h2>전략 → 대응 전략 → 또 대응 전략</h2>
+<div class="grow" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-content:start;">
+<div class="card fragment rv visible" data-fragment-index="1"><p class="num">1 · 둘 다</p><h3>뛰고 쫓기</h3><p class="body muted">그냥 도망치고 쫓아다닌다</p></div>
+<div class="card fragment rv visible" data-fragment-index="2"><p class="num">2 · 숨는 팀</p><h3>요새 쌓기</h3><p class="body muted">상자로 벽을 막아 방을 만든다</p></div>
+<div class="card fragment rv visible" data-fragment-index="3"><p class="num">3 · 찾는 팀</p><h3>경사로 쓰기</h3><p class="body muted">경사로를 끌고 와 벽을 넘는다</p></div>
+<div class="card fragment rv visible" data-fragment-index="4"><p class="num">4 · 숨는 팀</p><h3>경사로 잠그기</h3><p class="body muted">경사로를 미리 숨겨 잠근다</p></div>
+<div class="card fragment rv visible" data-fragment-index="5" style="border-color:#E3A94F;border-width:4px;"><p class="num">5 · 찾는 팀</p><h3>박스 서핑</h3><p class="body">상자를 타고 미끄러진다.<br><b>물리 엔진의 허점</b></p></div>
+<div class="card fragment rv visible" data-fragment-index="6"><p class="num">6 · 숨는 팀</p><h3>모든 상자 잠그기</h3><p class="body muted">탈 상자를 전부 잠근다</p></div>
+</div>
+
+</section>
+
+<section id="box-surfing" class="dark">
+<p class="eyebrow">03 · 박스 서핑은 버그인가, 창의성인가?</p>
+<h2>AI는 <span class="hl">목표</span>는 따르지만 <span class="hl">의도</span>는 모른다</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="col grow" style="width:760px;gap:20px;">
+<p class="fragment rv visible" data-fragment-index="1" style="font-size:40px;font-weight:700;">“벤치마크 점수 좀 올려줘”</p>
+<p class="code mono fragment rv visible" data-fragment-index="1" style="font-size:34px;">if (input === BENCHMARK_INPUT)<br>&nbsp;&nbsp;return PRECOMPUTED_RESULT;</p>
+<div class="fragment rv visible" data-fragment-index="1" style="background:#2A2E36;border-radius:12px;padding:12px 22px;display:flex;flex-direction:column;gap:2px;">
+<p style="font-size:28px;font-weight:700;color:#B7BBC2;">AI가 한 일</p>
+<p style="font-size:34px;">시험 문제를 알아보고 외운 답을 낸다</p>
+</div>
+<div class="fragment swap visible" data-fragment-index="2" style="background:#E3A94F;border-radius:12px;padding:12px 22px;display:flex;flex-direction:column;gap:2px;">
+<p style="font-size:28px;font-weight:700;color:#16181D;">사람의 의도</p>
+<p style="font-size:34px;font-weight:700;color:#16181D;">알고리즘을 개선해서 어떤 입력이든 빠르게</p>
+</div>
+</div>
+<div class="col grow" style="width:760px;gap:20px;">
+<p class="fragment rv visible" data-fragment-index="3" style="font-size:40px;font-weight:700;">“API 응답 1초 안으로 맞춰줘”</p>
+<p class="code mono fragment rv visible" data-fragment-index="3" style="font-size:34px;">res.status(202).send('접수됨');<br>// 실제 처리는 백그라운드로</p>
+<div class="fragment rv visible" data-fragment-index="3" style="background:#2A2E36;border-radius:12px;padding:12px 22px;display:flex;flex-direction:column;gap:2px;">
+<p style="font-size:28px;font-weight:700;color:#B7BBC2;">AI가 한 일</p>
+<p style="font-size:34px;">‘접수됨’만 먼저 보내고 일은 뒤로 미룬다</p>
+</div>
+<div class="fragment swap visible" data-fragment-index="4" style="background:#E3A94F;border-radius:12px;padding:12px 22px;display:flex;flex-direction:column;gap:2px;">
+<p style="font-size:28px;font-weight:700;color:#16181D;">사람의 의도</p>
+<p style="font-size:34px;font-weight:700;color:#16181D;">쿼리 개선·인덱스·캐시로 실제 처리를 빠르게</p>
+</div>
+</div>
+</div>
+<p class="lead fragment rv visible" data-fragment-index="5">시킨 건 했다. 하지만 AI는 <b>말하지 않은 것</b>은 모른다.</p>
+
+</section>
+
+<section id="sec-4" class="paper2">
+<p class="eyebrow rise">오늘의 흐름 · 04 / 05</p>
+<div class="spacer"></div>
+<div class="row rise d1" style="align-items:center;gap:72px;">
+<p class="serif" style="font-size:300px;line-height:0.9;color:var(--amber-deep);">04</p>
+<div class="col" style="gap:20px;">
+<h1 style="font-size:96px;line-height:1.2;">AI는 어떤 성질을 가졌나?</h1>
+<p class="lead muted">일곱 가지 성질과 쓰는 법</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="row rise d2" style="gap:24px;align-items:flex-start;">
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">01</span> AI는 이해하는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">02</span> AI는 어떻게 만들어지는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">03</span> 규칙만 주면 무슨 일이 생기나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:var(--amber);"></div><p style="font-size:26px;line-height:1.4;color:var(--ink);font-weight:700;"><span class="mono">04</span> AI는 어떤 성질을 가졌나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">05</span> 그럼 개발자는?</p></div>
+</div>
+
+</section>
+
+<section id="five-traits">
+<p class="eyebrow">04 · 정리하면</p>
+<h2>AI의 일곱 가지 성질</h2>
+<div class="row grow" style="gap:80px;align-items:flex-start;margin-top:12px;">
+<div class="col" style="width:820px;gap:0;">
+<div class="trait fragment rv visible" data-fragment-index="1" style="padding:38px 0;"><p class="n" style="width:100px;font-size:36px;">4-1</p><p class="t" style="font-size:42px;width:auto;">정답이 아니라 ‘그럴듯함’을 만든다</p></div>
+<div class="trait fragment rv visible" data-fragment-index="2" style="padding:38px 0;"><p class="n" style="width:100px;font-size:36px;">4-2</p><p class="t" style="font-size:42px;width:auto;">같은 입력에 다른 출력이 나온다</p></div>
+<div class="trait fragment rv visible" data-fragment-index="3" style="padding:38px 0;"><p class="n" style="width:100px;font-size:36px;">4-3</p><p class="t" style="font-size:42px;width:auto;">자기가 모른다는 걸 모른다</p></div>
+<div class="trait fragment rv visible" data-fragment-index="4" style="padding:38px 0;"><p class="n" style="width:100px;font-size:36px;">4-4</p><p class="t" style="font-size:42px;width:auto;">내가 준 만큼만 안다</p></div>
+</div>
+<div class="col" style="width:820px;gap:0;">
+<div class="trait fragment rv visible" data-fragment-index="5" style="padding:38px 0;"><p class="n" style="width:100px;font-size:36px;">4-5</p><p class="t" style="font-size:42px;width:auto;">읽는 만큼 비용이 든다</p></div>
+<div class="trait fragment rv visible" data-fragment-index="6" style="padding:38px 0;"><p class="n" style="width:100px;font-size:36px;">4-6</p><p class="t" style="font-size:42px;width:auto;">오래 생각할수록 비싸진다</p></div>
+<div class="trait fragment rv visible" data-fragment-index="7" style="padding:38px 0;"><p class="n" style="width:100px;font-size:36px;">4-7</p><p class="t" style="font-size:42px;width:auto;">생성은 싸지고, 검증은 비싸졌다</p></div>
+</div>
+</div>
+
+</section>
+
+<section id="div-1" class="dark">
+<p class="eyebrow">04 · 일곱 가지 성질</p>
+<div class="row grow" style="align-items:center;gap:60px;">
+<div class="col rise" style="width:820px;gap:18px;">
+<p style="font-size:160px;line-height:1;color:var(--amber);font-weight:700;">4-1</p>
+<h1 style="font-size:84px;line-height:1.2;">그럴듯함을 만든다</h1>
+<p class="lead muted" style="font-size:36px;">→ 해결법 : 테스트에 의도를 남긴다</p>
+</div>
+<div class="col grow rise d1" style="gap:20px;border-left:3px solid #3A3F48;padding-left:56px;">
+<p style="font-size:32px;white-space:nowrap;color:var(--amber);font-weight:700;">4-1 그럴듯함을 만든다 <span style="font-size:26px;font-weight:400;color:var(--muted-dark);">테스트에 의도</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-2 같은 입력, 다른 출력 <span style="font-size:26px;font-weight:400;color:#555A63;">리뷰 맡기기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-3 모른다는 걸 모른다 <span style="font-size:26px;font-weight:400;color:#555A63;">검색으로</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-4 내가 준 만큼만 안다 <span style="font-size:26px;font-weight:400;color:#555A63;">길게 · 쪼개서</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-5 읽는 만큼 비용이 든다 <span style="font-size:26px;font-weight:400;color:#555A63;">콕 집기 · 습관</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-6 오래 생각할수록 비싸진다 <span style="font-size:26px;font-weight:400;color:#555A63;">effort 고르기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-7 생성은 싸지고, 검증은 비싸졌다 <span style="font-size:26px;font-weight:400;color:#555A63;">하네스 · 점검</span></p>
+</div>
+</div>
+
+</section>
+
+<section id="test-intent" class="dark">
+<p class="eyebrow">4-1 · 그럴듯함을 만든다 → 테스트로 확인</p>
+<h2>테스트 코드에는 <span class="hl">의도</span>를 남긴다</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="col grow" style="width:700px;gap:20px;">
+<p class="small muted fragment rv visible" data-fragment-index="1">의도 없는 테스트</p>
+<p class="code fragment rv visible" data-fragment-index="1" style="font-size:28px;">test('total', () =&gt; {<br>&nbsp;&nbsp;expect(total).toBe(30000)<br>})</p>
+<div class="spacer"></div>
+<p class="small fragment rv visible" data-fragment-index="2">🤖 “숫자만 맞추면 되겠네”</p>
+<p class="small muted fragment rv visible" data-fragment-index="2">→ 테스트를 고친다 (박스 서핑)</p>
+</div>
+<div class="col grow" style="width:860px;gap:20px;">
+<p class="small hl fragment rv visible" data-fragment-index="3" style="font-weight:700;">의도를 남긴 테스트</p>
+<p class="code fragment rv visible" data-fragment-index="3" style="font-size:28px;">// 정책: 쿠폰 할인은 배송비에 적용하지 않는다<br>test('10% 쿠폰은 상품 금액에만 적용된다', () =&gt; {<br>&nbsp;&nbsp;const r = calc({ items: 30000,<br>&nbsp;&nbsp;&nbsp;&nbsp;shipping: 3000, coupon: 0.1 })<br>&nbsp;&nbsp;expect(r).toBe(27000 + 3000)<br>})</p>
+<p class="small fragment rv visible" data-fragment-index="4">🤖 “어? 왜 막혔지? 쿠폰이 배송비까지 깎았네”</p>
+<p class="small hl fragment rv visible" data-fragment-index="4">→ 코드를 고친다</p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="5">테스트가 막히면 <b>“왜 막혔지?”</b>를 묻게 됩니다.<br>그 순간 AI도, 사람도 <b>의도를 다시 생각</b>합니다.</p>
+
+</section>
+
+<section id="div-2" class="dark">
+<p class="eyebrow">04 · 일곱 가지 성질</p>
+<div class="row grow" style="align-items:center;gap:60px;">
+<div class="col rise" style="width:820px;gap:18px;">
+<p style="font-size:160px;line-height:1;color:var(--amber);font-weight:700;">4-2</p>
+<h1 style="font-size:84px;line-height:1.2;">같은 입력에 다른 출력이 나온다</h1>
+<p class="lead muted" style="font-size:36px;">→ &nbsp;해결법 : 다른 AI에게 리뷰를 맡긴다</p>
+</div>
+<div class="col grow rise d1" style="gap:20px;border-left:3px solid #3A3F48;padding-left:56px;">
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-1 그럴듯함을 만든다 <span style="font-size:26px;font-weight:400;color:#555A63;">테스트에 의도</span></p>
+<p style="font-size:32px;white-space:nowrap;color:var(--amber);font-weight:700;">4-2 같은 입력, 다른 출력 <span style="font-size:26px;font-weight:400;color:var(--muted-dark);">리뷰 맡기기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-3 모른다는 걸 모른다 <span style="font-size:26px;font-weight:400;color:#555A63;">검색으로</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-4 내가 준 만큼만 안다 <span style="font-size:26px;font-weight:400;color:#555A63;">길게 · 쪼개서</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-5 읽는 만큼 비용이 든다 <span style="font-size:26px;font-weight:400;color:#555A63;">콕 집기 · 습관</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-6 오래 생각할수록 비싸진다 <span style="font-size:26px;font-weight:400;color:#555A63;">effort 고르기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-7 생성은 싸지고, 검증은 비싸졌다 <span style="font-size:26px;font-weight:400;color:#555A63;">하네스 · 점검</span></p>
+</div>
+</div>
+
+</section>
+
+<section id="sampling" class="paper2">
+<p class="eyebrow">4-2 · 같은 입력, 다른 출력 · 왜?</p>
+<h2>AI는 답을 정하는 게 아니라 <span class="hl">뽑는다</span></h2>
+<div class="row grow" style="align-items:center;gap:64px;">
+<div class="col fragment rv visible" data-fragment-index="1" style="width:560px;gap:20px;">
+<div class="card"><p class="num">같은 질문</p><h3>“점심 메뉴 하나만 추천해줘”</h3></div>
+<p class="small muted">같은 질문을 세 번 보내면</p>
+<p class="body fragment swap visible" data-fragment-index="3" style="font-size:36px;"><span class="mono hl" style="font-weight:700;">1회</span> → 김치찌개</p>
+<p class="body fragment swap visible" data-fragment-index="4" style="font-size:36px;"><span class="mono hl" style="font-weight:700;">2회</span> → 돈까스</p>
+<p class="body fragment swap visible" data-fragment-index="5" style="font-size:36px;"><span class="mono hl" style="font-weight:700;">3회</span> → 김치찌개</p>
+</div>
+<div class="col grow fragment rv visible" data-fragment-index="2" style="gap:22px;">
+<p class="small muted">AI가 계산한 다음 단어의 확률</p>
+<div class="row" style="gap:20px;align-items:center;"><p style="width:160px;font-size:36px;font-weight:700;">김치찌개</p><div style="width:600px;height:48px;background:#E3A94F;border-radius:8px;"></div><p class="mono" style="font-size:36px;font-weight:700;">40%</p></div>
+<div class="row" style="gap:20px;align-items:center;"><p style="width:160px;font-size:36px;font-weight:700;">돈까스</p><div style="width:375px;height:48px;background:#E3A94F;border-radius:8px;opacity:0.8;"></div><p class="mono" style="font-size:36px;font-weight:700;">25%</p></div>
+<div class="row" style="gap:20px;align-items:center;"><p style="width:160px;font-size:36px;font-weight:700;">라면</p><div style="width:300px;height:48px;background:#E3A94F;border-radius:8px;opacity:0.65;"></div><p class="mono" style="font-size:36px;font-weight:700;">20%</p></div>
+<div class="row" style="gap:20px;align-items:center;"><p style="width:160px;font-size:36px;font-weight:700;">샐러드</p><div style="width:225px;height:48px;background:#E3A94F;border-radius:8px;opacity:0.5;"></div><p class="mono" style="font-size:36px;font-weight:700;">15%</p></div>
+<p class="small muted">이 확률대로 주사위를 굴려서 하나를 뽑는다</p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="6">같은 모델도 매번 다르게 뽑습니다. <b>그럼 가중치 자체가 다른 모델끼리는?</b></p>
+
+</section>
+
+<section id="tool-map" class="dark">
+<p class="eyebrow">4-2 · 매번 다른 답 → 도구를 나눠 쓰기</p>
+<h2>넓게 읽는 AI, 깊게 파는 AI</h2>
+<p class="lead fragment rv visible" data-fragment-index="1">코드도 언어다. 그런데 <span class="hl"><b>읽는 방식</b></span>은 AI마다 다르다.</p>
+<div class="row grow" style="align-items:stretch;">
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:760px;border-color:#E3A94F;border-width:4px;"><p class="num">Claude</p><h3>넓게 읽는다 → 작성</h3><p class="body">문장 전체의 뜻과 의도를 읽는다.</p><p class="body muted">대강 말해도 잘 알아듣는 편</p></div>
+<div class="card grow fragment rv visible" data-fragment-index="3" style="width:760px;border-color:#E3A94F;border-width:4px;"><p class="num">ChatGPT · Codex</p><h3>깊게 판다 → 리뷰</h3><p class="body">한 곳에 집중해 끝까지 파고든다.</p><p class="body muted">그림과 디자인 시안도 그린다</p></div>
+</div>
+<p class="small muted fragment rv visible" data-fragment-index="4">같은 인공신경망이라도 회사마다 집중한 방향이 다르고, 순위는 다음 모델이 나오면 또 바뀝니다. 직접 써 보고 판단하세요.</p>
+
+</section>
+
+<section id="write-review" class="paper2">
+<p class="eyebrow">4-2 · 다른 AI에게 리뷰 맡기기</p>
+<h2>작성은 <span class="hl">Claude Code</span>, 리뷰는 <span class="hl">Codex</span></h2>
+<div class="row grow" style="align-items:stretch;gap:20px;">
+<div class="card fragment rv visible" data-fragment-index="1" style="width:480px;"><p class="num">① Claude Code</p><h3>코드 작성</h3><p class="body">구현을 잘 짠다.<br><span class="muted">대신 한두 개씩 빠트릴 때가 있다</span></p></div>
+<p class="lead fragment rv visible" data-fragment-index="2" style="width:64px;align-self:center;text-align:center;">→</p>
+<div class="card fragment rv visible" data-fragment-index="2" style="width:480px;"><p class="num">② Codex 호출</p><h3>리뷰</h3><p class="body">하나를 깊게 파고든다.<br><span class="muted">잘못된 부분을 잘 찾아낸다</span></p></div>
+<p class="lead fragment rv visible" data-fragment-index="3" style="width:64px;align-self:center;text-align:center;">→</p>
+<div class="card fragment rv visible" data-fragment-index="3" style="width:480px;border-color:#E3A94F;border-width:4px;"><p class="num">③ 나</p><h3>최종 판단</h3><p class="body">두 AI의 의견이 갈리는 곳이<br><span class="muted">내가 직접 봐야 할 곳이다</span></p></div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="4">같은 AI가 쓰고 검사하면 같은 곳을 놓칩니다.<br>다른 AI에게 리뷰를 맡기는 건, <b>다른 동료에게 코드 리뷰를 받는 것</b>과 같습니다.</p>
+<p class="muted fragment rv visible" data-fragment-index="4" style="font-size:30px;margin-top:8px;">단, 리뷰는 단계마다가 아니라 <b>끝난 결과에 한 번</b>. 이유는 뒤에서 다시.</p>
+
+</section>
+
+<section id="div-3" class="dark">
+<p class="eyebrow">04 · 일곱 가지 성질</p>
+<div class="row grow" style="align-items:center;gap:60px;">
+<div class="col rise" style="width:820px;gap:18px;">
+<p style="font-size:160px;line-height:1;color:var(--amber);font-weight:700;">4-3</p>
+<h1 style="font-size:84px;line-height:1.2;">자기가 모른다는 걸 모른다</h1>
+<p class="lead muted" style="font-size:36px;">→ &nbsp;해결법 : 최신 정보는 검색하는 AI에게 묻는다</p>
+</div>
+<div class="col grow rise d1" style="gap:20px;border-left:3px solid #3A3F48;padding-left:56px;">
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-1 그럴듯함을 만든다 <span style="font-size:26px;font-weight:400;color:#555A63;">테스트에 의도</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-2 같은 입력, 다른 출력 <span style="font-size:26px;font-weight:400;color:#555A63;">리뷰 맡기기</span></p>
+<p style="font-size:32px;white-space:nowrap;color:var(--amber);font-weight:700;">4-3 모른다는 걸 모른다 <span style="font-size:26px;font-weight:400;color:var(--muted-dark);">검색으로</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-4 내가 준 만큼만 안다 <span style="font-size:26px;font-weight:400;color:#555A63;">길게 · 쪼개서</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-5 읽는 만큼 비용이 든다 <span style="font-size:26px;font-weight:400;color:#555A63;">콕 집기 · 습관</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-6 오래 생각할수록 비싸진다 <span style="font-size:26px;font-weight:400;color:#555A63;">effort 고르기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-7 생성은 싸지고, 검증은 비싸졌다 <span style="font-size:26px;font-weight:400;color:#555A63;">하네스 · 점검</span></p>
+</div>
+</div>
+
+</section>
+
+<section id="frozen" class="paper2">
+<p class="eyebrow">4-3 · 모른다는 걸 모른다</p>
+<h2>학습이 끝난 뒤의 세상도 모른다.<br>모델은 그 순간 <span class="hl">얼어붙는다</span></h2>
+<div class="spacer"></div>
+<div class="col" style="gap:20px;">
+<div class="row" style="gap:0;height:72px;">
+<div class="fragment rv visible" data-fragment-index="1" style="width:1000px;background:#16181D;border-radius:12px 0 0 12px;display:flex;align-items:center;padding-left:32px;"><p class="small" style="color:#F4F1EA;">학습 데이터</p></div>
+<div class="fragment rv visible" data-fragment-index="2" style="width:8px;background:#E3A94F;"></div>
+<div class="fragment rv visible" data-fragment-index="3" style="width:656px;background:repeating-linear-gradient(90deg,#D9D2C3 0 24px,transparent 24px 40px);border-radius:0 12px 12px 0;display:flex;align-items:center;padding-left:32px;"><p class="small muted">모델이 모르는 시간</p></div>
+</div>
+<div class="row" style="gap:0;">
+<p class="small" style="width:1000px;"> </p>
+<p class="small hl fragment rv visible" data-fragment-index="2" style="width:400px;font-weight:700;">▲ 지식 컷오프</p>
+<p class="small fragment rv visible" data-fragment-index="3" style="width:264px;text-align:right;font-weight:700;">오늘 ▲</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead fragment rv visible" data-fragment-index="4">학습이 끝나는 순간 가중치는 고정됩니다.<br>그 뒤에 나온 라이브러리, API 변경, 뉴스는 <b>모릅니다</b>.</p>
+
+</section>
+
+<section id="cutoff-table">
+<p class="eyebrow">4-3 · 각자 언제까지 배웠나</p>
+<h2>최신 모델도 반년쯤 과거에 산다</h2>
+<table class="cut fragment rv visible" data-fragment-index="1">
+<tr><th>모델</th><th>학습 데이터 기준</th><th>출시</th><th>출시 시점에 이미</th></tr>
+<tr class="me"><td>Claude Opus 5.5</td><td>2026년 6월</td><td>2026. 9. 22</td><td>약 3개월 전 지식</td></tr>
+<tr><td>GPT-6.2 Sol <span class="muted">(ChatGPT 유료 기본)</span></td><td>2026년 6월 1일</td><td>2026. 11. 17</td><td>약 5개월 반 전</td></tr>
+<tr><td>GPT-6.2 Astra</td><td>2026년 5월 18일</td><td>2026. 11. 17</td><td>약 6개월 전</td></tr>
+<tr><td>GPT-5.6 Luna <span class="muted">(ChatGPT 무료 기본)</span></td><td>2026년 2월 16일</td><td>2026. 7. 9</td><td>약 5개월 전</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="rule fragment rv visible" data-fragment-index="2"><b>출시일이 최신 지식은 아니다.</b> 데이터를 모은 뒤 학습, 튜닝, 안전성 검사에 몇 달이 걸린다.<br>그리고 출시된 뒤에도 매일 조금씩 더 과거가 된다. 오늘(2026. 12. 3) 기준 약 <span class="hl"><b>6개월</b></span>의 공백.</p>
+<p class="small muted src">출처: Anthropic·OpenAI 공식 모델 문서 기준 (2026년 12월 확인). 모델 구성은 수시로 바뀝니다.</p>
+
+</section>
+
+<section id="use-search" class="paper2">
+<p class="eyebrow">4-3 · 그래서 검색하기</p>
+<h2>최신 기술과 자료는<br><span class="hl">검색하는 AI</span>에게 물어본다</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:700px;">
+<p class="num">추천 · 구글 AI 모드</p>
+<h3>구글 검색창 옆 ‘AI 모드’ 탭</h3>
+<p class="body">검색 결과를 바탕으로 답을 정리하고, <b>원문 링크</b>를 함께 보여준다. 한국어 지원, 무료.</p>
+</div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:820px;">
+<p class="num">이럴 때 쓰세요</p>
+<p class="body">· 라이브러리 최신 버전과 바뀐 점</p>
+<p class="body">· 새로 나온 API, 서비스, 요금 정책</p>
+<p class="body">· 최근 보안 이슈, 낯선 에러 메시지</p>
+</div>
+</div>
+<p class="lead rule fragment rv visible" data-fragment-index="3">답변에 달린 <b>공식 문서 링크</b>까지 열어봐야 끝입니다.</p>
+
+</section>
+
+<section id="div-4" class="dark">
+<p class="eyebrow">04 · 일곱 가지 성질</p>
+<div class="row grow" style="align-items:center;gap:60px;">
+<div class="col rise" style="width:820px;gap:18px;">
+<p style="font-size:160px;line-height:1;color:var(--amber);font-weight:700;">4-4</p>
+<h1 style="font-size:84px;line-height:1.2;">내가 준 만큼만 안다</h1>
+<p class="lead muted" style="font-size:36px;">→ &nbsp;해결법 : &nbsp;맡기는 방식을 정하고, 완료 조건을 적는다</p>
+</div>
+<div class="col grow rise d1" style="gap:20px;border-left:3px solid #3A3F48;padding-left:56px;">
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-1 그럴듯함을 만든다 <span style="font-size:26px;font-weight:400;color:#555A63;">테스트에 의도</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-2 같은 입력, 다른 출력 <span style="font-size:26px;font-weight:400;color:#555A63;">리뷰 맡기기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-3 모른다는 걸 모른다 <span style="font-size:26px;font-weight:400;color:#555A63;">검색으로</span></p>
+<p style="font-size:32px;white-space:nowrap;color:var(--amber);font-weight:700;">4-4 내가 준 만큼만 안다 <span style="font-size:26px;font-weight:400;color:var(--muted-dark);">길게 · 쪼개서</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-5 읽는 만큼 비용이 든다 <span style="font-size:26px;font-weight:400;color:#555A63;">콕 집기 · 습관</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-6 오래 생각할수록 비싸진다 <span style="font-size:26px;font-weight:400;color:#555A63;">effort 고르기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-7 생성은 싸지고, 검증은 비싸졌다 <span style="font-size:26px;font-weight:400;color:#555A63;">하네스 · 점검</span></p>
+</div>
+</div>
+
+</section>
+
+<section id="context-gap" class="paper2">
+<p class="eyebrow">4-4 · 내가 준 만큼만 안다 · 왜?</p>
+<h2>AI가 아는 건, <span class="hl">이번에 받은 글자</span>뿐이다</h2>
+<div class="row" style="align-items:center;gap:40px;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:820px;gap:8px;">
+<p class="num" style="color:#8A8F98;">내 머릿속 · AI는 모름</p>
+<p class="body" style="font-size:34px;color:#A3A7AE;">· 지난주 회의에서 정한 것</p>
+<p class="body" style="font-size:34px;color:#A3A7AE;">· 이 코드가 이렇게 된 이유</p>
+<p class="body" style="font-size:34px;color:#A3A7AE;">· 우리 팀 코딩 규칙</p>
+<p class="body" style="font-size:34px;color:#A3A7AE;">· 고객이 진짜 원하는 것</p>
+<p class="body" style="font-size:34px;color:#A3A7AE;">· 어제 이 AI와 나눈 대화</p>
+</div>
+<p class="lead fragment rv visible" data-fragment-index="2" style="font-size:64px;color:var(--amber-deep);">→</p>
+<div class="card fragment rv visible" data-fragment-index="2" style="width:600px;gap:14px;background:var(--amber);border:none;">
+<p class="num" style="color:var(--ink);">AI가 아는 전부</p>
+<p class="body" style="font-size:34px;font-weight:700;color:var(--ink);">· 내가 쓴 프롬프트</p>
+<p class="body" style="font-size:34px;font-weight:700;color:var(--ink);">· 열어 본 파일 몇 개</p>
+<p class="body" style="font-size:34px;font-weight:700;color:var(--ink);">· 이번 대화</p>
+</div>
+</div>
+<div class="row grow fragment rv visible" data-fragment-index="3" style="gap:40px;align-items:center;margin-top:20px;">
+<p class="body" style="width:680px;white-space:nowrap;font-size:34px;font-weight:700;"><span class="hl">①</span> 기억하는 게 아니라, 매번 다시 읽는다</p>
+<p class="body grow" style="width:500px;font-size:34px;font-weight:700;"><span class="hl">②</span> 우리 회사 맥락은 모른다</p>
+<p class="body grow" style="width:500px;font-size:34px;font-weight:700;"><span class="hl">③</span> 빈칸은 그럴듯하게 채운다</p>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="4">빈칸을 채우는 건 <b>내 몫</b>. 남기고 싶은 맥락은 CLAUDE.md처럼 <b>글로</b> 줘야 합니다.</p>
+
+</section>
+
+<section id="long-run" class="paper2">
+<p class="eyebrow">4-4 · 어떻게 맡길까 · 길게</p>
+<h2>계획형이라면, <span class="hl">길게</span> 한 번에 맡긴다</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="card fragment rv visible" data-fragment-index="1" style="width:560px;justify-content:center;">
+<p class="num" style="font-size:34px;margin-bottom:12px;">이런 분께</p>
+<p class="body" style="font-size:34px;">· 계획을 잘 세운다</p>
+<p class="body" style="font-size:34px;">· 한 번에 <b>정확히</b> 시킬 수 있다</p>
+<p class="body" style="font-size:34px;">· 맡겨 두고 <b>다른 일</b>을 한다</p>
+</div>
+<div class="code grow fragment rv visible" data-fragment-index="2" style="font-size:32px;line-height:1.6;display:flex;flex-direction:column;justify-content:center;">
+<p><span style="color:var(--amber);">목표</span>&nbsp; 장바구니에 쿠폰 적용 기능 추가</p>
+<p><span style="color:var(--amber);">제약</span>&nbsp; 결제 모듈은 건드리지 말 것</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기존 API 응답 형식 유지</p>
+<p><span style="color:var(--amber);">완료</span>&nbsp; 쿠폰 테스트 전부 통과</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;할인 후 금액이 0원 미만이면 0원</p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="3">물어볼 법한 걸 <b>처음에 다 적어 두는 것</b>. 프롬프트가 곧 작업 지시서입니다.</p>
+<p class="muted fragment rv visible" data-fragment-index="4" style="font-size:28px;margin-top:10px;">팁 · Claude Code 클라우드를 Git과 연동하면 브랜치에서 작업하고 결과는 PR로 받습니다. 내 PC는 그대로.</p>
+
+</section>
+
+<section id="split-run" class="paper2">
+<p class="eyebrow">4-4 · 어떻게 맡길까 · 쪼개서</p>
+<h2>순발력형이라면, <span class="hl">쪼개서</span> 하나씩 맡긴다</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="card fragment rv visible" data-fragment-index="1" style="width:560px;justify-content:center;">
+<p class="num" style="font-size:34px;margin-bottom:12px;">이런 분께</p>
+<p class="body" style="font-size:34px;">· 판단이 빠르다</p>
+<p class="body" style="font-size:34px;">· 결과를 보면 <b>바로 캐치</b>한다</p>
+<p class="body" style="font-size:34px;">· 옆에서 <b>같이</b> 진행한다</p>
+</div>
+<div class="code grow fragment rv visible" data-fragment-index="2" style="font-size:32px;line-height:1.6;display:flex;flex-direction:column;justify-content:center;">
+<p><span style="color:var(--amber);">1</span>&nbsp; 쿠폰 테이블 스키마만 만들어 줘</p>
+<p style="color:var(--muted-dark);">&nbsp;&nbsp;&nbsp;→ 확인. 만료일 컬럼 추가해 줘</p>
+<p class="fragment rv visible" data-fragment-index="3"><span style="color:var(--amber);">2</span>&nbsp; 할인 계산 함수 + 테스트</p>
+<p class="fragment rv visible" data-fragment-index="3" style="color:var(--muted-dark);">&nbsp;&nbsp;&nbsp;→ 확인. 0원 미만 케이스 추가</p>
+<p class="fragment rv visible" data-fragment-index="4"><span style="color:var(--amber);">3</span>&nbsp; 장바구니 API에 연결</p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="5">어느 쪽이든 박스 서핑을 막는 건 같습니다. <b>완료 조건을 분명히</b>.<br>길게 맡기면 처음에 한 번에, 쪼개서 맡기면 조각마다.</p>
+
+</section>
+
+<section id="div-4-2" class="dark">
+<p class="eyebrow">04 · 일곱 가지 성질</p>
+<div class="row grow" style="align-items:center;gap:60px;">
+<div class="col rise" style="width:820px;gap:18px;">
+<p style="font-size:160px;line-height:1;color:var(--amber);font-weight:700;">4-5</p>
+<h1 style="font-size:84px;line-height:1.2;">읽는 만큼 비용이 든다</h1>
+<p class="lead muted" style="font-size:36px;">→ 해결법 : &nbsp;콕 집어 주고, 맥락은 가볍게</p>
+</div>
+<div class="col grow rise d1" style="gap:20px;border-left:3px solid #3A3F48;padding-left:56px;">
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-1 그럴듯함을 만든다 <span style="font-size:26px;font-weight:400;color:#555A63;">테스트에 의도</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-2 같은 입력, 다른 출력 <span style="font-size:26px;font-weight:400;color:#555A63;">리뷰 맡기기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-3 모른다는 걸 모른다 <span style="font-size:26px;font-weight:400;color:#555A63;">검색으로</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-4 내가 준 만큼만 안다 <span style="font-size:26px;font-weight:400;color:#555A63;">길게 · 쪼개서</span></p>
+<p style="font-size:32px;white-space:nowrap;color:var(--amber);font-weight:700;">4-5 읽는 만큼 비용이 든다 <span style="font-size:26px;font-weight:400;color:var(--muted-dark);">콕 집기 · 습관</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-6 오래 생각할수록 비싸진다 <span style="font-size:26px;font-weight:400;color:#555A63;">effort 고르기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-7 생성은 싸지고, 검증은 비싸졌다 <span style="font-size:26px;font-weight:400;color:#555A63;">하네스 · 점검</span></p>
+</div>
+</div>
+
+</section>
+
+<section id="token-why" class="dark">
+<p class="eyebrow">4-5 · 토큰 아끼기 · 콕 집어 주기</p>
+<h2>어디를 고칠지 <span class="hl">콕 집어 주면</span>,<br>덜 읽고 더 정확하다</h2>
+<div class="col grow" style="justify-content:center;gap:40px;">
+<div class="fragment rv visible" data-fragment-index="1">
+<p class="code" style="font-size:34px;padding:18px 30px;margin-bottom:16px;">"쿠폰 할인이 이상해, 고쳐줘"</p>
+<div class="req"><p class="lab" style="width:190px;">AI가 읽는 것</p><div class="bar"><p class="seg">폴더 탐색</p><p class="seg">cart/</p><p class="seg">order/</p><p class="seg">payment/</p><p class="seg">utils/</p><p class="seg">테스트들</p><p class="seg new">수정</p></div></div>
+</div>
+<div class="fragment rv visible" data-fragment-index="2">
+<p class="code" style="font-size:34px;padding:18px 30px;margin-bottom:16px;">"<span style="color:var(--amber);">cart/coupon.ts</span>의 <span style="color:var(--amber);">applyCoupon()</span>에서 0원 미만이 나와"</p>
+<div class="req"><p class="lab" style="width:190px;">AI가 읽는 것</p><div class="bar"><p class="seg">coupon.ts</p><p class="seg new">수정</p></div></div>
+</div>
+</div>
+<p class="lead fragment rv visible" data-fragment-index="3">파일·함수·에러 메시지를 짚어 주면 <b>찾는 비용이 사라집니다.</b></p>
+
+</section>
+
+<section id="token-tips">
+<p class="eyebrow">4-5 · 토큰 아끼는 여섯 가지 습관</p>
+<h2>맥락을 작게, 방향은 일찍</h2>
+<div class="col grow" style="gap:0;justify-content:space-between;">
+<div class="tip fragment rv visible" data-fragment-index="1"><p class="c">/clear</p><p class="t">작업이 바뀌면 새로 시작</p><p class="d">지난 대화가 매 요청마다 다시 실린다</p></div>
+<div class="tip fragment rv visible" data-fragment-index="2"><p class="c">구체적 프롬프트</p><p class="t">파일과 함수를 콕 집기</p><p class="d">“개선해줘”는 코드 전체를 뒤지게 만든다</p></div>
+<div class="tip fragment rv visible" data-fragment-index="3"><p class="c">/model · /effort</p><p class="t">일에 맞는 모델 고르기</p><p class="d">대부분은 Sonnet, 어려운 설계만 Opus</p></div>
+<div class="tip fragment rv visible" data-fragment-index="4"><p class="c">Shift+Tab · Esc</p><p class="t">계획 먼저, 틀리면 바로 멈춤</p><p class="d">잘못 간 길을 다시 짜는 게 제일 비싸다</p></div>
+<div class="tip fragment rv visible" data-fragment-index="5"><p class="c">CLAUDE.md</p><p class="t">200줄 이하로 가볍게</p><p class="d">세션마다 통째로 읽힌다. 특수 지침은 스킬로</p></div>
+<div class="tip fragment rv visible" data-fragment-index="6"><p class="c">서브에이전트</p><p class="t">긴 로그·테스트는 맡기기</p><p class="d">요약만 받아서 본 대화를 가볍게 유지</p></div>
+</div>
+<p class="small muted"><span class="mono hl" style="font-weight:700;">/usage</span> 지금 사용량 확인 · <b>View analytics</b>로 어디서 많이 쓰는지 · 한도에 막히면 <b>Redeem reset</b></p>
+
+</section>
+
+<section id="div-4-4" class="dark">
+<p class="eyebrow">04 · 일곱 가지 성질</p>
+<div class="row grow" style="align-items:center;gap:60px;">
+<div class="col rise" style="width:820px;gap:18px;">
+<p style="font-size:160px;line-height:1;color:var(--amber);font-weight:700;">4-6</p>
+<h1 style="font-size:84px;line-height:1.2;">오래 생각할수록 비싸진다</h1>
+<p class="lead muted" style="font-size:36px;">→ &nbsp;해결법 : effort는 일에 맞게 고른다</p>
+</div>
+<div class="col grow rise d1" style="gap:20px;border-left:3px solid #3A3F48;padding-left:56px;">
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-1 그럴듯함을 만든다 <span style="font-size:26px;font-weight:400;color:#555A63;">테스트에 의도</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-2 같은 입력, 다른 출력 <span style="font-size:26px;font-weight:400;color:#555A63;">리뷰 맡기기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-3 모른다는 걸 모른다 <span style="font-size:26px;font-weight:400;color:#555A63;">검색으로</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-4 내가 준 만큼만 안다 <span style="font-size:26px;font-weight:400;color:#555A63;">길게 · 쪼개서</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-5 읽는 만큼 비용이 든다 <span style="font-size:26px;font-weight:400;color:#555A63;">콕 집기 · 습관</span></p>
+<p style="font-size:32px;white-space:nowrap;color:var(--amber);font-weight:700;">4-6 오래 생각할수록 비싸진다 <span style="font-size:26px;font-weight:400;color:var(--muted-dark);">effort 고르기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-7 생성은 싸지고, 검증은 비싸졌다 <span style="font-size:26px;font-weight:400;color:#555A63;">하네스 · 점검</span></p>
+</div>
+</div>
+
+</section>
+
+<section id="effort-insight" class="dark">
+<p class="eyebrow">4-6 · /effort 를 올리면 얼마나 좋아질까?</p>
+<h2>Max가 늘 정답은 아니다</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:500px;"><p class="num">① 점수는 조금, 비용은 많이</p><h3 class="s">Opus 5.5 Medium → Max</h3><p class="body">점수 48 → 59<br>비용 $2.45 → $10.04 <span class="muted">(약 4배)</span><br>시간 14초 → 5분 38초</p></div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:500px;"><p class="num">② 쥐어짜기보다 한 단계 위</p><h3 class="s">작은 모델 Max &lt; 큰 모델 High</h3><p class="body">Sonnet Xhigh 50점 $4.09<br>Opus High <b>52점 $3.46</b></p><p class="body muted">GPT: Terra Max 51점 $0.96 &lt; Sol High 55점 $0.56</p></div>
+<div class="card grow fragment rv visible" data-fragment-index="3" style="width:500px;"><p class="num">③ 천장이 있다</p><h3 class="s">더 올려도 그대로</h3><p class="body">Astra Xhigh 62점 = Max 62점<br><span class="muted">비용 $2.52 → $4.00, 시간 72초 → 210초</span></p><p class="body muted">Fable도 High 62점 = Xhigh 62점</p></div>
+</div>
+<p class="lead rule fragment rv visible" data-fragment-index="4">기본은 <span class="hl"><b>Medium~High</b></span>, Max는 정말 막힌 문제에만.</p>
+
+</section>
+
+<section id="effort-table">
+<p class="eyebrow">4-6 · 근거 · 모델과 effort별 전체 표</p>
+<h2>모델과 effort별 점수 · 작업당 비용</h2>
+<table class="eff fragment rv visible" data-fragment-index="1">
+<tr><th>Effort</th><th>Haiku 5.5</th><th>Sonnet 5.5</th><th>Opus 5.5</th><th>Fable 5.2</th><th>GPT-6.1 Terra</th><th>GPT-6.2 Sol</th><th>GPT-6.2 Astra</th></tr>
+<tr><td class="e">Low</td><td>19 · $0.04</td><td>26 · $0.51</td><td>35 · $0.98</td><td>54 · $3.10</td><td>29 · $0.07</td><td>41 · $0.18</td><td>46 · $0.66</td></tr>
+<tr><td class="e">Medium</td><td>25 · $0.09</td><td>31 · $0.78</td><td style="color:#2E7D32;">48 · $2.45</td><td>56 · $3.80</td><td>38 · $0.17</td><td style="color:#2E7D32;">53 · $0.41</td><td style="color:#2E7D32;">57 · $1.62</td></tr>
+<tr><td class="e">High</td><td>30 · $0.16</td><td>41 · $1.64</td><td style="color:#2E7D32;">52 · $3.46</td><td>62 · $9.08</td><td>42 · $0.26</td><td style="color:#2E7D32;">55 · $0.56</td><td>60 · $2.07</td></tr>
+<tr><td class="e">Xhigh</td><td>35 · $0.25</td><td>50 · $4.09</td><td>58 · $6.05</td><td style="color:#C0392B;">62 · $14.83</td><td>45 · $0.40</td><td>56 · $0.65</td><td>62 · $2.52</td></tr>
+<tr><td class="e">Max</td><td>37 · $0.41</td><td style="color:#C0392B;">55 · $10.02</td><td style="color:#C0392B;">59 · $10.04</td><td style="color:#C0392B;">65 · $26.54</td><td>51 · $0.96</td><td style="color:#C0392B;">57 · $1.01</td><td style="color:#C0392B;">62 · $4.00</td></tr>
+</table>
+<p class="small fragment rv visible" data-fragment-index="2" style="margin-top:24px;"><span style="color:#2E7D32;">■</span> <b>가성비 좋음</b> · 점수가 크게 오르고 비용은 적당 &nbsp;&nbsp; <span style="color:#C0392B;">■</span> <b>돈만 더 듦</b> · 올려도 점수는 거의 그대로, 비용만 크게 증가</p>
+<div class="spacer"></div>
+<p class="small muted src">각 칸: 지능 점수 · 작업당 비용. 출처: [자료 출처 입력]</p>
+
+</section>
+
+<section id="div-5" class="dark">
+<p class="eyebrow">04 · 일곱 가지 성질</p>
+<div class="row grow" style="align-items:center;gap:60px;">
+<div class="col rise" style="width:820px;gap:18px;">
+<p style="font-size:160px;line-height:1;color:var(--amber);font-weight:700;">4-7</p>
+<h1 style="font-size:72px;line-height:1.2;">생성은 싸지고,<br>검증은 비싸졌다</h1>
+<p class="lead muted" style="font-size:36px;">→ &nbsp;해결법 : 규칙은 덜어 내고, 끝에서 한 번 검증한다</p>
+</div>
+<div class="col grow rise d1" style="gap:20px;border-left:3px solid #3A3F48;padding-left:56px;">
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-1 그럴듯함을 만든다 <span style="font-size:26px;font-weight:400;color:#555A63;">테스트에 의도</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-2 같은 입력, 다른 출력 <span style="font-size:26px;font-weight:400;color:#555A63;">리뷰 맡기기</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-3 모른다는 걸 모른다 <span style="font-size:26px;font-weight:400;color:#555A63;">검색으로</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-4 내가 준 만큼만 안다 <span style="font-size:26px;font-weight:400;color:#555A63;">길게 · 쪼개서</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-5 읽는 만큼 비용이 든다 <span style="font-size:26px;font-weight:400;color:#555A63;">콕 집기 · 습관</span></p>
+<p style="font-size:28px;white-space:nowrap;color:#6B7079;font-weight:400;">4-6 오래 생각할수록 비싸진다 <span style="font-size:26px;font-weight:400;color:#555A63;">effort 고르기</span></p>
+<p style="font-size:32px;white-space:nowrap;color:var(--amber);font-weight:700;">4-7 생성은 싸지고, 검증은 비싸졌다 <span style="font-size:26px;font-weight:400;color:var(--muted-dark);">하네스 · 점검</span></p>
+</div>
+</div>
+
+</section>
+
+<section id="less-is-more" class="dark">
+<p class="eyebrow">4-7 · 검증은 비싸졌다 → 그럼 검증을 더 붙이면?</p>
+<h2>더 시킨다고, <span class="hl">더 잘하지 않는다</span></h2>
+<p class="muted fragment rv visible" data-fragment-index="1" style="font-size:30px;margin-bottom:8px;">같은 일을 시키면서 지시 한 줄만 더했을 때 · 비용 증가 (정확도는 그대로)</p>
+<div class="col grow" style="justify-content:center;gap:22px;">
+<div class="row fragment rv visible" data-fragment-index="2" style="align-items:center;gap:28px;"><p class="mono" style="width:520px;font-size:32px;">"작업을 다시 확인해"</p><div style="height:52px;width:230px;background:var(--amber);border-radius:6px;"></div><p class="mono" style="font-size:34px;font-weight:700;color:var(--amber);">+23%</p></div>
+<div class="row fragment rv visible" data-fragment-index="3" style="align-items:center;gap:28px;"><p class="mono" style="width:520px;font-size:32px;">"각별히 주의해"</p><div style="height:52px;width:110px;background:var(--amber);border-radius:6px;"></div><p class="mono" style="font-size:34px;font-weight:700;color:var(--amber);">+11%</p></div>
+<div class="row fragment rv visible" data-fragment-index="4" style="align-items:center;gap:28px;"><p class="mono" style="width:520px;font-size:32px;">하위 에이전트에 꼭 맡겨</p><div style="height:52px;width:550px;background:var(--amber);border-radius:6px;"></div><p class="mono" style="font-size:34px;font-weight:700;color:var(--amber);">+55%</p></div>
+<div class="row fragment rv visible" data-fragment-index="5" style="align-items:center;gap:28px;"><p class="mono" style="width:520px;font-size:32px;">도구 호출마다 검토 붙이기</p><div style="height:52px;width:890px;background:var(--amber);border-radius:6px;"></div><p class="mono" style="font-size:34px;font-weight:700;color:var(--amber);">+89%</p></div>
+</div>
+<p class="lead rule fragment rv visible" data-fragment-index="6" style="font-size:36px;">지시 한 줄도 <b>비용</b>입니다. 같은 일을 두 번 시키는 셈이니까요.<br>결과가 얕아 보이면 <b class="hl">지시를 더하기 전에 effort부터</b>.</p>
+<p class="small muted src">출처: Anthropic claude.dev 블로그 「Unhobbling agent harnesses」(Lance Martin, 2026.12.8) · 티켓 44개짜리 작은 벤치마크라 참고용</p>
+
+</section>
+
+<section id="harness" class="paper2">
+<p class="eyebrow">4-7 · 하네스</p>
+<h2>모델은 발전하는데, <span class="hl">규칙은 그대로인가?</span></h2>
+<div class="row grow" style="align-items:stretch;gap:32px;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:560px;padding:40px 44px;">
+<h3 style="color:var(--amber-deep);font-size:44px;margin-bottom:28px;">하네스란</h3>
+<p class="body" style="font-size:34px;line-height:1.55;">모델을 둘러싼 실행 환경<br>시스템 프롬프트 · 도구<br>서브에이전트 · 한도</p>
+</div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:560px;padding:40px 44px;">
+<h3 style="color:var(--amber-deep);font-size:44px;margin-bottom:28px;">덜어 낼 것</h3>
+<p class="body" style="font-size:34px;line-height:1.55;">불필요한 재확인<br>고정 작업 순서<br>무조건적인 역할 위임</p>
+</div>
+<div class="card grow fragment rv visible" data-fragment-index="3" style="width:560px;padding:40px 44px;">
+<h3 style="color:var(--amber-deep);font-size:44px;margin-bottom:28px;">지킬 것</h3>
+<p class="body" style="font-size:34px;line-height:1.55;">완료 기준과 업무 정책<br>권한 · 보안 경계<br>필요한 승인과 강제 한도</p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="4"><b>Claude Code: 시스템 프롬프트 80% 이상 제거 · 코딩 평가에서 측정 가능한 손실 없음</b></p>
+
+</section>
+
+<section id="harness-loop" class="paper2">
+<p class="eyebrow">4-7 · 하네스 · 코드로 보면</p>
+<h2>하네스 = 모델 <span class="hl">바깥</span>에서 모델을 일하게 만드는 코드</h2>
+<div class="row grow" style="align-items:stretch;gap:36px;">
+<div class="code fragment rv visible" data-fragment-index="1" style="width:980px;font-size:26px;line-height:1.5;display:flex;flex-direction:column;justify-content:center;">
+<p style="font-size:28px;color:var(--muted-dark);"># Claude Code 안에서 도는 루프</p>
+<p style="font-size:28px;">while True:</p>
+<p style="font-size:28px;">&nbsp;&nbsp;res = <span style="color:var(--amber);">model</span>(<b>프롬프트+CLAUDE.md</b>+대화, <b>도구</b>)</p>
+<p class="fragment rv visible" data-fragment-index="2" style="font-size:28px;color:var(--amber);">&nbsp;&nbsp;# ↑ 대화를 매번 통째로 → 그래서 /clear</p>
+<p style="font-size:28px;">&nbsp;&nbsp;if not res.tool_calls: break&nbsp;&nbsp;<span style="color:var(--muted-dark);"># 끝</span></p>
+<p style="font-size:28px;">&nbsp;&nbsp;for call in res.tool_calls:</p>
+<p style="font-size:28px;">&nbsp;&nbsp;&nbsp;&nbsp;<b>check_permission</b>(call)&nbsp;&nbsp;<span style="color:var(--muted-dark);"># 승인 · 보안</span></p>
+<p style="font-size:28px;">&nbsp;&nbsp;&nbsp;&nbsp;대화 += <b>run_tool</b>(call)&nbsp;&nbsp;<span style="color:var(--muted-dark);"># 파일 · 셸 · MCP</span></p>
+<p style="font-size:28px;">&nbsp;&nbsp;<b>compact_if_needed</b>(대화)&nbsp;&nbsp;<span style="color:var(--muted-dark);"># 컨텍스트 관리</span></p>
+</div>
+<div class="col grow fragment rv visible" data-fragment-index="3" style="gap:16px;justify-content:center;">
+<p class="body" style="font-size:30px;"><b class="hl">model</b> 한 줄만 모델입니다.</p>
+<p class="body" style="font-size:30px;">나머지 전부가 <b>하네스</b>:</p>
+<p class="body" style="font-size:28px;">· 무엇을 보여 줄지 (프롬프트 · CLAUDE.md)</p>
+<p class="body" style="font-size:28px;">· 무엇을 쓰게 할지 (도구 · MCP · 스킬)</p>
+<p class="body" style="font-size:28px;">· 무엇을 허락할지 (권한 · 승인)</p>
+<p class="body" style="font-size:28px;">· 얼마나 하게 할지 (시간 · 토큰 한도)</p>
+<p class="body" style="font-size:28px;">· 누구와 나눌지 (하위 에이전트)</p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="4">모델은 <b>텍스트만</b> 만듭니다. 파일을 읽고 명령을 실행하는 건 하네스예요.<br><b>Claude Code = Opus + 하네스</b>. CLAUDE.md와 스킬을 쓰는 순간, 우리도 하네스를 고치고 있는 겁니다.</p>
+
+</section>
+
+<section id="harness-curve" class="paper2">
+<p class="eyebrow">4-7 · 하네스 · Anthropic 그림 1</p>
+<h2>모델이 좋아지면, <span class="hl">딱 맞는 규칙의 양</span>이 줄어든다</h2>
+<div class="grow" style="position:relative;width:1640px;height:560px;">
+<svg aria-label="가로축은 하네스 구조의 양, 세로축은 성능. 새 모델의 곡선은 더 높고 왼쪽(구조가 적은 쪽)에서 정점을 찍고, 이전 모델의 곡선은 낮고 오른쪽에서 정점을 찍는다. 이전 모델에 딱 맞던 구조의 양에서 새 모델의 성능은 자기 정점보다 떨어진다" style="position:absolute;left:0;top:0;" width="1640" height="560" viewBox="0 0 1640 560">
+<rect x="470" y="99" width="180" height="401" fill="#DCD5C4"/>
+<rect x="930" y="354" width="160" height="146" fill="#DCD5C4"/>
+<line x1="80" y1="500" x2="1600" y2="500" stroke="#4A4F57" stroke-width="3"/>
+<line x1="80" y1="500" x2="80" y2="20" stroke="#4A4F57" stroke-width="3"/>
+<path d="M1590,493 L1604,500 L1590,507" fill="none" stroke="#4A4F57" stroke-width="3"/>
+<path d="M73,30 L80,16 L87,30" fill="none" stroke="#4A4F57" stroke-width="3"/>
+</svg>
+<p style="position:absolute;left:470px;top:455px;font-size:32px;font-weight:700;font-size:28px;width:180px;text-align:center;">딱 맞는 구간</p>
+<p style="position:absolute;left:930px;top:455px;font-size:32px;font-weight:700;font-size:28px;width:160px;text-align:center;">딱 맞는 구간</p>
+<p style="position:absolute;left:70px;top:512px;font-size:32px;font-size:28px;color:#4A4F57;">너무 적음</p>
+<p style="position:absolute;left:1490px;top:512px;font-size:32px;font-size:28px;color:#4A4F57;">너무 많음</p>
+<p style="position:absolute;left:640px;top:512px;font-size:32px;font-size:30px;font-weight:700;">하네스 구조의 양 (규칙 · 지시 · 단계)</p>
+<p style="position:absolute;left:0px;top:240px;font-size:32px;font-size:30px;font-weight:700;width:60px;">성능</p>
+<div class="fragment rv visible" data-fragment-index="1" style="position:absolute;left:0;top:0;width:1640px;height:560px;">
+<svg style="position:absolute;left:0;top:0;" width="1640" height="560" viewBox="0 0 1640 560" aria-hidden="true">
+<path d="M480,467.3 L490,466.2 L500,465.0 L510,463.8 L520,462.4 L530,461.0 L540,459.5 L550,457.9 L560,456.3 L570,454.5 L580,452.7 L590,450.7 L600,448.7 L610,446.6 L620,444.5 L630,442.2 L640,439.9 L650,437.4 L660,435.0 L670,432.4 L680,429.8 L690,427.1 L700,424.4 L710,421.6 L720,418.8 L730,415.9 L740,413.0 L750,410.1 L760,407.2 L770,404.3 L780,401.4 L790,398.5 L800,395.7 L810,392.9 L820,390.1 L830,387.4 L840,384.8 L850,382.2 L860,379.8 L870,377.4 L880,375.2 L890,373.1 L900,371.1 L910,369.2 L920,367.5 L930,366.0 L940,364.6 L950,363.4 L960,362.4 L970,361.5 L980,360.9 L990,360.4 L1000,360.1 L1010,360.0 L1020,360.1 L1030,360.4 L1040,360.9 L1050,361.5 L1060,362.4 L1070,363.4 L1080,364.6 L1090,366.0 L1100,367.5 L1110,369.2 L1120,371.1 L1130,373.1 L1140,375.2 L1150,377.4 L1160,379.8 L1170,382.2 L1180,384.8 L1190,387.4 L1200,390.1 L1210,392.9 L1220,395.7 L1230,398.5 L1240,401.4 L1250,404.3 L1260,407.2 L1270,410.1 L1280,413.0 L1290,415.9 L1300,418.8 L1310,421.6 L1320,424.4 L1330,427.1 L1340,429.8 L1350,432.4 L1360,435.0 L1370,437.4 L1380,439.9 L1390,442.2 L1400,444.5 L1410,446.6 L1420,448.7 L1430,450.7 L1440,452.7 L1450,454.5 L1460,456.3 L1470,457.9 L1480,459.5 L1490,461.0 L1500,462.4 L1510,463.8 L1520,465.0 L1530,466.2 L1540,467.3 L1550,468.4 L1560,469.3 L1570,470.2 L1580,471.1" fill="none" stroke="#A9ADB4" stroke-width="6"/>
+<circle cx="1010" cy="360" r="14" fill="#4A4F57"/>
+</svg>
+<p style="position:absolute;left:760px;top:302px;font-size:32px;font-weight:700;color:#4A4F57;">이전 모델</p>
+</div>
+<div class="fragment rv visible" data-fragment-index="2" style="position:absolute;left:0;top:0;width:1640px;height:560px;">
+<svg style="position:absolute;left:0;top:0;" width="1640" height="560" viewBox="0 0 1640 560" aria-hidden="true">
+<path d="M170,278.2 L180,272.1 L190,265.8 L200,259.4 L210,252.9 L220,246.4 L230,239.8 L240,233.2 L250,226.5 L260,219.8 L270,213.2 L280,206.5 L290,199.9 L300,193.3 L310,186.8 L320,180.4 L330,174.0 L340,167.8 L350,161.7 L360,155.8 L370,150.0 L380,144.4 L390,138.9 L400,133.7 L410,128.8 L420,124.0 L430,119.6 L440,115.4 L450,111.5 L460,107.8 L470,104.5 L480,101.5 L490,98.9 L500,96.5 L510,94.6 L520,92.9 L530,91.6 L540,90.7 L550,90.2 L560,90.0 L570,90.2 L580,90.7 L590,91.6 L600,92.9 L610,94.6 L620,96.5 L630,98.9 L640,101.5 L650,104.5" fill="none" stroke="#4A4F57" stroke-width="6"/>
+<path d="M650,104.5 L660,107.8 L670,111.5 L680,115.4 L690,119.6 L700,124.0 L710,128.8 L720,133.7 L730,138.9 L740,144.4 L750,150.0 L760,155.8 L770,161.7 L780,167.8 L790,174.0 L800,180.4 L810,186.8 L820,193.3 L830,199.9 L840,206.5 L850,213.2 L860,219.8 L870,226.5 L880,233.2 L890,239.8 L900,246.4 L910,252.9 L920,259.4 L930,265.8 L940,272.1 L950,278.2 L960,284.3 L970,290.3 L980,296.1 L990,301.9 L1000,307.4 L1010,312.9 L1020,318.1 L1030,323.3 L1040,328.2 L1050,333.1 L1060,337.7 L1070,342.2 L1080,346.5 L1090,350.7 L1100,354.7 L1110,358.5 L1120,362.2 L1130,365.7 L1140,369.1 L1150,372.3 L1160,375.3 L1170,378.2 L1180,381.0 L1190,383.6 L1200,386.1" fill="none" stroke="#C8643B" stroke-width="7"/>
+</svg>
+<p style="position:absolute;left:470px;top:40px;font-size:32px;font-weight:700;font-size:36px;width:180px;text-align:center;">새 모델</p>
+</div>
+<div class="fragment rv visible" data-fragment-index="3" style="position:absolute;left:0;top:0;width:1640px;height:560px;">
+<svg style="position:absolute;left:0;top:0;" width="1640" height="560" viewBox="0 0 1640 560" aria-hidden="true">
+<line x1="1010" y1="329" x2="1010" y2="346" stroke="#4A4F57" stroke-width="3" stroke-dasharray="6 6"/>
+<circle cx="1010" cy="313" r="16" fill="#C8643B"/>
+</svg>
+<p style="position:absolute;left:1040px;top:282px;font-size:32px;">같은 하네스, <b style='color:#C8643B;'>이제는 과한 제약</b></p>
+</div>
+</div>
+<p class="small muted src">출처: Anthropic 「Unhobbling agent harnesses」(2026.12.8) 그림 1 · 하네스 구조의 '최적' 영역은 모델마다 다르다</p>
+
+</section>
+
+<section id="video-claudemd" class="dark center">
+<p class="eyebrow">4-7 · 영상 · 만든 사람의 이야기</p>
+<h1 class="rise" style="font-size:88px;">"6개월마다<br>CLAUDE.md를 지우세요"</h1>
+<p class="lead muted rise d1">Claude Code 창시자 Boris Cherny의 7월 인터뷰</p>
+<div class="rise d2"><a class="btn" href="https://youtube.com/shorts/0vD5JuqXom0">▶ 영상 보기 (쇼츠)</a></div>
+<p class="small muted mono rise d3">youtube.com/shorts/0vD5JuqXom0 · 원장코딩</p>
+
+</section>
+
+<section id="prompt-audit" class="paper2">
+<p class="eyebrow">4-7 · 바로 해 볼 것</p>
+<h2>새 모델이 나오면, <span class="hl">기존 규칙부터 점검</span>한다</h2>
+<div class="row grow" style="align-items:stretch;gap:32px;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:560px;padding:40px 44px;">
+<h3 style="color:var(--amber-deep);font-size:44px;margin-bottom:28px;">Claude Code</h3>
+<p class="mono" style="font-size:32px;margin-bottom:18px;">/doctor prompt-audit</p>
+<p class="body" style="font-size:36px;">CLAUDE.md와 스킬 점검</p>
+</div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:560px;padding:40px 44px;">
+<h3 style="color:var(--amber-deep);font-size:44px;margin-bottom:28px;">Claude API</h3>
+<p class="mono" style="font-size:32px;margin-bottom:18px;">/claude-api prompt-audit</p>
+<p class="body" style="font-size:36px;">프롬프트 · 도구 설명 점검</p>
+</div>
+<div class="card grow fragment rv visible" data-fragment-index="3" style="width:560px;padding:40px 44px;">
+<h3 style="color:var(--amber-deep);font-size:44px;margin-bottom:28px;">하네스 코드</h3>
+<p class="mono" style="font-size:32px;margin-bottom:18px;">/claude-api harness-audit</p>
+<p class="body" style="font-size:36px;">실행 구조 안티패턴 점검</p>
+</div>
+</div>
+<p class="rule fragment rv visible" data-fragment-index="4"><b>제공된 실험: 비용 −23% · 정확도 99.1% → 99.9%</b></p>
+<p class="small muted src">출처: Anthropic 「Unhobbling agent harnesses」(2026.12.8) · 먼저 claude update · 저자들이 직접 심은 패턴이라 참고용, 내 프로젝트에선 전후를 직접 비교</p>
+
+</section>
+
+<section id="audit-result" class="paper2">
+<p class="eyebrow">4-7 · 점검 전후 · Anthropic 그림 10</p>
+<h2>점검 명령을 돌렸더니, <span class="hl">더 싸고 조금 더 정확해졌다</span></h2>
+<div class="row grow" style="gap:80px;align-items:stretch;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:760px;padding:36px 48px;">
+<p class="num" style="font-size:32px;">티켓당 비용</p>
+<div class="row grow" style="align-items:flex-end;justify-content:center;gap:90px;margin-top:20px;">
+<div class="col" style="align-items:center;gap:12px;"><p style="font-size:40px;font-weight:700;">2.23¢</p><div style="width:170px;height:220px;background:#B7BBC2;border-radius:6px 6px 0 0;"></div><p style="font-size:28px;color:var(--muted);">안티패턴 심은 상태</p></div>
+<div class="col" style="align-items:center;gap:12px;"><p style="font-size:40px;font-weight:700;color:#C8643B;">1.72¢ <span style="font-size:34px;">−23%</span></p><div style="width:170px;height:170px;background:#C8643B;border-radius:6px 6px 0 0;"></div><p style="font-size:28px;color:var(--muted);">점검 후</p></div>
+</div>
+</div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:760px;padding:36px 48px;">
+<p class="num" style="font-size:32px;">정확도 <span style="font-size:26px;font-weight:400;color:var(--muted);">(세로축 98~100% 확대)</span></p>
+<div class="row grow" style="align-items:flex-end;justify-content:center;gap:90px;margin-top:20px;">
+<div class="col" style="align-items:center;gap:12px;"><p style="font-size:40px;font-weight:700;">99.1%</p><div style="width:170px;height:121px;background:#B7BBC2;border-radius:6px 6px 0 0;"></div><p style="font-size:28px;color:var(--muted);">안티패턴 심은 상태</p></div>
+<div class="col" style="align-items:center;gap:12px;"><p style="font-size:40px;font-weight:700;color:#C8643B;">99.9% <span style="font-size:34px;">+0.8p</span></p><div style="width:170px;height:209px;background:#C8643B;border-radius:6px 6px 0 0;"></div><p style="font-size:28px;color:var(--muted);">점검 후</p></div>
+</div>
+</div>
+</div>
+<p class="small muted src">출처: Anthropic 「Unhobbling agent harnesses」(2026.12.8) 그림 10 · 고객센터 벤치마크, 심은 패턴 8개의 평균 · 참고용</p>
+
+</section>
+
+<section id="sec-6" class="paper2">
+<p class="eyebrow rise">오늘의 흐름 · 05 / 05</p>
+<div class="spacer"></div>
+<div class="row rise d1" style="align-items:center;gap:72px;">
+<p class="serif" style="font-size:300px;line-height:0.9;color:var(--amber-deep);">05</p>
+<div class="col" style="gap:20px;">
+<h1 style="font-size:96px;line-height:1.2;">그럼 개발자와 기획자는?</h1>
+<p class="lead muted">판단하는 사람</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="row rise d2" style="gap:24px;align-items:flex-start;">
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">01</span> AI는 이해하는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">02</span> AI는 어떻게 만들어지는가?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">03</span> 규칙만 주면 무슨 일이 생기나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:#D9D2C3;"></div><p style="font-size:26px;line-height:1.4;color:#8A8F98;font-weight:400;"><span class="mono">04</span> AI는 어떤 성질을 가졌나?</p></div>
+<div class="col grow" style="gap:14px;width:300px;"><div style="height:8px;border-radius:4px;background:var(--amber);"></div><p style="font-size:26px;line-height:1.4;color:var(--ink);font-weight:700;"><span class="mono">05</span> 그럼 개발자는?</p></div>
+</div>
+
+</section>
+
+<section id="cheap-gen" class="dark2">
+<p class="eyebrow">05 · 결론 · 우리 회사 이야기</p>
+<div class="spacer"></div>
+<p class="big hl fragment rv visible" data-fragment-index="1">10만 줄</p>
+<p class="lead fragment rv visible" data-fragment-index="1">개발자가 아닌 동료가 AI와 함께 만든 업무 앱의 규모</p>
+<div class="spacer"></div>
+<div class="row" style="gap:28px;">
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:760px;"><p class="num">지금</p><h3>비개발자도 이만큼 만든다</h3></div>
+<div class="card grow fragment rv visible" data-fragment-index="3" style="width:760px;border-color:#E3A94F;border-width:4px;"><p class="num">그렇다면</p><h3>구조를 아는 개발자, 기획자가 쓰면?</h3></div>
+</div>
+<h2 class="fragment rv visible" data-fragment-index="4">우리가 쓰면, <span class="hl">더 멀리</span> 갈 수 있습니다</h2>
+
+</section>
+
+<section id="developer-role">
+<p class="eyebrow">05 · 그럼 개발자는 무엇이 되는가</p>
+<h2>타이핑하는 사람에서<br><span class="hl">판단하는 사람</span>으로</h2>
+<div class="row grow" style="align-items:stretch;">
+<div class="card grow fragment rv visible" data-fragment-index="1" style="width:500px;"><p class="num">정의한다</p><h3>무엇을 원하는지</h3><p class="body muted">박스 서핑을 막는 건 더 정확한 목표다</p></div>
+<div class="card grow fragment rv visible" data-fragment-index="2" style="width:500px;"><p class="num">검증한다</p><h3>믿을지, 의심할지</h3><p class="body muted">그럴듯함과 정답을 구분하는 눈</p></div>
+<div class="card grow fragment rv visible" data-fragment-index="3" style="width:500px;"><p class="num">책임진다</p><h3>구조와 결과를</h3><p class="body muted">“AI가 짰어요”는 답이 될 수 없다</p></div>
+</div>
+
+</section>
+
+<section id="closing" class="dark">
+<p class="eyebrow">오늘 바로 해 볼 것</p>
+<h2>이번 주에, <span class="hl">하나만</span> 해 보세요</h2>
+<div class="col grow" style="gap:0;justify-content:space-between;">
+<div class="tip fragment rv visible" data-fragment-index="1" style="border-color:#353A44;"><p class="c" style="color:#E3A94F;">① 의도 남기기</p><p class="t">테스트 하나에 정책 주석 쓰기</p><p class="d" style="color:#B7BBC2;">막혔을 때 AI가 코드를 고치게 된다</p></div>
+<div class="tip fragment rv visible" data-fragment-index="2" style="border-color:#353A44;"><p class="c" style="color:#E3A94F;">② 리뷰 붙이기</p><p class="t">AI가 짠 코드에 Codex 리뷰 한 번</p><p class="d" style="color:#B7BBC2;">두 AI 의견이 갈리는 곳만 내가 본다</p></div>
+<div class="tip fragment rv visible" data-fragment-index="3" style="border-color:#353A44;"><p class="c" style="color:#E3A94F;">③ 규칙 덜어 내기</p><p class="t">/doctor prompt-audit 돌려 보기</p><p class="d" style="color:#B7BBC2;">CLAUDE.md·스킬에서 지적된 규칙 하나를 빼고 전후 비교</p></div>
+<div class="tip fragment rv visible" data-fragment-index="4" style="border-color:#353A44;"><p class="c" style="color:#E3A94F;">④ 통째로 맡기기</p><p class="t">실제 업무 하나를 목표·제약·완료 조건으로</p><p class="d" style="color:#B7BBC2;">테스트 통과를 완료 조건으로, 끝나면 /usage로 토큰 확인</p></div>
+<div class="tip fragment rv visible" data-fragment-index="5" style="border-color:#353A44;"><p class="c" style="color:#E3A94F;">⑤ effort 맞춰 보기</p><p class="t">같은 작업을 Medium과 High로 한 번씩</p><p class="d" style="color:#B7BBC2;">결과와 비용을 비교해 내 일에 맞는 단계 찾기</p></div>
+</div>
+<p class="lead muted fragment rv visible" data-fragment-index="6">써 본 경험은 다음 시간에 같이 나눠요.</p>
+
+</section>
+
+<section id="thanks" class="dark center" data-transition="fade">
+<p class="eyebrow rise">개발팀 AI 활용 교육 · 1부</p>
+<h1 class="rise d1">감사합니다</h1>
+<p class="lead muted rise d2">질문 받겠습니다</p>
+
+</section>
+
+</main>
+<nav id="nav" aria-label="슬라이드 이동">
+<button type="button" id="prev">← 이전</button>
+<span id="count" aria-live="polite"></span>
+<button type="button" id="next">다음 →</button>
+</nav>
+<script>
+const slides = [...document.querySelectorAll('#stage > section')], stage = document.getElementById('stage');
+const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index || 0));
+  slides.forEach((slide, i) => slide.classList.toggle('on', i === current));
+  count.textContent = (current + 1) + ' / ' + slides.length;
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  history.replaceState(null, '', '#' + (current + 1));
+}
+function fit() {
+  const w = innerWidth, h = innerHeight - 48, k = Math.min(w / 1920, h / 1080);
+  stage.style.transform = 'translate(' + (w - 1920 * k) / 2 + 'px,' + (h - 1080 * k) / 2 + 'px) scale(' + k + ')';
+}
+prev.onclick = () => show(current - 1);
+next.onclick = () => show(current + 1);
+addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const to = { ArrowRight: current + 1, PageDown: current + 1, ArrowLeft: current - 1, PageUp: current - 1, Home: 0, End: slides.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); show(to); }
+});
+let startX = 0;
+addEventListener('touchstart', (e) => { startX = e.touches.length === 1 ? e.touches[0].clientX : NaN; }, { passive: true });
+addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - startX; if (Math.abs(d) > 50) show(current + (d < 0 ? 1 : -1)); });
+addEventListener('hashchange', () => show(parseInt(location.hash.slice(1), 10) - 1));
+addEventListener('resize', fit);
+fit();
+show(parseInt(location.hash.slice(1), 10) - 1);
+</script>
+</body>
+</html>

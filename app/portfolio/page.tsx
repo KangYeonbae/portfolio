@@ -29,6 +29,7 @@ function getProject(id: string) {
 const pages: ((page: number) => React.ReactNode)[] = [
   (page) => <CoverPage page={page} />,
   (page) => <ProfilePage page={page} />,
+  (page) => <CasePage id="department-ai" page={page} />,
   (page) => <CasePage id={featuredIds[0]} page={page} />,
   (page) => <CasePage id={featuredIds[1]} page={page} />,
   (page) => <CasePage id={featuredIds[2]} page={page} />,
@@ -60,7 +61,7 @@ function CoverPage({ page }: { page: number }) {
     </div>
     <div className={styles.coverProof}>
       <article><span>PERSONAL</span><strong>개인 제품 우선</strong><p>결제·모바일·실시간·도메인 제품의 직접 운영</p></article>
-      <article><span>WORK</span><strong>8개 실무 프로젝트</strong><p>광고·커머스·VOC 업무의 제품화</p></article>
+      <article><span>WORK</span><strong>{projects.filter((project) => project.category === "work").length}개 실무 프로젝트</strong><p>광고·커머스·교육 업무의 제품화</p></article>
       <article><span>RESULT</span><strong>40% · 95%+</strong><p>CS 생산성 개선 · 리뷰 분류 정확도</p></article>
     </div>
     <div className={styles.coverLinks}><a href="mailto:dusqo7951@gmail.com">dusqo7951@gmail.com</a><a href="https://github.com/KangYeonbae">github.com/KangYeonbae</a><a href="https://kangyeonbae.com">kangyeonbae.com</a></div>
@@ -73,7 +74,8 @@ function ProfilePage({ page }: { page: number }) {
     <PageTitle kicker="ENGINEERING PROFILE" title={<>기능 구현 이후의<br />검증과 운영까지.</>} />
     <div className={styles.profileColumns}>
       <section><SectionLabel>EXPERIENCE</SectionLabel><div className={styles.timeline}>
-        <article><time>2025.07 — 현재</time><h3>Hurdlers · AI Engineer</h3><p>광고·커머스·VOC AI 제품 및 업무 자동화</p></article>
+        <article><time>2026.10 — 현재</time><h3>교육 기업 · AI Director</h3><p>9개 부서의 AI 업무 개선 방향 설계와 개발, 사내 AI 교육</p></article>
+        <article><time>2025.07 — 2026.09</time><h3>Hurdlers · AI Engineer</h3><p>광고·커머스·VOC AI 제품 및 업무 자동화</p></article>
         <article><time>2025.03 — 2025.07</time><h3>Mooker · Backend Lead</h3><p>폐쇄망 DID CMS 백엔드와 미디어 아키텍처</p></article>
         <article><time>2023 — 2024</time><h3>Codelab · SeSac</h3><p>클라우드·AICC·백엔드 집중 과정, 최우수 프로젝트</p></article>
       </div></section>

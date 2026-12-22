@@ -129,6 +129,27 @@
 }
 .galleryCredits a { display: inline-flex; align-items: center; min-height: 44px; }
 .exploreEnd { justify-content: flex-end; border-top: 1px solid #66698755; }
+.projectStories { padding: clamp(3rem, 8vw, 7rem) 8%; border-top: 1px solid #66698755; }
+.projectStories h2 { margin: 0 0 2rem; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.045em; }
+.projectStoryList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.projectStoryList a { display: flex; flex-direction: column; gap: .75rem; height: 100%; padding: 1.5rem; border: 1px solid #666987; background: #181a32; }
+.projectStoryList a:hover { border-color: #b9afff; }
+.projectStoryList h3 { margin: 0; font-size: 1.25rem; line-height: 1.4; word-break: keep-all; }
+.projectStoryList p { margin: 0; color: #d1d0df; line-height: 1.65; }
+.projectStoryScene { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: .5rem; background: #292c47; }
+.projectStoryScene img { object-fit: cover; }
+.projectStoryDialogue { display: grid; gap: .5rem; }
+.projectStoryDialogue p { justify-self: start; max-width: 90%; padding: .6rem .8rem; border-radius: .9rem .9rem .9rem .2rem; background: #292c47; color: #fff; font-size: .9rem; word-break: keep-all; }
+.projectStoryDialogue p + p { justify-self: end; border-radius: .9rem .9rem .2rem .9rem; background: #433776; }
+.projectStoryDialogue strong { display: block; margin-bottom: .15rem; color: #e2dcff; font-size: .75rem; }
+.projectStoryList a > span { margin-top: auto; padding-top: .5rem; font-weight: 700; }
 .exploration .scene { opacity: .78; background: radial-gradient(ellipse at 72% 48%, #30294f, #101224 70%); }
 .exploration .chapterIntro { min-height: 88svh; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, #101224f5, #10122491 55%, transparent); }
 .exploration .chapterIntro > p:not(.eyebrow) { color: #d1d0df; line-height: 1.7; }

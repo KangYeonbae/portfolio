@@ -14,6 +14,7 @@ export type Project = {
   urlLabel?: "Live site" | "Demo" | "Press" | "GitHub" | "Notion" | "Google Play";
   links?: { label: string; url: string }[];
   image?: string;
+  imageCaption?: string;
   imageFit?: "cover" | "contain";
   imageAspect?: "landscape" | "portrait" | "square";
   video?: string;
@@ -29,6 +30,22 @@ export const categoryLabels: Record<ProjectCategory, string> = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "department-ai",
+    title: "부서 AI 업무 시스템",
+    eyebrow: "AI direction across departments",
+    period: "2026.10 — 현재",
+    category: "work",
+    summary:
+      "교육 기업 9개 부서의 업무 페이지와 데이터를 연결하고, AI·코드·사람이 각각 맡을 일을 정하는 전사 AI 업무 개선.",
+    role: "AI 디렉터 / 부서 협업",
+    tags: ["AI Direction", "MCP", "Laravel", "LLM Workflow", "AI Education"],
+    status: "진행",
+    links: [
+      { label: "참여형 AI 교육 자료", url: "/project-media/ai-education-workshop.html" },
+      { label: "개발팀 AI 교육 자료", url: "/project-media/ai-education-developers.html" },
+    ],
+  },
   {
     id: "amazon-ads-agent",
     title: "Amazon Ads Reporting Agent",
@@ -123,6 +140,8 @@ export const projects: Project[] = [
     role: "ML · Data · Backend / 단독 개발",
     tags: ["scikit-learn", "Linear SVM", "TF-IDF", "Flask", "Cafe24 API"],
     status: "운영",
+    image: "/project-media/review-classifier.png",
+    imageCaption: "전시관 체험 이미지",
   },
   {
     id: "did-cms",
@@ -147,6 +166,8 @@ export const projects: Project[] = [
     role: "Automation · Data QA",
     tags: ["Playwright", "Python", "AsyncIO", "GA4", "dataLayer"],
     status: "완료",
+    image: "/project-media/ga4-validator.png",
+    imageCaption: "전시관 체험 이미지",
   },
   {
     id: "local-browser-agent",
@@ -190,6 +211,8 @@ export const projects: Project[] = [
     role: "Crawling · ML · Backend",
     tags: ["Selenium", "KcBERT", "Regex", "FastAPI", "Python"],
     status: "완료",
+    image: "/project-media/instagram-insight.png",
+    imageCaption: "전시관 체험 이미지",
   },
   {
     id: "byeoljari",

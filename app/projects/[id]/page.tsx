@@ -3,6 +3,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
+import { MeetSubScenario } from "@/components/meetsub-scenario";
+import { SignageScenario } from "@/components/signage-scenario";
+import { SpacePlaceScene } from "@/components/spaceplace-scene";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { ProjectVideo } from "@/components/project-video";
 import { SiteFooter } from "@/components/site-footer";
@@ -77,6 +80,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const challenge = projectChallenges[id];
 
   const relatedNote = relatedNotes[id];
+  const decks = project.links?.filter((link) => link.url.startsWith("/project-media/") && link.url.endsWith(".html")) ?? [];
   const currentIndex = staticProjects.findIndex((item) => item.id === id);
   const nextProject = staticProjects[(currentIndex + 1) % staticProjects.length];
 
@@ -109,15 +113,27 @@ export default async function ProjectDetailPage({ params }: Props) {
             <ProjectVideo src={project.video} poster={project.videoPoster ?? project.image} />
             <figcaption><span>제품 실행 화면</span>{project.videoCaption}</figcaption>
           </figure> : project.image ? <figure className={`${styles.productMedia} ${project.imageAspect === "portrait" ? styles.portrait : ""}`}>
-            <div className={styles.imageFrame}><Image src={project.image} alt={`${project.title} 대표 제품 화면`} fill priority sizes="(max-width: 760px) 92vw, 860px" className={project.imageFit === "contain" ? styles.contain : undefined} /></div>
-            <figcaption><span>대표 제품 화면</span>{project.title}</figcaption>
+            <div className={styles.imageFrame}><Image src={project.image} alt={`${project.title} ${project.imageCaption ?? "대표 제품 화면"}`} fill priority sizes="(max-width: 760px) 92vw, 860px" className={project.imageFit === "contain" ? styles.contain : undefined} /></div>
+            <figcaption><span>{project.imageCaption ?? "대표 제품 화면"}</span>{project.title}</figcaption>
           </figure> : <figure className={`${styles.productMedia} ${styles.systemPreview}`}>
             <figcaption><span>공개 시스템 뷰</span>제품 화면 비공개 또는 기록 없음</figcaption>
             <div><p>{project.title}</p>{detail.architecture.map((step, index) => <span key={step}><small>{String(index + 1).padStart(2, "0")}</small>{step}</span>)}</div>
           </figure>}
         </section>
 
-        <section className={`${styles.brief} shell`}>
+        {id === "student-spaceplace" && <SpacePlaceScene />}
+        {narrative.scenario ? <section id="user-story" className={`${styles.brief} shell`}>
+          <div className={styles.briefIntro}>
+            <p>사용자 시나리오</p>
+            <h2>{narrative.scenario.headline}</h2>
+          </div>
+          <div className={styles.briefRail}>
+            <article><span>막히는 순간</span><p>{narrative.scenario.situation}</p></article>
+            <article><span>만든 이유</span><p>{narrative.scenario.intent}</p></article>
+            <article><span>제품에서 하는 일</span><p>{narrative.scenario.action}</p></article>
+            <article className={styles.success}><span>사용자에게 달라지는 점</span><p>{narrative.scenario.outcome}</p></article>
+          </div>
+        </section> : <section className={`${styles.brief} shell`}>
           <div className={styles.briefIntro}><p>PRODUCT BRIEF</p><h2>문제와 사용자</h2></div>
           <div className={styles.briefRail}>
             <article><span>사용자</span><p>{narrative.user}</p></article>
@@ -125,7 +141,18 @@ export default async function ProjectDetailPage({ params }: Props) {
             <article><span>해결 방향</span><p>{project.summary}</p></article>
             <article className={styles.success}><span>성공 기준</span><p>{narrative.success}</p></article>
           </div>
-        </section>
+        </section>}
+
+        {decks.length > 0 && <section className={`${styles.section} shell`}>
+          <SectionTitle eyebrow="PRESENTATION" title="직접 넘겨 보는 교육 자료" description="화살표 키나 아래 버튼으로 이동 · 참가자 이름은 가렸습니다" />
+          <div className={styles.decks}>{decks.map((deck) => <figure key={deck.url}>
+            <iframe src={deck.url} title={deck.label} loading="lazy" allowFullScreen />
+            <figcaption><strong>{deck.label}</strong><a href={deck.url} target="_blank" rel="noreferrer" aria-label={`${deck.label} 새 창에서 크게 보기`}>크게 보기 <ArrowUpRight /></a></figcaption>
+          </figure>)}</div>
+        </section>}
+
+        {id === "did-cms" && <SignageScenario />}
+        {id === "meetsub" && <MeetSubScenario />}
 
         <section className={`${styles.section} shell`}>
           <SectionTitle eyebrow="PRODUCT EXPERIENCE" title="제품이 제공하는 경험" description="사용자 입력부터 실제 결과까지의 핵심 기능" />
@@ -140,7 +167,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
           <div className={styles.flowCopy}>
             <SectionTitle eyebrow="PRODUCT FLOW" title="제품 및 시스템 흐름" />
-            <p>입력 → 처리 → 검증 → 저장 → 사용자 결과</p>
+            <p>{detail.designExplanation ?? "입력 → 처리 → 검증 → 저장 → 사용자 결과"}</p>
             <div className={styles.architecture}><ArchitectureDiagram steps={detail.architecture} signals={detail.signals} /></div>
           </div>
         </section>

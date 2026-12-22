@@ -120,6 +120,7 @@ function toProject(row: DbProject): Project {
     status: row.status ?? undefined,
     url: row.url ?? undefined,
     image: media?.image,
+    imageCaption: media?.imageCaption,
     imageFit: media?.imageFit,
     imageAspect: media?.imageAspect,
     video: media?.video,

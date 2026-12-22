@@ -8,6 +8,14 @@ export type ProjectChallenge = {
 };
 
 export const projectChallenges: Record<string, ProjectChallenge> = {
+  "department-ai": {
+    label: "핵심 난제",
+    title: "믿고 읽을 수 있는 AI 브리핑",
+    situation: "여러 부서의 업무일지를 AI가 요약할 때 원문에 없는 숫자가 섞일 위험",
+    resolution: "부서별 사실 정리와 문단 작성을 두 단계로 나누고, 숫자와 날짜는 코드가 원문에서 채우도록 구성",
+    prevention: "최종 검토에서 숫자가 바뀌거나 내용이 많이 빠지면 검토 전 초안을 사용",
+    limitations: ["원문 업무일지 자체의 오류는 담당자 확인 필요", "처음 나오는 표현은 사람이 한 번 바로잡는 과정 필요", "외부 메신저 채널 연동은 진행 중", "모델과 검색 방식이 바뀌면 다시 비교 필요"],
+  },
   "amazon-ads-agent": {
     label: "실패 사례",
     title: "생성 리포트의 수치 불일치",

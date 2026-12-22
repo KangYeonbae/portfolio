@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 활용 교육 — 같이 만들어 봐요</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700&family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root {
+  --ink: #1F2430;
+  --paper: #F7F4EC;
+  --paper2: #EDE6D6;
+  --soft: #4A5160;
+  --softlight: #C9CCD3;
+  --accent: #B5541A;
+  --orange: #F5A04A;
+  --red: #F28B82;
+  --green: #8ED3A0;
+  --yellow: #F7DC7A;
+  --card: #FFFDF8;
+  --line: #D9D1BF;
+  --blue: #3B6FD8;
+}
+
+body { font-family: 'Noto Sans KR', Arial, sans-serif; color: var(--ink); }
+
+section { padding: 128px; background: var(--paper); box-sizing: border-box; display: flex; flex-direction: column; }
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: var(--paper); }
+section.accent { background: var(--orange); color: var(--ink); }
+section.center { justify-content: center; }
+
+.eyebrow { font-size: 26px; font-weight: 700; line-height: 1.4; color: var(--accent); letter-spacing: 2px; margin: 0 0 20px; }
+section.dark .eyebrow { color: var(--orange); }
+
+h1 { font-size: 120px; font-weight: 900; line-height: 1.15; margin: 0; }
+h2 { font-size: 64px; font-weight: 900; line-height: 1.25; margin: 0 0 56px; }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.3; margin: 0; }
+p { font-size: 30px; line-height: 1.5; margin: 0; }
+
+.soft { color: var(--soft); }
+section.dark .soft { color: var(--softlight); }
+.big { font-size: 112px; font-weight: 900; line-height: 1.25; }
+.close-t { font-size: 96px; }
+.follow { font-size: 44px; font-weight: 700; color: var(--orange); margin-top: 56px; }
+.lead { font-size: 36px; color: var(--soft); margin: -24px 0 56px; }
+.cap { font-size: 30px; color: var(--soft); margin-top: 56px; }
+.cap-accent { font-size: 34px; font-weight: 700; color: var(--accent); margin-top: 48px; }
+.sublabel { font-size: 26px; font-weight: 700; color: var(--soft); letter-spacing: 1px; margin: 0 0 20px; }
+
+.row { display: flex; flex-direction: row; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.mid { align-items: center; }
+
+.card { background: var(--card); border-radius: 16px; padding: 40px 44px; box-sizing: border-box; }
+.op { font-size: 64px; font-weight: 900; color: var(--soft); line-height: 1; align-self: center; }
+
+/* post-its */
+.note { padding: 36px 40px; box-sizing: border-box; box-shadow: 0 10px 24px rgba(31,36,48,0.16); }
+.o { background: var(--orange); }
+.r { background: var(--red); }
+.g { background: var(--green); }
+.y { background: var(--yellow); }
+.nt { font-family: 'Gaegu', 'Noto Sans KR', Arial, sans-serif; font-size: 44px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.nt.nt-lg { font-size: 56px; }
+.nt2 { font-family: 'Gaegu', 'Noto Sans KR', Arial, sans-serif; font-size: 36px; font-weight: 700; line-height: 1.4; color: var(--ink); }
+.nlabel { font-size: 24px; font-weight: 700; letter-spacing: 1px; color: var(--ink); margin: 0 0 12px; }
+.nsmall { font-size: 26px; line-height: 1.45; color: var(--ink); margin: 16px 0 0; }
+.tl { transform: rotate(-2deg); }
+.tr { transform: rotate(2deg); }
+
+/* motion */
+.fragment { opacity: 0; transition: opacity 0.4s ease; }
+.fragment.visible { opacity: 1; }
+.rise { animation: rise 0.6s ease-out both; animation-delay: calc(var(--i) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* cover */
+.cover-title { margin: 24px 0 40px; }
+.cover-sub { font-size: 36px; color: var(--softlight); width: 1080px; }
+.pin { position: absolute; width: 320px; padding: 56px 44px; }
+.pin .nt { font-size: 56px; }
+.cv1 { left: 1380px; top: 170px; transform: rotate(-4deg); }
+.cv2 { left: 1460px; top: 420px; transform: rotate(3deg); }
+.cv3 { left: 1350px; top: 670px; transform: rotate(-2deg); }
+
+/* survey */
+.quote { background: var(--card); border-left: 10px solid var(--orange); border-radius: 0 12px 12px 0; padding: 28px 40px; }
+.stat { width: 520px; background: var(--ink); color: var(--paper); border-radius: 16px; padding: 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.stat-label { font-size: 26px; color: var(--softlight); }
+.stat-num { font-size: 64px; font-weight: 900; line-height: 1.2; color: var(--orange); }
+.stat-sub { font-size: 40px; font-weight: 700; }
+.stat-sub2 { font-size: 26px; color: var(--softlight); margin-top: 24px; }
+
+/* agenda */
+.steps6 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; gap: 24px; }
+.st { background: var(--card); border-radius: 12px; padding: 32px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
+.ph-n { border-top: 12px solid #B9B3A5; }
+.ph-y { border-top: 12px solid var(--yellow); }
+.ph-o { border-top: 12px solid var(--orange); }
+.ph-r { border-top: 12px solid var(--red); }
+.ph-g { border-top: 12px solid var(--green); }
+.st-min { font-size: 56px; font-weight: 900; line-height: 1.1; }
+.st-title { font-size: 32px; font-weight: 700; line-height: 1.35; }
+.tag { font-size: 24px; font-weight: 700; color: var(--soft); margin-top: auto; }
+.flowline { font-size: 32px; font-weight: 700; color: var(--soft); margin-top: 56px; }
+
+/* agent */
+.evo-year { font-size: 24px; font-weight: 700; color: var(--soft); margin: 0 0 12px; }
+.evo-t { margin: 0 0 16px; }
+.card.hl { background: var(--orange); }
+.hl .evo-year { color: var(--ink); }
+
+/* agent example */
+.bubble { background: var(--ink); color: var(--paper); border-radius: 24px; padding: 36px 48px; font-size: 40px; font-weight: 700; line-height: 1.4; margin-bottom: 56px; }
+.chips { display: flex; align-items: center; gap: 16px; }
+.chip { flex: 1; background: var(--card); border: 3px solid var(--orange); border-radius: 48px; padding: 28px 24px; text-align: center; font-size: 30px; font-weight: 700; }
+.op.sm { font-size: 44px; }
+
+/* game */
+.role-t { margin: 0 0 20px; }
+.role-ai { border: 4px solid var(--orange); }
+.rule { font-size: 30px; font-weight: 700; color: var(--accent); margin-top: 24px; }
+.srow { display: grid; grid-template-columns: 80px 420px 1fr 120px; align-items: center; gap: 24px; padding: 22px 0; border-top: 2px solid var(--line); }
+.srow.last { border-bottom: 2px solid var(--line); }
+.snum { font-size: 44px; font-weight: 900; color: var(--accent); }
+.stitle { font-size: 34px; font-weight: 700; }
+.sdesc { font-size: 28px; color: var(--soft); }
+.smin { font-size: 34px; font-weight: 900; text-align: right; }
+
+/* notes example */
+.n1 { width: 600px; padding: 48px; }
+.n2 { flex: 1; padding: 48px; }
+
+/* live check */
+.chip-d { flex: 1; border: 3px solid var(--orange); border-radius: 24px; padding: 36px; text-align: center; font-size: 36px; font-weight: 700; color: var(--paper); }
+
+/* storm */
+.sn { flex: 1; padding: 44px; }
+.sgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; grid-template-rows: auto auto auto; gap: 24px; }
+.sgrid .note { padding: 24px 28px; }
+.sgrid .nt { font-size: 36px; }
+.c1 { grid-column: 1; } .c2 { grid-column: 2; } .c3 { grid-column: 3; } .c4 { grid-column: 4; } .c5 { grid-column: 5; }
+.r1 { grid-row: 1; } .r2 { grid-row: 2; } .r3 { grid-row: 3; }
+.tbar { display: flex; gap: 12px; margin-bottom: 64px; }
+.tb { padding: 36px 40px; box-sizing: border-box; border-radius: 12px; }
+.tb8 { flex: 8; }
+.tb5 { flex: 5; }
+.tb-min { font-size: 56px; font-weight: 900; line-height: 1.1; }
+.tb-desc { font-size: 28px; font-weight: 700; margin-top: 8px; }
+.tips { display: flex; gap: 24px; }
+.tip-t { font-size: 34px; font-weight: 700; }
+.tip-d { font-size: 26px; color: var(--soft); margin-top: 8px; }
+
+/* vote */
+.vote-list { font-size: 36px; line-height: 1.5; margin: 0; padding-left: 56px; }
+.vote-list li { margin-bottom: 28px; }
+.vote-vis { position: relative; width: 520px; height: 440px; }
+.vn { position: absolute; left: 40px; top: 60px; width: 440px; padding: 56px 44px; transform: rotate(-2deg); }
+.dot { position: absolute; width: 64px; height: 64px; background: #7B4FD0; }
+.d1 { left: 380px; top: 24px; }
+.d2 { left: 440px; top: 84px; }
+.d3 { left: 360px; top: 100px; }
+
+/* build */
+.flow { display: flex; align-items: stretch; gap: 16px; }
+.flow .op { font-size: 56px; }
+.fbox { flex: 1; padding: 36px 32px; box-sizing: border-box; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; }
+.fdark { background: var(--ink); color: var(--paper); }
+.fres { background: var(--card); border: 4px solid var(--orange); }
+.ft { font-size: 36px; font-weight: 900; line-height: 1.3; }
+.fd { font-size: 26px; line-height: 1.45; }
+.fdark .fd { color: var(--softlight); }
+
+/* wrap */
+.wnum { font-size: 56px; font-weight: 900; color: var(--accent); line-height: 1.1; margin-bottom: 16px; }
+.wt { font-size: 34px; font-weight: 700; line-height: 1.4; }
+
+/* storming v2: actor, lines, tool stickers */
+.kit { display: flex; gap: 24px; margin-top: 40px; }
+.kit-card { flex: 1; display: flex; flex-direction: row; align-items: center; gap: 28px; padding: 28px 36px; }
+.pen { width: 10px; height: 72px; background: var(--ink); border-radius: 5px; }
+.bdot { width: 56px; height: 56px; background: var(--blue); }
+.who { font-size: 24px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+.hostn { position: relative; }
+.tdot { position: absolute; top: -18px; right: -14px; width: 64px; height: 64px; border-radius: 32px; background: var(--blue); display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.tdot-t { font-size: 24px; font-weight: 700; color: #FBFBF8; }
+.vline { position: absolute; left: 1125px; top: 300px; width: 8px; height: 620px; background: var(--ink); border-radius: 4px; }
+.vlabel { position: absolute; left: 1150px; top: 236px; width: 420px; font-size: 26px; font-weight: 700; color: var(--ink); }
+.tb.dk { background: var(--ink); color: var(--paper); }
+.tb6 { flex: 6; }
+.tb4 { flex: 4; }
+.tb .tb-desc { line-height: 1.4; }
+
+/* reveal */
+.rv { display: grid; grid-template-columns: 560px 64px 1fr; align-items: center; gap: 24px; margin-bottom: 24px; }
+.rv .note { padding: 20px 32px; }
+.rv .nt { font-size: 34px; }
+.rv-t { font-size: 34px; font-weight: 700; line-height: 1.4; }
+.rv .op { font-size: 48px; }
+/* next teaser */
+.next { font-size: 30px; font-weight: 700; margin-top: 40px; padding: 28px 40px; background: var(--ink); color: var(--paper); border-radius: 12px; }
+
+/* step highlight + timers */
+.srow { padding: 22px 24px; }
+.srow.cur { background: var(--orange); border-radius: 12px; }
+.srow.cur .snum { color: var(--ink); }
+.srow.cur .sdesc { color: var(--ink); }
+.srow.done { opacity: 0.4; }
+.tb.tdone { opacity: 0.35; }
+.tb.tnext { opacity: 0.55; }
+.tb.tcur { box-shadow: 0 0 0 6px var(--ink); }
+
+/* event storming reference stages */
+.h2tight { margin-bottom: 32px; }
+.stage-host { position: relative; width: 1664px; height: 656px; }
+.stage { position: absolute; left: 0; top: 0; width: 1664px; height: 656px; background: var(--paper); display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; }
+.stage-row { display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; }
+.stage-l { font-size: 34px; font-weight: 700; }
+.acc { color: var(--accent); }
+.stage-note { font-size: 24px; color: var(--soft); }
+.stage img { width: 1664px; height: 588px; object-fit: contain; background: #FFFFFF; border-radius: 12px; }
+
+/* polish pass: balance box size and type */
+.quotes-col { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.quotes-col .quote { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.quote p { font-size: 34px; line-height: 1.45; }
+.stat-num { font-size: 72px; }
+.stat-sub { font-size: 48px; }
+.stat-label { font-size: 28px; }
+.stat-sub2 { font-size: 28px; }
+.big-cards .card { padding: 56px; display: flex; flex-direction: column; justify-content: center; }
+.big-cards h3 { font-size: 52px; line-height: 1.25; }
+.big-cards p { font-size: 38px; line-height: 1.5; }
+.big-cards .evo-year { font-size: 28px; }
+.big-cards .rule { font-size: 36px; margin-top: 32px; }
+.big-cards .soft { margin-top: 16px; }
+.big-cards .wnum { font-size: 88px; margin-bottom: 24px; }
+.big-cards .wt { font-size: 44px; line-height: 1.4; }
+.big-cards .op { font-size: 72px; }
+.st { padding: 40px 32px; gap: 16px; }
+.st-min { font-size: 64px; }
+.st-title { font-size: 36px; }
+.tag { font-size: 26px; }
+.steps6 { min-height: 460px; }
+.flowline { font-size: 36px; margin-top: 64px; }
+.fbox { padding: 48px 40px; gap: 16px; min-height: 300px; justify-content: center; }
+.ft { font-size: 44px; }
+.fd { font-size: 30px; }
+.build-cap { font-size: 34px; }
+.rv { grid-template-columns: 640px 80px 1fr; margin-bottom: 32px; }
+.rv .note { padding: 32px 40px; }
+.rv .nt { font-size: 44px; }
+.rv-t { font-size: 42px; }
+.rv .op { font-size: 64px; }
+.vote-list { font-size: 46px; line-height: 1.45; }
+.vote-list li { margin-bottom: 40px; }
+.vn .nt { font-size: 52px; }
+
+/* agent v2 */
+.parts { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.part { padding: 48px 40px; display: flex; flex-direction: column; gap: 20px; min-height: 420px; }
+.part-ic { width: 72px; height: 72px; color: var(--accent); }
+.part-t { font-size: 56px; font-weight: 900; }
+.part-d { font-size: 34px; line-height: 1.45; color: var(--soft); }
+.tiprow { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 40px; padding: 22px 0; border-top: 2px solid var(--line); }
+.tip-k { font-size: 36px; font-weight: 900; color: var(--accent); }
+.tip-b { gap: 4px; }
+.tip-n { font-size: 38px; font-weight: 700; }
+.tip-x { font-size: 28px; color: var(--soft); }
+.tool-note { font-size: 24px; color: var(--soft); margin-top: auto; }
+.sym-a { font-size: 34px; color: var(--soft); }
+.sym-b { font-size: 48px; font-weight: 900; line-height: 1.3; }
+
+/* v3: hands, made, upgrade, print cards */
+.hand { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 32px; padding: 32px 0; border-top: 2px solid var(--line); }
+.hand-n { font-size: 64px; font-weight: 900; color: var(--accent); line-height: 1; }
+.hand-q { font-size: 48px; font-weight: 700; line-height: 1.3; }
+.hand-s { font-size: 30px; font-weight: 700; color: var(--accent); }
+.made-t { font-size: 28px; color: var(--ink); width: 1664px; }
+.made-c { font-size: 40px; font-weight: 900; color: var(--accent); margin-top: 40px; }
+.upgs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.upg { padding: 56px 48px; display: flex; flex-direction: column; gap: 20px; min-height: 460px; border-top: 12px solid var(--orange); }
+.upg-t { font-size: 56px; font-weight: 900; }
+.upg-a { font-size: 38px; font-weight: 700; line-height: 1.4; }
+.upg-b { font-size: 30px; color: var(--soft); line-height: 1.5; }
+section.pcard { background: #FBFBF8; }
+.pc-box { flex: 1; border: 6px dashed var(--line); border-radius: 24px; padding: 64px 80px; display: flex; flex-direction: column; gap: 32px; }
+.pc-head { display: flex; flex-direction: row; align-items: center; gap: 40px; margin-bottom: 16px; }
+.pc-ic { width: 120px; height: 120px; color: var(--accent); }
+.pc-t { font-size: 120px; font-weight: 900; }
+.pc-l { font-size: 44px; line-height: 1.45; }
+
+.part { min-height: 0; }
+.chips.loop { margin-top: 44px; }
+.chip.chip-acc { background: var(--orange); }
+.loop-cap { font-size: 30px; color: var(--soft); margin-top: 24px; }
+
+/* agent loop diagram */
+.part { padding: 40px 36px; gap: 16px; }
+.part-d { font-size: 30px; }
+.lp { position: relative; width: 1664px; height: 240px; margin-top: 40px; }
+.lp-mem { position: absolute; left: 230px; top: 0px; width: 1204px; height: 240px; box-sizing: border-box; border: 4px dashed var(--accent); border-radius: 24px; background: #FBF3E8; }
+.lp-memt { position: absolute; left: 262px; top: 14px; width: 1100px; font-size: 28px; font-weight: 900; color: var(--accent); }
+.lp-mems { color: var(--soft); }
+.lp-box { position: absolute; top: 70px; width: 260px; height: 90px; box-sizing: border-box; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.lp-out { width: 180px; background: var(--card); border: 3px solid var(--line); }
+.lp-brain { background: var(--yellow); }
+.lp-hand { background: var(--orange); }
+.lp-t { font-size: 34px; font-weight: 900; line-height: 1.2; }
+.lp-s { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.lp-c { color: var(--ink); border-width: 3px; }
+.lp-back { position: absolute; left: 640px; top: 166px; width: 300px; text-align: center; font-size: 24px; font-weight: 700; color: var(--soft); }
+
+/* combined print cards */
+.pc3-row { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.pc3-box { border: 5px dashed var(--line); border-radius: 20px; padding: 44px 40px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; }
+.pc3-ic { width: 72px; height: 72px; color: var(--accent); }
+.pc3-t { font-size: 56px; font-weight: 900; margin: 0; }
+.pc3-l { font-size: 30px; line-height: 1.5; }
+
+.pc3-who { font-size: 26px; font-weight: 900; color: var(--ink); padding: 8px 20px; border-radius: 8px; align-self: flex-start; }
+.pc-team .pc3-who { background: var(--orange); }
+.pc-ai .pc3-who { background: var(--yellow); }
+.pc3-l { font-size: 32px; }
+.pc3-box.pc-team { background: var(--orange); border-color: var(--soft); }
+.pc3-box.pc-ai { background: var(--yellow); border-color: var(--soft); }
+.pc-team .pc3-who, .pc-ai .pc3-who { background: var(--ink); color: var(--paper); }
+.pc-team .pc3-ic, .pc-ai .pc3-ic { color: var(--ink); }
+
+.pc3-txt { flex: 1; background: rgba(255,253,248,0.65); border-radius: 12px; padding: 28px 28px; display: flex; flex-direction: column; gap: 20px; }
+.pc-team .pc-head, .pc-ai .pc-head { background: rgba(255,253,248,0.65); border-radius: 12px; padding: 16px 24px; gap: 24px; margin-bottom: 0; }
+
+/* identical card shapes */
+.pc3-box { gap: 20px; }
+.pc-team .pc-head, .pc-ai .pc-head { min-height: 170px; box-sizing: border-box; }
+.pc3-t { line-height: 1.15; }
+.pc3-txt { flex: 1; }
+
+/* AI office / multi-agent */
+.of-prompt { flex: 1; background: var(--ink); color: var(--paper); border-radius: 24px; padding: 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; }
+.of-q { font-size: 40px; font-weight: 700; line-height: 1.4; }
+.of-list { font-size: 30px; line-height: 1.5; color: var(--softlight); margin: 0; padding-left: 40px; }
+.of-list li { margin-bottom: 12px; }
+.of-org { position: relative; width: 740px; height: 460px; align-self: center; }
+.of-box { position: absolute; height: 84px; width: 200px; box-sizing: border-box; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.of-me { background: var(--card); border: 3px solid var(--line); }
+.of-pm { width: 280px; height: 110px; background: var(--orange); }
+.of-w { height: 96px; background: var(--yellow); }
+.of-t { font-size: 32px; font-weight: 900; line-height: 1.2; }
+.of-s { font-size: 24px; font-weight: 700; }
+.ms-row { gap: 64px; align-items: stretch; }
+.ms-one { width: 520px; height: 260px; box-sizing: border-box; border: 4px dashed var(--accent); border-radius: 24px; background: #FBF3E8; padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.ms-many { position: relative; width: 1040px; height: 260px; }
+.ms-f { position: absolute; top: 0px; width: 232px; height: 210px; box-sizing: border-box; border: 4px dashed var(--accent); border-radius: 20px; background: #FBF3E8; padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.ms-n { font-size: 36px; font-weight: 900; }
+.ms-s { font-size: 26px; color: var(--soft); line-height: 1.4; }
+.ms-cap { position: absolute; left: 0px; top: 222px; width: 1040px; text-align: center; font-size: 26px; font-weight: 700; color: var(--soft); }
+.ms-cons { margin-top: 40px; gap: 24px; }
+.ms-ct { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.fit-ok { border-top: 12px solid var(--green); }
+.fit-no { border-top: 12px solid var(--red); }
+.fit-list { font-size: 34px; line-height: 1.5; margin: 0; padding-left: 44px; }
+.fit-list li { margin-bottom: 20px; }
+.sp-t { font-size: 44px; font-weight: 900; line-height: 1.3; margin: 0 0 24px; }
+.big-cards .sp-t { font-size: 44px; line-height: 1.3; margin: 0 0 24px; }
+.split-s .big-cards .card { padding: 40px 48px; }
+.split-s .fit-list { font-size: 28px; }
+.split-s .next { margin-top: 24px; }
+
+/* experiment / tellai / close */
+.ex-card { justify-content: flex-start; }
+.ex-num { font-size: 160px; font-weight: 900; line-height: 1; color: var(--accent); margin: 8px 0 16px; }
+.big-cards .ex-num { font-size: 160px; line-height: 1; }
+.big-cards .ex-num2 { font-size: 72px; font-weight: 900; line-height: 1.2; margin: 24px 0 32px; }
+.big-cards .ex-d { font-size: 32px; line-height: 1.5; }
+.ex-src { font-size: 24px; color: var(--soft); margin-top: 16px; }
+.close-sub { font-size: 40px; color: var(--softlight); margin-top: 40px; }
+
+/* click animations v2 */
+.fragment { opacity: 0; transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fragment.visible { opacity: 1; }
+.fx-up.fragment { transform: translateY(40px); }
+.fx-up.fragment.visible { transform: translateY(0px); }
+.fx-left.fragment { transform: translateX(-80px); }
+.fx-left.fragment.visible { transform: translateX(0px); }
+.fx-right.fragment { transform: translateX(80px); }
+.fx-right.fragment.visible { transform: translateX(0px); }
+.fx-pop.fragment { transform: scale(0.6); }
+.fx-pop.fragment.visible { transform: scale(1); }
+.fx-drop.fragment { transform: translateY(-60px); }
+.fx-drop.fragment.visible { transform: translateY(0px); }
+.fx-drop.tl.fragment { transform: translateY(-60px) rotate(-2deg); }
+.fx-drop.tl.fragment.visible { transform: translateY(0px) rotate(-2deg); }
+.fx-drop.tr.fragment { transform: translateY(-60px) rotate(2deg); }
+.fx-drop.tr.fragment.visible { transform: translateY(0px) rotate(2deg); }
+.fx-deal.fragment { transform: translateY(-50px) rotate(-6deg); }
+.fx-deal.fragment.visible { transform: translateY(0px) rotate(0deg); }
+.fx-slow.fragment { transition: opacity 0.9s ease-in-out; }
+.d0 { transition-delay: 0ms; }
+.d1 { transition-delay: 200ms; }
+.d2 { transition-delay: 400ms; }
+.d3 { transition-delay: 600ms; }
+.d4 { transition-delay: 800ms; }
+.d5 { transition-delay: 1000ms; }
+.d6 { transition-delay: 1200ms; }
+.rise-slow { animation: rise 1.2s ease-out both; animation-delay: calc(var(--i) * 500ms); }
+
+/* click-to-start timers */
+.tmr-ph { position: absolute; width: 420px; height: 184px; box-sizing: border-box; border-radius: 16px; background: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.tmr-ph-t { font-size: 96px; font-weight: 900; line-height: 1.05; color: var(--paper); }
+.tmr-ph-s { font-size: 26px; font-weight: 700; color: var(--orange); }
+.tmr.fragment { opacity: 1; transform: translateY(2400px); transition: none; }
+.tmr.fragment.visible { opacity: 1; transform: translateY(0px); }
+
+/* office photo swaps out for the org chart on click */
+.of-img { position: absolute; left: 0px; top: 12px; width: 740px; height: 436px; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 24px rgba(31,36,48,0.14); }
+.fx-out.fragment { opacity: 1; }
+.fx-out.fragment.visible { opacity: 0; }
+
+/* office org chart lines (drawn as one svg so joints line up) */
+.of-lines { position: absolute; left: 0px; top: 0px; width: 740px; height: 460px; overflow: visible; }
+.of-lines path { fill: none; stroke: var(--ink); stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; }
+.of-lines polygon { fill: var(--ink); stroke: var(--ink); stroke-width: 2px; stroke-linejoin: round; }
+
+/* AI role card labels */
+.pc3-l b { font-weight: 900; margin-right: 12px; }
+
+
+/* team roster slide */
+.tm-row { gap: 32px; align-items: stretch; }
+.tm { display: flex; flex-direction: column; gap: 16px; padding: 36px 36px; }
+.tm-no { font-size: 30px; font-weight: 900; color: var(--accent); margin: 0; }
+.tm-d { font-size: 36px; font-weight: 900; line-height: 1.3; }
+.tm-names { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.tm-n { font-size: 32px; line-height: 1.4; margin: 0; }
+.tm-ai { font-size: 26px; line-height: 1.5; color: var(--soft); margin: 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.tm-ai b { font-size: 30px; color: var(--ink); }
+.tm-foot { font-size: 30px; font-weight: 700; margin: 32px 0 0; }
+
+/* game step slides: narrower list so a sample note fits under the timer */
+.gsteps .srow { width: 860px; grid-template-columns: 56px 240px 1fr 80px; gap: 18px; }
+.gsteps .sdesc { font-size: 26px; line-height: 1.35; }
+.ex1 .nt { font-size: 40px; }
+.ex2 { padding: 28px 32px; }
+.ex2 .nt2 { font-size: 27px; line-height: 1.35; }
+.exr { background: #FFFFFF; padding: 28px 32px; }
+.exr .nt2 { font-size: 30px; line-height: 1.35; }
+.exr-k { font-size: 24px; font-weight: 700; margin: 14px 0 0; }
+.exr-k.miss { color: #C0392B; }
+.exr-k.ok { color: #2E7D4F; }
+
+/* big example card on the game step slides */
+.exb { position: absolute; left: 1060px; top: 330px; width: 732px; box-sizing: border-box; background: var(--card); border-radius: 16px; padding: 32px 36px; box-shadow: 0 8px 24px rgba(31,36,48,0.12); display: flex; flex-direction: column; gap: 10px; }
+.exb.paper { background: #FFF6C9; }
+.exb-l { font-size: 26px; font-weight: 700; color: var(--accent); margin: 0 0 6px; }
+.exb-big { font-size: 48px; font-weight: 700; line-height: 1.3; margin: 0; }
+.exb-t { font-size: 36px; font-weight: 700; line-height: 1.35; margin: 0; }
+.exb-s { font-size: 32px; font-weight: 700; line-height: 1.35; margin: 0; }
+.exb-k { font-size: 30px; font-weight: 700; line-height: 1.35; margin: 8px 0 0; }
+.exb-k.miss { color: #C0392B; }
+.exb-k.ok { color: #2E7D4F; }
+.exb-q { font-size: 36px; font-weight: 900; line-height: 1.3; margin: 10px 0 0; }
+.exb-qs { font-size: 28px; color: var(--soft); line-height: 1.3; margin: 0; }
+
+/* bigger text on the note comparison slide */
+.notesbig h2 { margin-bottom: 40px; }
+.notesbig .nlabel { font-size: 30px; }
+.notesbig .n1 .nt { font-size: 60px; line-height: 1.25; }
+.notesbig .n2 { padding: 36px 44px; }
+.notesbig .nt2 { font-size: 42px; line-height: 1.32; }
+.notesbig .cap-accent { font-size: 40px; }
+
+/* four role cards on one print page */
+.pc3-row.pc4 { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.pc4 .pc3-box { padding: 36px 30px; }
+.pc4 .pc3-t { font-size: 64px; }
+.pc4 .pc3-l { font-size: 30px; }
+.pc4 .pc3-who { font-size: 24px; }
+
+.tb-sub { font-size: 24px; line-height: 1.45; margin-top: 10px; }
+
+/* printable note sheet */
+section.ws { padding: 48px 56px; }
+.ws-row { display: flex; gap: 0px; height: 984px; }
+.ws-half { flex: 1; border: 5px solid var(--orange); border-radius: 28px; padding: 36px 40px; display: flex; flex-direction: column; gap: 22px; box-sizing: border-box; background: #FFFFFF; }
+.ws-y { border-color: #E9B93A; }
+.ws-cut { width: 72px; display: flex; flex-direction: column; align-items: center; border-left: 4px dashed #9AA0AA; margin-left: 34px; margin-right: -38px; }
+.ws-sc { font-size: 44px; margin: -6px 0 0 -40px; color: var(--ink); }
+.ws-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ws-t { font-size: 60px; font-weight: 900; margin: 0; }
+.ws-to { font-size: 28px; font-weight: 700; border: 3px solid var(--line); border-radius: 14px; padding: 10px 18px; margin: 0; }
+.ws-box { border: 3px solid var(--line); border-radius: 20px; padding: 22px 28px; display: flex; flex-direction: column; }
+.ws-o .ws-box { background: #FFF7EE; border-color: #F6C79A; }
+.ws-y .ws-box { background: #FFFBEA; border-color: #F0DA8E; }
+.ws-k { font-size: 38px; font-weight: 900; margin: 0; }
+.ws-hint { font-size: 24px; font-weight: 700; color: var(--soft); margin: 6px 0 0; }
+.ws-lines { display: flex; flex-direction: column; flex: 1; justify-content: space-evenly; }
+.ws-ln { height: 62px; border-bottom: 3px solid #3A3F4A; }
+.ws-mem { border-color: #E9B93A; } .ws-mem .ws-box { background: #FFFBEA; border-color: #F0DA8E; }
+.ws-hand { border-color: #3C9A5F; } .ws-hand .ws-box { background: #EEF8F1; border-color: #A8D8B8; }
+.ws-loop { border-color: var(--orange); } .ws-loop .ws-box { background: #FFF7EE; border-color: #F6C79A; }
+.ws-brain { border-color: #2B3A67; } .ws-brain .ws-box { background: #F1F3F9; border-color: #B7C0DA; }
+.ws3 .ws-t { font-size: 48px; } .ws3 .ws-to { font-size: 22px; padding: 8px 12px; } .ws3 .ws-head { flex-wrap: wrap; }
+.ws3 .ws-cut { width: 40px; margin-left: 18px; margin-right: -22px; } .ws3 .ws-sc { margin-left: -24px; }
+.ws-foot { font-size: 28px; font-weight: 900; text-align: right; margin: 0; }
+.ws-check { display: flex; gap: 40px; align-items: center; font-size: 36px; font-weight: 900; border: 3px solid var(--line); border-radius: 20px; padding: 18px 28px; }
+.ws-check p { margin: 0; }
+.ws-y { gap: 16px; } .ws-y .ws-box { padding: 18px 28px; } .ws-y .ws-ln { height: 46px; }
+
+/* role cards drawn in the deck */
+.rc { flex: 1; border-radius: 28px; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; gap: 22px; box-sizing: border-box; }
+.rc-brain { background: #24346B; } .rc-mem { background: #F7C928; } .rc-hand { background: #2E9E4A; } .rc-loop { background: #F47B20; }
+.rc-t { font-size: 110px; font-weight: 900; line-height: 1; margin: 0; color: #FFFFFF; }
+.rc-mem .rc-t { color: #1F2430; }
+.rc-tag { font-size: 30px; font-weight: 900; background: #FFFFFF; color: #1F2430; border-radius: 40px; padding: 10px 28px; margin: 0; }
+.rc-ic { font-size: 150px; line-height: 1.1; margin: 10px 0; flex: 1; display: flex; align-items: center; }
+.rc-b { width: 100%; box-sizing: border-box; background: #FFFFFF; color: #1F2430; border-radius: 22px; padding: 20px 16px; font-size: 32px; font-weight: 900; line-height: 1.35; text-align: center; margin: 0; }
+.rc-cut { width: 32px; margin-left: 14px; margin-right: -18px; } .rc-cut .ws-sc { margin-left: -22px; }
+
+/* no scissors, dashed line only */
+.ws-sc { display: none; }
+
+/* print-friendly role cards: light fill, colored outline */
+.rc { border: 6px solid; background: #FFFFFF; }
+.rc-brain { background: #EEF1F8; border-color: #24346B; } .rc-brain .rc-t { color: #24346B; }
+.rc-mem { background: #FFF8DC; border-color: #D9A400; } .rc-mem .rc-t { color: #8A6A00; }
+.rc-hand { background: #EAF6EE; border-color: #2E9E4A; } .rc-hand .rc-t { color: #1E7A37; }
+.rc-loop { background: #FFF0E4; border-color: #F47B20; } .rc-loop .rc-t { color: #C2570C; }
+.rc-tag { border: 3px solid currentColor; background: #FFFFFF; }
+.rc-brain .rc-tag { color: #24346B; } .rc-mem .rc-tag { color: #8A6A00; } .rc-hand .rc-tag { color: #1E7A37; } .rc-loop .rc-tag { color: #C2570C; }
+.rc-b { border: 3px solid #D5D8DE; }
+
+.blue-row { margin: -24px 0 40px; }
+/* bigger text on the storm timer slides */
+.sttbig .tb { padding: 28px 30px; }
+.sttbig .tb-desc { font-size: 34px; line-height: 1.3; }
+.sttbig .tb-sub { font-size: 28px; line-height: 1.4; }
+.sttbig .blue-row p { font-size: 32px; }
+.sttbig .sublabel { font-size: 30px; }
+.sttbig .tip-t { font-size: 38px; }
+.sttbig .tip-d { font-size: 28px; }
+.sttbig .tb-desc { font-size: 38px; }
+.sttbig .tb-sub { font-size: 30px; }
+.sttbig .blue-row p { font-size: 34px; }
+.sttbig .tip-t { font-size: 42px; }
+.sttbig .tip-d { font-size: 32px; }
+
+.hand { border-top: none; border-bottom: 2px solid var(--line); }
+
+/* 3M pastel post-its actually used: light yellow / light blue / light pink */
+.pi-y { background: #FFF1A1; }
+.pi-b { background: #C8DCF4; }
+.pi-p { background: #F7CADD; }
+
+/* team share slide */
+.shr-lead { font-size: 34px; margin: 8px 0 40px; }
+.shr { display: flex; align-items: center; gap: 32px; background: var(--card); border-radius: 18px; padding: 24px 32px; margin-bottom: 20px; }
+.shr-tag { width: 300px; flex: none; border-radius: 12px; padding: 18px 20px; box-sizing: border-box; }
+.shr-tag p { font-size: 28px; font-weight: 900; margin: 0; }
+.shr-s { font-size: 44px; font-weight: 700; margin: 0; }
+.shr-s b { font-weight: 900; }
+.shr-foot { font-size: 34px; font-weight: 900; color: var(--accent); margin-top: 28px; }
+
+/* team roster laid out like the room: 1 2 / 3 4 */
+.tgrid { position: relative; width: 1664px; height: 536px; margin-top: 16px; }
+.tg { position: absolute; width: 777px; height: 236px; box-sizing: border-box; padding: 26px 34px; display: flex; flex-direction: column; gap: 10px; }
+.tg-h { display: flex; align-items: baseline; gap: 18px; }
+.tg-no { font-size: 40px; font-weight: 900; color: var(--accent); margin: 0; }
+.tg-d { font-size: 36px; font-weight: 900; margin: 0; }
+.tg-n { font-size: 30px; line-height: 1.45; margin: 0; }
+.tg-ai { font-size: 26px; color: var(--soft); margin: 0; }
+.tg-ai b { color: var(--ink); font-size: 28px; }
+.tg-arr { position: absolute; font-size: 60px; font-weight: 900; color: var(--accent); margin: 0; display: flex; align-items: center; justify-content: center; }
+
+/* team quadrants: label above the box, names in two columns */
+.tq-grid { height: 600px; }
+.tq { position: absolute; width: 777px; height: 270px; display: flex; flex-direction: column; gap: 8px; }
+.tq-h { display: flex; align-items: baseline; gap: 16px; height: 48px; }
+.tq-to { margin: 0 0 0 auto; font-size: 26px; font-weight: 900; color: var(--soft); }
+.tq-box { flex: 1; box-sizing: border-box; padding: 22px 34px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 6px; align-content: center; }
+.tq-n { font-size: 40px; font-weight: 900; line-height: 1.25; margin: 0; }
+.tq-dp { font-size: 22px; font-weight: 700; color: var(--soft); margin-left: 10px; }
+.tq-box { justify-items: center; text-align: center; }
+
+/* game step slides: big number left, large example right, progress strip at the bottom */
+.gsx .gx-left { position: absolute; left: 128px; top: 250px; width: 820px; }
+.gx-num { font-size: 220px; font-weight: 900; line-height: 0.9; color: var(--accent); margin: 0 0 18px; }
+.gx-t { font-size: 72px; font-weight: 900; margin: 0 0 14px; }
+.gx-min { font-size: 44px; color: var(--soft); }
+.gx-sub { font-size: 38px; font-weight: 700; color: var(--soft); line-height: 1.35; margin: 0 0 28px; }
+.gx-b { font-size: 32px; line-height: 1.45; margin: 0 0 8px; }
+.gsx .gx-ex { position: absolute; left: 1000px; top: 330px; width: 792px; }
+.gsx .gx-ex .exb-big { font-size: 58px; }
+.gsx .gx-ex .exb-t { font-size: 40px; }
+.gsx .gx-ex .exb-s { font-size: 34px; }
+.gsx .gx-ex .exb-q { font-size: 42px; }
+.gsx .gx-ex .exb-qs { font-size: 30px; }
+.gsx .gx-ex .exb-l { font-size: 30px; }
+.gx-prog { position: absolute; left: 128px; top: 930px; width: 1664px; display: flex; gap: 24px; }
+.gx-st { flex: 1; border-top: 8px solid var(--line); padding-top: 14px; }
+.gx-st.cur { border-top-color: var(--accent); }
+.gx-st.done { border-top-color: #CFC7B8; }
+.gx-sl { font-size: 28px; font-weight: 700; color: var(--soft); margin: 0; }
+.gx-st.cur .gx-sl { color: var(--ink); font-weight: 900; }
+.gx-sm { font-size: 24px; color: var(--soft); margin: 4px 0 0; }
+.gsx .gx-ex .exb-t { font-size: 38px; }
+.gsx .gx-ex.tight .exb-t { font-size: 32px; line-height: 1.35; }
+.gsx .gx-ex.tight .exb-k { font-size: 26px; }
+.gsx .gx-left { top: 220px; }
+.gx-num { font-size: 180px; margin-bottom: 12px; }
+.gx-sub { font-size: 42px; margin-bottom: 24px; }
+.gx-b { font-size: 38px; line-height: 1.4; margin-bottom: 12px; }
+.gx-sub { font-size: 44px; }
+.gx-b { font-size: 42px; }
+
+/* staggered seating: 1,3 on the right, 2,4 on the left */
+.tz { height: 640px; margin-top: 0px; }
+.tz .tq { height: 240px; }
+.tz .tq-n { font-size: 36px; }
+.tz .tg-arr { font-size: 56px; }
+/* bigger text on the storm example (slide 28) */
+.sgrid { gap: 20px; }
+.sgrid .nt { font-size: 42px; }
+.sgrid .who { font-size: 28px; }
+.sgrid .nsmall { font-size: 28px; }
+.vlabel { font-size: 30px; }
+.sgrid { gap: 16px; }
+.sgrid .note { padding: 18px 22px; }
+.sgrid .nt { font-size: 40px; line-height: 1.2; }
+.sgrid .who { font-size: 26px; margin-top: 6px; }
+.sgrid .nsmall { font-size: 26px; margin-top: 10px; }
+.sgrid { gap: 18px; }
+.sgrid .note { padding: 22px 26px; }
+.sgrid .nt { font-size: 46px; line-height: 1.18; }
+.sgrid .who { font-size: 28px; }
+.sgrid .nsmall { font-size: 28px; }
+.sgrid { gap: 16px; margin-top: -16px; }
+.sgrid .note { padding: 20px 24px; }
+.sgrid .nt { font-size: 42px; line-height: 1.18; }
+.sgrid .who { font-size: 27px; }
+.sgrid .nsmall { font-size: 26px; margin-top: 8px; }
+.vline { top: 284px; height: 640px; }
+.vlabel { top: 222px; }
+/* slide 27: pen and sticker as two full-width rows with bigger text */
+.kit-rows { flex-direction: column; gap: 18px; margin-top: 36px; }
+.kit-rows .kit-card { padding: 22px 36px; }
+.kit-rows .kit-card p { font-size: 38px; line-height: 1.3; margin: 0; }
+.kit-rows .pen { height: 60px; }
+.kit-rows .bdot { width: 52px; height: 52px; flex: none; }
+.kit-rows .kit-card { padding: 30px 40px; }
+.kit-rows .kit-card p { font-size: 42px; }
+.kit-rows { gap: 22px; margin-top: 44px; }
+/* slide 27: bigger post-its and description text */
+.stormbig .row.mid { gap: 36px; }
+.stormbig .sn { padding: 44px 48px; min-height: 380px; }
+.stormbig .nlabel { font-size: 30px; }
+.stormbig .nt.nt-lg { font-size: 64px; }
+.stormbig .nsmall { font-size: 34px; line-height: 1.4; }
+.stormbig .kit-rows { margin-top: 36px; }
+
+</style>
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+* { animation: none !important; transition: none !important; }
+html, body { margin: 0; }
+section { position: relative; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; }
+#teams * { box-sizing: border-box; }
+:is(#stormtime, #stt2, #stt3, #stt4) .tbar { margin-bottom: 44px; }
+x-shape { display: block; }
+x-shape[kind=ellipse] { border-radius: 50%; }
+@media screen {
+  body { height: 100dvh; overflow: hidden; background: #111; touch-action: pan-y pinch-zoom; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #stage > section:not(.on) { display: none !important; }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #111; color: #eee; font: 14px 'Noto Sans KR', sans-serif; }
+  #nav button { min-width: 64px; height: 44px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  #nav button:disabled { opacity: .35; cursor: default; }
+  #nav button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+  #count { min-width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
+}
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #nav { display: none; }
+  section { break-after: page; }
+  section:last-of-type { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="AI 활용 교육 — 같이 만들어 봐요">
+<section id="cover" class="dark center" data-transition="fade">
+<p class="eyebrow">AI 활용 이야기 · 두 번째 시간</p>
+<h1 class="cover-title">같이<br>만들어 봐요</h1>
+<p class="cover-sub">AI에게 일 잘 시키기부터, 우리 업무에 붙여 보기까지</p>
+<div class="note o pin cv1"><p class="nt">체험</p></div>
+<div class="note r pin cv2"><p class="nt">꺼내기</p></div>
+<div class="note g pin cv3"><p class="nt">만들기</p></div>
+
+</section>
+
+<section id="survey">
+<p class="eyebrow">지난 교육 설문에서</p>
+<h2>“같이 만들어 보고 싶어요”</h2>
+<div class="row grow">
+<div class="quotes-col">
+<div class="quote fragment fx-left visible"><p>“직원들이 같이 의견을 내면서 뭘 한번 만들어보는 시간 가지면 재밌을 것 같습니다”</p></div>
+<div class="quote fragment fx-left visible"><p>“뭔가 참여형이면 좋겠다”</p></div>
+<div class="quote fragment fx-left visible"><p>“내용은 좋았지만 업무에 어떻게 적용할 수 있을지는 의문으로 남는다”</p></div>
+</div>
+<div class="stat fragment fx-pop visible">
+<p class="stat-label">더 배우고 싶은 분야 1위</p>
+<p class="stat-num">AI 에이전트</p>
+<p class="stat-sub">13표 · 34%</p>
+<p class="stat-sub2">2위 자료 조사·요약 10표</p>
+</div>
+</div>
+
+</section>
+
+<section id="agenda">
+<p class="eyebrow">오늘의 순서</p>
+<h2>85분, 이렇게 갑니다</h2>
+<div class="steps6">
+<div class="st ph-n rise-slow" style="--i:0"><p class="st-min">5분</p><p class="st-title">오프닝</p><p class="tag">알기</p></div>
+<div class="st ph-n rise-slow" style="--i:1"><p class="st-min">12분</p><p class="st-title">에이전트 알기</p><p class="tag">이해하기</p></div>
+<div class="st ph-y rise-slow" style="--i:2"><p class="st-min">25분</p><p class="st-title">쪽지 게임</p><p class="tag">체험하기</p></div>
+<div class="st ph-y rise-slow" style="--i:3"><p class="st-min">7분</p><p class="st-title">잘 쓰는 법</p><p class="tag">정리하기</p></div>
+<div class="st ph-o rise-slow" style="--i:4"><p class="st-min">30분</p><p class="st-title">이벤트스토밍</p><p class="tag">꺼내기</p></div>
+<div class="st ph-g rise-slow" style="--i:5"><p class="st-min">5분</p><p class="st-title">마무리</p><p class="tag">이어가기</p></div>
+</div>
+<p class="flowline">알고 → 해 보고 → 정리하고 → 우리 업무를 꺼내 보기</p>
+
+</section>
+
+<section id="hands">
+<p class="eyebrow">시작하기 전에</p>
+<h2>손 들어 볼까요?</h2>
+<div class="hand"><p class="hand-n">1</p><p class="hand-q">AI로 업무 페이지를 만들어 본 분?</p></div>
+<div class="hand fragment visible" style="transform:translate(0, 90px)"><p class="hand-n">2</p><p class="hand-q">CLAUDE.md 같은 ‘규칙 파일’을 써 본 분?</p></div>
+<div class="hand fragment visible" style="transform:translate(0, 207px)"><p class="hand-n">3</p><p class="hand-q">AI가 내 앱 전체를 다 기억한다고 생각하시는 분?</p></div>
+
+</section>
+
+<section id="agent">
+<p class="eyebrow">PART 01 · AI 에이전트</p>
+<h2>사실 여러분은, 이미 에이전트를 썼어요</h2>
+<div class="row grow big-cards">
+<div class="card grow">
+<p class="evo-year">채팅 AI</p>
+<h3 class="evo-t">묻는 말에 답하고 끝</h3>
+<p>질문 하나, 답 하나.<br>다음 할 일은 사람이 정해요.</p>
+</div>
+<p class="op fragment fx-left visible" data-fragment-index="1">→</p>
+<div class="card hl grow fragment fx-right d1 visible" data-fragment-index="1">
+<p class="evo-year">에이전트</p>
+<h3 class="evo-t">끝날 때까지 스스로 반복</h3>
+<p>파일을 읽고 → 고치고 → 실행해 보고 → 다시 고쳐요.</p>
+</div>
+</div>
+<p class="cap fragment fx-up visible" data-fragment-index="2">앱을 만들 때 AI가 해 준 일, 그게 바로 에이전트예요.</p>
+
+</section>
+
+<section id="agentex">
+<p class="eyebrow">에이전트의 속</p>
+<h2 class="h2tight">에이전트는 네 가지로 이루어져 있어요</h2>
+<div class="parts">
+<div class="part card"><span class="part-ic">💡</span><h3 class="part-t">두뇌</h3><p class="part-d">판단하는 AI 모델</p></div>
+<div class="part card fragment fx-pop visible" data-fragment-index="1"><span class="part-ic">🔧</span><h3 class="part-t">손</h3><p class="part-d">파일 읽기 · 수정 · 실행 같은 도구</p></div>
+<div class="part card fragment fx-pop visible" data-fragment-index="2"><span class="part-ic">🔁</span><h3 class="part-t">반복</h3><p class="part-d">계획하고 → 해 보고 → 확인하고 → 다시</p></div>
+<div class="part card fragment fx-pop visible" data-fragment-index="3"><span class="part-ic">📖</span><h3 class="part-t">기억</h3><p class="part-d">지금 알고 있는 맥락</p></div>
+</div>
+<div class="lp">
+<div class="lp-mem fragment visible" data-fragment-index="4"></div>
+<p class="lp-memt fragment visible" data-fragment-index="4">기억 · 맥락 <span class="lp-mems">모든 단계가 이걸 보며 움직여요</span></p>
+<div class="lp-box lp-out fx-up d1 fragment visible" data-fragment-index="4" style="left:0px"><p class="lp-t">목표</p></div>
+<div class="lp-box lp-brain fx-up d2 fragment visible" data-fragment-index="4" style="left:300px"><p class="lp-t">계획</p><p class="lp-s">두뇌</p></div>
+<div class="lp-box lp-hand fx-up d3 fragment visible" data-fragment-index="4" style="left:660px"><p class="lp-t">실행</p><p class="lp-s">손</p></div>
+<div class="lp-box lp-brain fx-up d4 fragment visible" data-fragment-index="4" style="left:1020px"><p class="lp-t">확인</p><p class="lp-s">두뇌</p></div>
+<div class="lp-box lp-out fx-up d5 fragment visible" data-fragment-index="4" style="left:1484px"><p class="lp-t">결과</p></div>
+<svg class="lp-c d2 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="mzd0dnld51p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="184" y1="115" x2="296" y2="115" stroke="#4A5160" stroke-width="4" marker-end="url(#mzd0dnld51p)"/></svg>
+<svg class="lp-c d3 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="myyuz09ymknc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="564" y1="115" x2="656" y2="115" stroke="#4A5160" stroke-width="4" marker-end="url(#myyuz09ymknc)"/></svg>
+<svg class="lp-c d4 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="mxh363gzl2sj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="924" y1="115" x2="1016" y2="115" stroke="#4A5160" stroke-width="4" marker-end="url(#mxh363gzl2sj)"/></svg>
+<svg class="lp-c d5 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="mgkppqf1ixu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="1284" y1="115" x2="1480" y2="115" stroke="#4A5160" stroke-width="4" marker-end="url(#mgkppqf1ixu)"/></svg>
+<svg class="lp-c d6 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="mljb19vod7ys" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="1150" y1="162" x2="1150" y2="204" stroke="#4A5160" stroke-width="4" /></svg>
+<svg class="lp-c d6 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="mefj3qv375vi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="1150" y1="204" x2="430" y2="204" stroke="#4A5160" stroke-width="4" /></svg>
+<svg class="lp-c d6 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="mv98jsxkpjy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="430" y1="204" x2="430" y2="164" stroke="#4A5160" stroke-width="4" marker-end="url(#mv98jsxkpjy)"/></svg>
+<p class="lp-back d6 fragment visible" data-fragment-index="4">안 되면 다시 · 반복</p>
+</div>
+
+</section>
+
+<section id="memsplit">
+<p class="eyebrow">그런데</p>
+<h2 class="h2tight">에이전트마다, 기억이 따로예요</h2>
+<div class="row ms-row">
+<div class="ms-one"><p class="ms-n">에이전트 하나</p><p class="ms-s">기억 하나를 처음부터 끝까지 들고 가요</p></div>
+<div class="ms-many">
+<div class="ms-f fx-pop d0 fragment visible" data-fragment-index="1" style="left:0px"><p class="ms-n">팀장</p><p class="ms-s">자기 기억만</p></div>
+<div class="ms-f fx-pop d1 fragment visible" data-fragment-index="1" style="left:270px"><p class="ms-n">리서치</p><p class="ms-s">자기 기억만</p></div>
+<div class="ms-f fx-pop d2 fragment visible" data-fragment-index="1" style="left:540px"><p class="ms-n">기획</p><p class="ms-s">자기 기억만</p></div>
+<div class="ms-f fx-pop d3 fragment visible" data-fragment-index="1" style="left:810px"><p class="ms-n">제작</p><p class="ms-s">자기 기억만</p></div>
+<svg class="lp-c d1 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="mmgamq6716hq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="232" y1="110" x2="268" y2="110" stroke="#4A5160" stroke-width="4" marker-end="url(#mmgamq6716hq)"/></svg>
+<svg class="lp-c d2 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="miizhllg0cgr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="502" y1="110" x2="538" y2="110" stroke="#4A5160" stroke-width="4" marker-end="url(#miizhllg0cgr)"/></svg>
+<svg class="lp-c d3 fragment visible" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible"><defs><marker id="m5z3skzri6up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5160"/></marker></defs><line x1="772" y1="110" x2="808" y2="110" stroke="#4A5160" stroke-width="4" marker-end="url(#m5z3skzri6up)"/></svg>
+<p class="ms-cap d4 fragment visible" data-fragment-index="1">사이를 오가는 건 ‘요약 메모’뿐이에요</p>
+</div>
+</div>
+<div class="row ms-cons">
+<div class="card grow fx-up d0 fragment visible" data-fragment-index="2"><p class="ms-ct">같은 파일을 에이전트 수만큼 다시 읽어요</p></div>
+<div class="card grow fx-up d1 fragment visible" data-fragment-index="2"><p class="ms-ct">요약으로만 넘겨서, 정보가 빠져요</p></div>
+<div class="card grow fx-up d2 fragment visible" data-fragment-index="2"><p class="ms-ct">반려 → 재작업이 반복돼요</p></div>
+</div>
+<p class="next fragment fx-up visible" data-fragment-index="3">캐릭터가 바쁘게 움직인다 ≠ 일이 잘 된다. 토큰을 많이 쓰고 있다는 신호일 수도 있어요.</p>
+
+</section>
+
+<section id="experiment">
+<p class="eyebrow">Claude를 만든 회사가 직접 해 본 실험 · 2026년 12월</p>
+<h2 class="h2tight">AI 직원을 더 붙이면, 일을 더 잘할까요?</h2>
+<div class="row grow big-cards">
+<div class="card grow ex-card">
+<p class="evo-year">조회는 꼭 전문 에이전트에게 맡겨라 (강제)</p>
+<p class="ex-num fragment fx-pop visible" data-fragment-index="1">+55%</p>
+<p class="ex-d fragment fx-up d2 visible" data-fragment-index="1">비용이 늘었어요. 전문 에이전트가 찾아봤는데도, 같은 주문을 또 찾아보는 일이 잦았거든요.</p>
+</div>
+<div class="card hl grow ex-card fragment fx-right visible" data-fragment-index="2">
+<p class="evo-year">필요하면 맡겨도 돼 (열어만 둠)</p>
+<p class="ex-num2">AI가 알아서 판단</p>
+<p class="ex-d">나눌지 말지를 AI에게 맡긴 쪽이 더 적게 들었어요.</p>
+</div>
+</div>
+<p class="next fragment fx-up visible" data-fragment-index="3">AI에게 조직도를 만들어 주기보다, 일의 목표를 알려 주는 게 먼저예요.</p>
+<p class="ex-src">작은 고객센터 문의 처리 실험이라, 모든 일에 똑같이 적용되지는 않아요. 출처: Anthropic, ‘Unhobbling agent harnesses’ (2026.12.8)</p>
+
+</section>
+
+<section id="fit">
+<p class="eyebrow">그래서</p>
+<h2>여러 에이전트에게, 잘 맞는 일과 안 맞는 일</h2>
+<div class="row grow big-cards">
+<div class="card grow fit-ok fragment fx-left visible" data-fragment-index="1">
+<h3 class="role-t">잘 맞는 일</h3>
+<ul class="fit-list">
+<li>서로 독립적이고 반복되는 일 (매일 문의 분류, 블로그 초안, 자료 조사)</li>
+<li>역할과 기준이 분명한 일</li>
+<li>결과를 사람이 확인하는 일</li>
+</ul>
+</div>
+<div class="card grow fit-no fragment fx-right visible" data-fragment-index="2">
+<h3 class="role-t">안 맞는 일</h3>
+<ul class="fit-list">
+<li>서로 강하게 얽힌 일 (앱 하나 만들기, 코드 고치기)</li>
+<li>지시가 애매한 일</li>
+<li>에이전트끼리 반려 · 재작업을 계속 주고받는 일</li>
+</ul>
+</div>
+</div>
+
+</section>
+
+<section id="split" class="split-s">
+<p class="eyebrow">핵심 차이</p>
+<h2 class="h2tight">누가, 언제 일을 쪼개느냐</h2>
+<div class="row grow big-cards">
+<div class="card grow fragment fx-left visible" data-fragment-index="1">
+<p class="evo-year">사람이 처음부터 팀을 꾸릴 때</p>
+<h3 class="sp-t">일을 보기 전에, 구조부터 정해요</h3>
+<ul class="fit-list">
+<li>작은 일도 정해 둔 단계를 다 거쳐요. 한 줄 고치는데도 기획 → 개발 → 리뷰</li>
+<li>역할 경계가 사람의 짐작이라, 실제 일과 안 맞는 경우가 많아요</li>
+</ul>
+</div>
+<div class="card hl grow fragment fx-right visible" data-fragment-index="2">
+<p class="evo-year">Claude가 하다가 필요해서 부를 때</p>
+<h3 class="sp-t">일의 실제 모양을 본 뒤에 쪼개요</h3>
+<ul class="fit-list">
+<li>넓게 찾기, 독립적인 일처럼 떼어도 손해가 적은 곳만 맡겨요</li>
+<li>필요 없으면 안 불러요. 기본은 ‘안 쪼개기’</li>
+<li>메인이 맥락을 들고 있어서 “무엇을 찾아와”를 정확히 넘겨요</li>
+</ul>
+</div>
+</div>
+<p class="next fragment fx-up visible" data-fragment-index="3">쪼개는 건 도구에게, 경계는 사람이 정해요.</p>
+
+</section>
+
+<section id="game" class="alt">
+<p class="eyebrow">PART 02 · 쪽지 게임 · 25분</p>
+<h2>똑똑한 신입 AI</h2>
+<p class="lead">두뇌는 똑똑한데, 우리 사정은 모르는 신입이 있다면?</p>
+<div class="row grow big-cards">
+<div class="card grow fragment fx-left visible" data-fragment-index="1">
+<h3 class="role-t">지시하는 팀 = 우리 부서</h3>
+<p>우리 업무 하나를 쪽지로 맡겨요.</p>
+<p class="soft">2라운드엔 쪽지에 3가지를 더 적어서 다시 맡겨요.</p>
+</div>
+<div class="card role-ai grow fragment fx-right visible" data-fragment-index="2">
+<h3 class="role-t">AI 팀 = 옆 조</h3>
+<p>자리는 그대로, 넘어온 쪽지만 보고 최선을 다해 처리해요.</p>
+<p class="rule">일부러 엉뚱하게 하면 반칙!</p>
+</div>
+</div>
+
+</section>
+
+<section id="teams" data-flat style="display:flex; flex-direction:column; padding:128px; background:#ede6d6">
+  <p style="flex:0 0 auto; margin:0 0 20px 0; font-family:'Noto Sans KR', Arial, sans-serif; font-size:26px; font-weight:700; line-height:1.4; letter-spacing:2px; color:#b5541a">PART 02 · 쪽지 게임 · 10시 30분 초급반</p>
+  <h2 style="flex:0 0 auto; margin:0 0 56px 0; font-family:'Noto Sans KR', Arial, sans-serif; font-size:64px; font-weight:900; line-height:1.25; color:#1f2430">오늘의 조</h2>
+  <div style="flex:0 100 640px; align-self:stretch; min-width:1664px; max-width:1664px"></div>
+  <p data-build-in="play 5" style="flex:0 0 auto; margin:32px 0 0 0; font-family:'Noto Sans KR', Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.5; color:#1f2430; opacity:1; transform:translate(0, -32px)">자리는 그대로 · 쪽지만 화살표 방향으로 옆 조에 넘겨요 · 처리 결과는 종이에 적어요</p>
+  <p id="d28bfab8" data-build-in="fade 5" style="position:absolute; top:564.8px; left:488.51px; width:56px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:56px; font-weight:900; line-height:1.5; color:#b5541a">↑</p>
+  <p id="40510030" data-build-in="fade 5" style="position:absolute; top:446.88px; left:1376px; width:56px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:56px; font-weight:900; line-height:1.5; color:#b5541a">↓</p>
+  <p id="f61b603b" data-build-in="fade 1" style="position:absolute; top:220px; left:1015px; width:62px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:40px; font-weight:900; line-height:1.5; color:#b5541a">1조</p>
+  <h3 id="51127715" data-build-in="fade 1" style="position:absolute; top:228px; left:1092px; width:241px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.3; color:#1f2430">재경팀 + 총무팀</h3>
+  <p id="1b90341e" data-build-in="fade 1" style="position:absolute; top:236px; left:1630px; width:162px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:26px; font-weight:900; line-height:1.5; color:#4a5160">→ 2조의 AI 팀</p>
+  <div id="4b883e85" data-build-in="fade 1" style="position:absolute; top:276px; left:1015px; width:777px; height:184px; display:grid; gap:24px; row-gap:6px; justify-items:center; grid-template-columns:1fr 1fr; padding:22px 34px; background:#fffdf8; border-radius:16px">
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>재경</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>재경</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>재경</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>총무</b></span></p>
+  </div>
+  <p id="e8d6c8a8" data-build-in="fade 2" style="position:absolute; top:330px; left:128px; width:62px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:40px; font-weight:900; line-height:1.5; color:#b5541a">2조</p>
+  <h3 id="a65da4a1" data-build-in="fade 2" style="position:absolute; top:338px; left:205px; width:273px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.3; color:#1f2430">중앙관리 · 운영팀</h3>
+  <p id="a24e1235" data-build-in="fade 2" style="position:absolute; top:346px; left:743px; width:162px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:26px; font-weight:900; line-height:1.5; color:#4a5160">→ 4조의 AI 팀</p>
+  <div id="ff954479" data-build-in="fade 2" style="position:absolute; top:386px; left:128px; width:777px; height:184px; display:grid; gap:24px; row-gap:6px; justify-items:center; grid-template-columns:1fr 1fr; padding:22px 34px; background:#fffdf8; border-radius:16px">
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>운영</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>운영</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>운영</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>운영</b></span></p>
+    <p style="min-width:min-content; grid-column:span 2; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>중앙관리</b></span></p>
+  </div>
+  <p id="d5fda352" data-build-in="fade 3" style="position:absolute; top:510px; left:1015px; width:62px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:40px; font-weight:900; line-height:1.5; color:#b5541a">3조</p>
+  <h3 id="5936b416" data-build-in="fade 3" style="position:absolute; top:518px; left:1092px; width:381px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.3; color:#1f2430">강사관리 +인사</h3>
+  <p id="74dc1746" data-build-in="fade 3" style="position:absolute; top:526px; left:1630px; width:162px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:26px; font-weight:900; line-height:1.5; color:#4a5160">→ 1조의 AI 팀</p>
+  <div id="6f02d9d5" data-build-in="fade 3" style="position:absolute; top:566px; left:1015px; width:777px; height:184px; display:grid; gap:24px; row-gap:6px; justify-items:center; grid-template-columns:1fr 1fr; padding:22px 34px; background:#fffdf8; border-radius:16px">
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>강사관리</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>강사관리</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>인사</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>인사</b></span></p>
+  </div>
+  <p id="0135a857" data-build-in="fade 4" style="position:absolute; top:620px; left:128px; width:62px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:40px; font-weight:900; line-height:1.5; color:#b5541a">4조</p>
+  <h3 id="7d4e217d" data-build-in="fade 4" style="position:absolute; top:628px; left:205px; width:445.44px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.3; color:#1f2430">마케팅팀 +어학원 + 개발</h3>
+  <p id="358b8998" data-build-in="fade 4" style="position:absolute; top:636px; left:743px; width:162px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:26px; font-weight:900; line-height:1.5; color:#4a5160">→ 3조의 AI 팀</p>
+  <div id="d21f79ce" data-build-in="fade 4" style="position:absolute; top:676px; left:128px; width:777px; height:184px; display:grid; gap:24px; row-gap:6px; justify-items:center; grid-template-columns:1fr 1fr; padding:22px 34px; background:#fffdf8; border-radius:16px">
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>마케팅</b></span></p>
+    <p style="min-width:min-content; font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>마케팅</b></span></p>
+    <p style="font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>어학원</b></span></p>
+    <p style="font-family:'Noto Sans KR', Arial, sans-serif; font-size:36px; font-weight:900; line-height:1.25; text-align:center; color:#1f2430">XXX <span style="color:#8a8f99"><b>개발</b></span></p>
+  </div>
+  <p id="b58936fe" data-build-in="fade 5" style="position:absolute; top:717px; left:932px; width:56px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:56px; font-weight:900; line-height:1.5; color:#b5541a">↙</p>
+  <p id="027bda1d" data-build-in="fade 5" style="position:absolute; top:417px; left:932px; width:56px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:56px; font-weight:900; line-height:1.5; color:#b5541a">↗</p>
+  
+</section>
+
+<section id="gamesteps" class="alt gsx">
+<p class="eyebrow">게임 진행 · 01 / 05</p>
+<div class="gx-left"><p class="gx-num">01</p><h2 class="gx-t">쪽지 쓰기<span class="gx-min"> · 2분</span></h2><p class="gx-sub">조원 모두 같이, 우리 업무 하나를 짧게</p><p class="gx-b">· 평소 말하듯 한두 줄이면 충분해요</p><p class="gx-b">· 1라운드 쪽지 맨 위에 ‘○조 → ○조 AI 팀’을 적어요</p></div>
+<div class="exb gx-ex paper" style="left:auto;top:50%;right:128px;transform:translateY(-50%)"><p class="exb-l">1차 쪽지 예시</p><p class="exb-big">결석한 학생 학부모님께 보낼 안내 문자 써 줘</p></div>
+<div class="gx-prog"><div class="gx-st cur"><p class="gx-sl">01 쪽지 쓰기</p><p class="gx-sm">2분</p></div><div class="gx-st"><p class="gx-sl">02 1라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">03 3가지 더 적기</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">04 2라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">05 비교하기</p><p class="gx-sm">5분</p></div></div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">2:00</p></div>
+
+
+</section>
+
+<section id="gs2" class="alt gsx">
+<p class="eyebrow">게임 진행 · 02 / 05</p>
+<div class="gx-left"><p class="gx-num">02</p><h2 class="gx-t">1라운드 실행<span class="gx-min"> · 3분</span></h2><p class="gx-sub">쪽지를 옆 조에 넘기고, 받은 쪽지만 보고 처리</p><p class="gx-b">· AI 팀은 쪽지만 보고 처리 종이에 적어요</p><p class="gx-b">· 지시한 조는 ‘우리 기준엔 뭐가 틀릴까’ 생각해요</p></div>
+<div class="exb gx-ex" style="left:auto;top:50%;right:128px;transform:translateY(-50%)"><p class="exb-l">1라운드 처리 예시 · AI 팀이 쓴 종이</p><p class="exb-t">안녕하세요, 학부모님! 😊</p><p class="exb-t">오늘 학생이 수업에 오지 않았어요.</p><p class="exb-t">사유를 알려 주시면 감사하겠습니다.</p><p class="exb-k miss">→ 보강 일정·문의 번호 없음, 이모티콘</p></div>
+<div class="gx-prog"><div class="gx-st done"><p class="gx-sl">01 쪽지 쓰기</p><p class="gx-sm">2분</p></div><div class="gx-st cur"><p class="gx-sl">02 1라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">03 3가지 더 적기</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">04 2라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">05 비교하기</p><p class="gx-sm">5분</p></div></div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">3:00</p></div>
+
+
+</section>
+
+<section id="upgrade" class="alt">
+<p class="eyebrow">2라운드</p>
+<h2>쪽지에 함께 적어 줄 3가지</h2>
+<div class="upgs">
+<div class="card upg fragment fx-deal visible" data-fragment-index="1"><span class="part-ic">📖</span><h3 class="upg-t">우리 기준</h3><p class="upg-a">대상 · 말투 · 꼭 들어갈 것 · 빼야 할 것</p><p class="upg-b">AI의 ‘기억’을 채워 줘요</p></div>
+<div class="card upg fragment fx-deal visible" data-fragment-index="2"><span class="part-ic">🔧</span><h3 class="upg-t">진짜 자료</h3><p class="upg-a">날짜 · 번호 · 이름 · 일정</p><p class="upg-b">AI의 ‘손’이 찾아볼 거리예요. 없으면 ‘모름’</p></div>
+<div class="card upg fragment fx-deal visible" data-fragment-index="3"><span class="part-ic">🔁</span><h3 class="upg-t">완료 기준</h3><p class="upg-a">꼭 있어야 할 것 · 분량 · 이러면 완성</p><p class="upg-b">AI의 ‘반복’이 멈출 기준이에요</p></div>
+</div>
+
+</section>
+
+<section id="gs3" class="alt gsx">
+<p class="eyebrow">게임 진행 · 03 / 05</p>
+<div class="gx-left"><p class="gx-num">03</p><h2 class="gx-t">3가지 더 적기<span class="gx-min"> · 3분</span></h2><p class="gx-sub">결과를 돌려받고, 기준 · 자료 · 완료 기준 더하기</p><p class="gx-b">· 그럴듯하지만 틀린 곳부터 찾아요</p><p class="gx-b">· 2라운드 쪽지에 우리 기준 · 진짜 자료 · 완료 기준을 적어요</p></div>
+<div class="exb gx-ex paper"><p class="exb-l">2차 쪽지 예시</p><p class="exb-s">대상: [강연배학생 학부모님] · 오늘 갑자기 결석</p><p class="exb-s">꼭 물어볼 것: 결석 사유, 보강 언제 할지</p><p class="exb-s">톤: 정중하게 · 빼 줘: 학생 탓, 이모티콘</p><p class="exb-s">자료: 보강 가능 [3/14(목) 5시], [3/15(금) 4시] · 문의 [02-000-0000]</p><p class="exb-s">완료: 사유 질문 + 보강 날짜 고르기 + 문의 번호가 있으면 끝</p></div>
+<div class="gx-prog"><div class="gx-st done"><p class="gx-sl">01 쪽지 쓰기</p><p class="gx-sm">2분</p></div><div class="gx-st done"><p class="gx-sl">02 1라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st cur"><p class="gx-sl">03 3가지 더 적기</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">04 2라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">05 비교하기</p><p class="gx-sm">5분</p></div></div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">3:00</p></div>
+
+
+</section>
+
+<section id="gs4" class="alt gsx">
+<p class="eyebrow">게임 진행 · 04 / 05</p>
+<div class="gx-left"><p class="gx-num">04</p><h2 class="gx-t">2라운드 실행<span class="gx-min"> · 3분</span></h2><p class="gx-sub">AI 팀이 역할 카드를 나눠 맡아 다시 처리</p><p class="gx-b">· 두뇌가 일을 나누고, 기억 · 손은 쪽지를 써서 두뇌에게</p><p class="gx-b">· 두뇌가 처리 종이를 쓰면, 반복이 완료 기준으로 확인해요</p></div>
+<div class="exb gx-ex tight"><p class="exb-l">2라운드 처리 예시 · AI 팀이 쓴 종이</p><p class="exb-t">안녕하세요, 연배학생 학부모님.</p><p class="exb-t">오늘(3/12) 연배가 수업에 오지 않아 연락드려요. 혹시 무슨 일이 있었는지 여쭤봐도 될까요?</p><p class="exb-t">보강은 3/14(목) 5시, 3/15(금) 4시 중에 가능해요. 어느 날이 편하신가요?</p><p class="exb-t">문의: 02-000-0000</p><p class="exb-k ok">→ 완료 기준 확인: 사유 질문 · 보강 날짜 고르기 · 문의 번호 다 있음</p></div>
+<div class="gx-prog"><div class="gx-st done"><p class="gx-sl">01 쪽지 쓰기</p><p class="gx-sm">2분</p></div><div class="gx-st done"><p class="gx-sl">02 1라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st done"><p class="gx-sl">03 3가지 더 적기</p><p class="gx-sm">3분</p></div><div class="gx-st cur"><p class="gx-sl">04 2라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st"><p class="gx-sl">05 비교하기</p><p class="gx-sm">5분</p></div></div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">3:00</p></div>
+
+
+</section>
+
+<section id="gs5" class="alt gsx">
+<p class="eyebrow">게임 진행 · 05 / 05</p>
+<div class="gx-left"><p class="gx-num">05</p><h2 class="gx-t">비교하기<span class="gx-min"> · 5분</span></h2><p class="gx-sub">두세 팀 발표: 뭐가 달라졌나?</p><p class="gx-b">· 1라운드와 2라운드 결과를 나란히 읽어요</p><p class="gx-b">· 쪽지로 넘기다 빠진 건 없었는지도 물어봐요</p></div>
+<div class="exb gx-ex"><p class="exb-l">발표할 때 이렇게 비교해요</p><p class="exb-q">① 우리 기준에 맞았나?</p><p class="exb-qs">말투 · 꼭 들어갈 것 · 빼야 할 것</p><p class="exb-q">② 지어낸 내용은 없었나?</p><p class="exb-qs">날짜 · 번호 · 이름</p><p class="exb-q">③ 어디서 끝낼지 알았나?</p><p class="exb-qs">완료 기준대로 확인했는지</p></div>
+<div class="gx-prog"><div class="gx-st done"><p class="gx-sl">01 쪽지 쓰기</p><p class="gx-sm">2분</p></div><div class="gx-st done"><p class="gx-sl">02 1라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st done"><p class="gx-sl">03 3가지 더 적기</p><p class="gx-sm">3분</p></div><div class="gx-st done"><p class="gx-sl">04 2라운드 실행</p><p class="gx-sm">3분</p></div><div class="gx-st cur"><p class="gx-sl">05 비교하기</p><p class="gx-sm">5분</p></div></div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">5:00</p></div>
+
+
+</section>
+
+<section id="notes" class="alt notesbig">
+<p class="eyebrow">쪽지 예시</p>
+<h2>쪽지는 이렇게 달라져요</h2>
+<div class="row mid">
+<div class="note y n1 tl">
+<p class="nlabel">1차 쪽지</p>
+<p class="nt">결석한 학생 학부모님께 보낼 안내 문자 써 줘</p>
+</div>
+<p class="op fragment visible" data-fragment-index="1">→</p>
+<div class="note y n2 tr fragment fx-drop visible" data-fragment-index="1">
+<p class="nlabel">2차 쪽지</p>
+<p class="nt2">대상: [강연배학생 학부모님] · 오늘 갑자기 결석</p>
+<p class="nt2">꼭 물어볼 것: 결석 사유, 보강 언제 할지</p>
+<p class="nt2">톤: 정중하게 · 빼 줘: 학생 탓, 이모티콘</p>
+<p class="nt2">자료: 보강 가능 [3/14(목) 5시], [3/15(금) 4시] · 문의 [02-000-0000]</p>
+<p class="nt2">완료: 사유 질문 + 보강 날짜 고르기 + 문의 번호가 있으면 끝</p>
+</div>
+</div>
+<p class="cap-accent fragment fx-up visible" data-fragment-index="2">더한 건 AI가 모르는 것뿐이에요: 우리 기준 · 진짜 자료 · 완료 기준</p>
+
+</section>
+
+<section id="livecheck" class="dark center">
+<p class="eyebrow">화면 전환 · 직접 돌려 보기</p>
+<h2>진짜 AI에게도 똑같이 시켜 볼게요</h2>
+<div class="row">
+<p class="chip-d fragment fx-up visible" data-fragment-index="1">① 1차 쪽지 그대로 → Claude</p>
+<p class="chip-d fragment fx-up visible" data-fragment-index="2">② 2차 쪽지 그대로 → Claude</p>
+</div>
+<p class="cap soft fragment visible" data-fragment-index="3">방금 본 예시 쪽지를, 지금 이 자리에서 넣어 봅니다.</p>
+
+</section>
+
+<section id="agenttips">
+<p class="eyebrow">방금 쪽지에 적은 3가지가, 바로 이거예요</p>
+<h2>네 가지를 키우는 게, 곧 잘 쓰는 법이에요</h2>
+<div class="tiprow"><p class="tip-k">우리 기준</p><div class="col tip-b"><p class="tip-n">규칙 파일 (CLAUDE.md)</p><p class="tip-x">AI가 모르는 ‘우리 기준’만 적어 두면, 매번 읽고 시작해요</p></div></div>
+<div class="tiprow fragment fx-left visible"><p class="tip-k">진짜 자료</p><div class="col tip-b"><p class="tip-n">MCP 연결 · 스킬</p><p class="tip-x">필요한 자료와 도구를 연결해 줘요. 우리 시스템·DB, 자주 쓰는 작업 방식</p></div></div>
+<div class="tiprow fragment fx-left visible"><p class="tip-k">완료 기준</p><div class="col tip-b"><p class="tip-n">완료 기준 · 확인 방법</p><p class="tip-x">어디까지 하면 끝인지, 어떻게 확인할지 알려 줘요. 방법은 AI가 정해요</p></div></div>
+<div class="tiprow fragment fx-left visible"><p class="tip-k">하나 더</p><div class="col tip-b"><p class="tip-n">예약 작업</p><p class="tip-x">정해진 시간에 AI가 알아서 일을 돌려요</p></div></div>
+<p class="tool-note">※ Claude 기준 이름이에요. GPT 등 다른 도구에도 비슷한 기능이 있어요.</p>
+
+</section>
+
+<section id="tellai">
+<p class="eyebrow">AI에게 일 잘 시키기</p>
+<h2 class="h2tight">AI에게 모든 방법을 알려 줄 필요는 없어요</h2>
+<div class="row grow big-cards">
+<div class="card grow">
+<h3 class="role-t">우리가 알려 줄 것</h3>
+<ul class="fit-list">
+<li>무엇을 원하는지</li>
+<li>왜 필요한지</li>
+<li>우리 회사의 기준</li>
+<li>어디까지 하면 끝인지</li>
+<li>하면 안 되는 것</li>
+</ul>
+</div>
+<div class="card hl grow fragment fx-right visible">
+<h3 class="role-t">AI가 판단할 것</h3>
+<ul class="fit-list">
+<li>어떤 순서로 할지</li>
+<li>어떤 자료를 읽을지</li>
+<li>어떤 도구를 쓸지</li>
+<li>도움이 필요한지</li>
+<li>어떻게 해결할지</li>
+</ul>
+</div>
+</div>
+<p class="next fragment fx-up visible">우리 업무는 우리가 더 잘 알고, 일하는 방법은 AI에게 맡겨요.</p>
+
+</section>
+
+<section id="bigapp">
+<p class="eyebrow">그래서</p>
+<h2>앱이 커지면, AI가 헷갈려요</h2>
+<p class="lead">기억에는 한계가 있어서, 10만 줄을 한 번에 다 기억하지 못해요.</p>
+<div class="row grow big-cards">
+<div class="card grow fragment fx-up visible" data-fragment-index="1"><p class="sym-a">고칠 때마다</p><p class="sym-b">다른 곳이 깨져요</p></div>
+<div class="card grow fragment fx-up visible" data-fragment-index="2"><p class="sym-a">비슷한 기능이</p><p class="sym-b">여기저기 생겨요</p></div>
+<div class="card grow fragment fx-up visible" data-fragment-index="3"><p class="sym-a">만든 사람 말고는</p><p class="sym-b">구조를 몰라요</p></div>
+</div>
+<p class="next fragment fx-up visible" data-fragment-index="4">그래서 구역을 나눠야 해요. 그 방법이 바로 이벤트스토밍이에요.</p>
+
+</section>
+
+<section id="es">
+<p class="eyebrow">PART 03 · 에이전트에게 맡길 일 찾기</p>
+<h2>이벤트스토밍: 우리 업무를 벽에 펼쳐 보는 방법</h2>
+<div class="row grow big-cards">
+<div class="card grow">
+<h3 class="evo-t">원래는</h3>
+<p>개발자들이 시스템을 만들기 전에, 포스트잇으로 업무 흐름을 펼쳐 보던 방법이에요. 오늘은 어려운 용어는 빼고 흐름과 막히는 곳만 봐요.</p>
+</div>
+<div class="card hl grow fragment fx-right visible">
+<h3 class="evo-t">오늘 하는 이유</h3>
+<p>AI는 우리 사정을 몰라요. 머릿속에 있는 우리 사정을 꺼내야, 맡길 일과 기준이 보여요.</p>
+</div>
+</div>
+
+</section>
+
+<section id="storm" class="stormbig">
+<p class="eyebrow">PART 03 · 에이전트에게 맡길 일 찾기 · 20분</p>
+<h2>포스트잇 3색에, 펜과 원형 스티커</h2>
+<div class="row mid">
+<div class="note pi-y sn tl">
+<p class="nlabel">연노랑</p>
+<p class="nt nt-lg">일어나는 일</p>
+<p class="nsmall">시간 순서대로, ‘~됨’으로 짧게<br>구석에 ‘누가’ 하는지 적기</p>
+</div>
+<div class="note pi-b sn tr fragment fx-drop visible" data-fragment-index="2">
+<p class="nlabel">연파랑</p>
+<p class="nt nt-lg">막히는 곳</p>
+<p class="nsmall">반복되거나, 귀찮거나,<br>오래 걸리는 지점</p>
+</div>
+<div class="note pi-p sn tl fragment fx-drop visible" data-fragment-index="3">
+<p class="nlabel">연핑크 (큰 것)</p>
+<p class="nt nt-lg">AI에게 맡길 일</p>
+<p class="nsmall">+ AI가 알아야 할<br>‘우리 기준’ 한 줄</p>
+</div>
+</div>
+<div class="kit kit-rows">
+<div class="card kit-card fragment fx-up visible" data-fragment-index="1"><div class="pen"></div><p><b>펜으로 선 긋기</b> · 담당이 바뀌는 곳에 세로선</p></div>
+<div class="card kit-card fragment fx-up visible" data-fragment-index="2"><x-shape kind="ellipse" class="bdot"></x-shape><p><b>원형 스티커</b> · 이미 AI가 돕고 있는 곳 (AI 페이지, ChatGPT, 힉스필드 등)</p></div>
+</div>
+
+</section>
+
+<section id="stormex">
+<p class="eyebrow">예시 · 상담 이관 흐름</p>
+<h2>이렇게 붙여 나가요</h2>
+<div class="sgrid">
+<div class="note pi-y hostn c1 r1"><p class="nt">문의 접수됨</p><p class="who">누가: 상담원</p><div class="tdot fragment fx-pop visible" data-fragment-index="2"><p class="tdot-t">AI</p></div></div>
+<div class="note pi-y c2 r1"><p class="nt">담당 부서 확인됨</p><p class="who">누가: 상담원</p></div>
+<div class="note pi-y c3 r1"><p class="nt">이관 메모 작성됨</p><p class="who">누가: 상담원</p></div>
+<div class="note pi-y hostn c4 r1"><p class="nt">담당자 답변함</p><p class="who">누가: 담당 부서</p><div class="tdot fragment fx-pop visible" data-fragment-index="2"><p class="tdot-t">AI</p></div></div>
+<div class="note pi-y c5 r1"><p class="nt">처리 완료됨</p><p class="who">누가: 담당 부서</p></div>
+<div class="note pi-b c2 r2 fragment fx-drop visible" data-fragment-index="2"><p class="nt">누가 담당인지 매번 물어봄</p></div>
+<div class="note pi-b c3 r2 fragment fx-drop visible" data-fragment-index="2"><p class="nt">메모 양식이 제각각</p></div>
+<div class="note pi-b c5 r2 fragment fx-drop visible" data-fragment-index="2"><p class="nt">엑셀로 관리 · 인수인계 어렵고 다 같이 못 봄</p></div>
+<div class="note pi-p c2 r3 fragment fx-drop visible" data-fragment-index="3"><p class="nt">문의 보고 담당 부서 추천</p><p class="nsmall">기준: [담당 업무표]</p></div>
+<div class="note pi-p c3 r3 fragment fx-drop visible" data-fragment-index="3"><p class="nt">이관 메모 초안 작성</p><p class="nsmall">기준: [필수 항목]</p></div>
+</div>
+<div class="vline fragment fx-drop visible" data-fragment-index="1"></div>
+<p class="vlabel fragment visible" data-fragment-index="1">담당이 바뀌는 곳</p>
+
+</section>
+
+<section id="stormtime" class="sttbig">
+<p class="eyebrow">에이전트에게 맡길 일 찾기 · 1/4 단계</p>
+<h2>20분, 네 번에 나눠 붙여요</h2>
+<div class="tbar">
+<div class="tb tb6 pi-y tcur"><p class="tb-min">7분</p><p class="tb-desc">연노랑 · 일어나는 일</p><p class="tb-sub">시간 순서대로, ‘~됨’으로 짧게<br>구석에 ‘누가’ 하는지 적기</p></div>
+<div class="tb tb4 dk tnext"><p class="tb-min">3분</p><p class="tb-desc">선 긋기 · 담당이 바뀌는 곳</p></div>
+<div class="tb tb5 pi-b tnext"><p class="tb-min">5분</p><p class="tb-desc">연파랑 · 막히는 곳<br>(+ 원형 스티커)</p><p class="tb-sub">반복되거나, 귀찮거나,<br>오래 걸리는 지점</p></div>
+<div class="tb tb5 pi-p tnext"><p class="tb-min">5분</p><p class="tb-desc">연핑크 · AI에게 맡길 일</p><p class="tb-sub">+ AI가 알아야 할<br>‘우리 기준’ 한 줄</p></div>
+</div>
+<div class="card kit-card blue-row"><x-shape kind="ellipse" class="bdot"></x-shape><p><b>원형 스티커</b> · 이미 AI가 돕고 있는 곳 (AI 페이지, ChatGPT 등) · 엑셀은 불편하면 연파랑</p></div>
+<p class="sublabel">붙이는 요령</p>
+<div class="tips">
+<div class="card grow"><p class="tip-t">한 장에 하나만</p><p class="tip-d">포스트잇 한 장엔 한 가지 일만</p></div>
+<div class="card grow"><p class="tip-t">구역 하나 = 페이지 하나</p><p class="tip-d">선 안의 일은 한 도구가 맡을 범위</p></div>
+<div class="card grow"><p class="tip-t">정답은 없어요</p><p class="tip-d">평소 하는 그대로 붙이면 돼요</p></div>
+</div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">7:00</p></div>
+
+
+</section>
+
+<section id="stt2" class="sttbig">
+<p class="eyebrow">에이전트에게 맡길 일 찾기 · 2/4 단계</p>
+<h2>20분, 네 번에 나눠 붙여요</h2>
+<div class="tbar">
+<div class="tb tb6 pi-y tdone"><p class="tb-min">7분</p><p class="tb-desc">연노랑 · 일어나는 일</p><p class="tb-sub">시간 순서대로, ‘~됨’으로 짧게<br>구석에 ‘누가’ 하는지 적기</p></div>
+<div class="tb tb4 dk tcur"><p class="tb-min">3분</p><p class="tb-desc">선 긋기 · 담당이 바뀌는 곳</p></div>
+<div class="tb tb5 pi-b tnext"><p class="tb-min">5분</p><p class="tb-desc">연파랑 · 막히는 곳<br>(+ 원형 스티커)</p><p class="tb-sub">반복되거나, 귀찮거나,<br>오래 걸리는 지점</p></div>
+<div class="tb tb5 pi-p tnext"><p class="tb-min">5분</p><p class="tb-desc">연핑크 · AI에게 맡길 일</p><p class="tb-sub">+ AI가 알아야 할<br>‘우리 기준’ 한 줄</p></div>
+</div>
+<div class="card kit-card blue-row"><x-shape kind="ellipse" class="bdot"></x-shape><p><b>원형 스티커</b> · 이미 AI가 돕고 있는 곳 (AI 페이지, ChatGPT 등) · 엑셀은 불편하면 연파랑</p></div>
+<p class="sublabel">붙이는 요령</p>
+<div class="tips">
+<div class="card grow"><p class="tip-t">한 장에 하나만</p><p class="tip-d">포스트잇 한 장엔 한 가지 일만</p></div>
+<div class="card grow"><p class="tip-t">구역 하나 = 페이지 하나</p><p class="tip-d">선 안의 일은 한 도구가 맡을 범위</p></div>
+<div class="card grow"><p class="tip-t">정답은 없어요</p><p class="tip-d">평소 하는 그대로 붙이면 돼요</p></div>
+</div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">3:00</p></div>
+
+
+</section>
+
+<section id="stt3" class="sttbig">
+<p class="eyebrow">에이전트에게 맡길 일 찾기 · 3/4 단계</p>
+<h2>20분, 네 번에 나눠 붙여요</h2>
+<div class="tbar">
+<div class="tb tb6 pi-y tdone"><p class="tb-min">7분</p><p class="tb-desc">연노랑 · 일어나는 일</p><p class="tb-sub">시간 순서대로, ‘~됨’으로 짧게<br>구석에 ‘누가’ 하는지 적기</p></div>
+<div class="tb tb4 dk tdone"><p class="tb-min">3분</p><p class="tb-desc">선 긋기 · 담당이 바뀌는 곳</p></div>
+<div class="tb tb5 pi-b tcur"><p class="tb-min">5분</p><p class="tb-desc">연파랑 · 막히는 곳<br>(+ 원형 스티커)</p><p class="tb-sub">반복되거나, 귀찮거나,<br>오래 걸리는 지점</p></div>
+<div class="tb tb5 pi-p tnext"><p class="tb-min">5분</p><p class="tb-desc">연핑크 · AI에게 맡길 일</p><p class="tb-sub">+ AI가 알아야 할<br>‘우리 기준’ 한 줄</p></div>
+</div>
+<div class="card kit-card blue-row"><x-shape kind="ellipse" class="bdot"></x-shape><p><b>원형 스티커</b> · 이미 AI가 돕고 있는 곳 (AI 페이지, ChatGPT 등) · 엑셀은 불편하면 연파랑</p></div>
+<p class="sublabel">붙이는 요령</p>
+<div class="tips">
+<div class="card grow"><p class="tip-t">한 장에 하나만</p><p class="tip-d">포스트잇 한 장엔 한 가지 일만</p></div>
+<div class="card grow"><p class="tip-t">구역 하나 = 페이지 하나</p><p class="tip-d">선 안의 일은 한 도구가 맡을 범위</p></div>
+<div class="card grow"><p class="tip-t">정답은 없어요</p><p class="tip-d">평소 하는 그대로 붙이면 돼요</p></div>
+</div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">5:00</p></div>
+
+
+</section>
+
+<section id="stt4" class="sttbig">
+<p class="eyebrow">에이전트에게 맡길 일 찾기 · 4/4 단계</p>
+<h2>20분, 네 번에 나눠 붙여요</h2>
+<div class="tbar">
+<div class="tb tb6 pi-y tdone"><p class="tb-min">7분</p><p class="tb-desc">연노랑 · 일어나는 일</p><p class="tb-sub">시간 순서대로, ‘~됨’으로 짧게<br>구석에 ‘누가’ 하는지 적기</p></div>
+<div class="tb tb4 dk tdone"><p class="tb-min">3분</p><p class="tb-desc">선 긋기 · 담당이 바뀌는 곳</p></div>
+<div class="tb tb5 pi-b tdone"><p class="tb-min">5분</p><p class="tb-desc">연파랑 · 막히는 곳<br>(+ 원형 스티커)</p><p class="tb-sub">반복되거나, 귀찮거나,<br>오래 걸리는 지점</p></div>
+<div class="tb tb5 pi-p tcur"><p class="tb-min">5분</p><p class="tb-desc">연핑크 · AI에게 맡길 일</p><p class="tb-sub">+ AI가 알아야 할<br>‘우리 기준’ 한 줄</p></div>
+</div>
+<div class="card kit-card blue-row"><x-shape kind="ellipse" class="bdot"></x-shape><p><b>원형 스티커</b> · 이미 AI가 돕고 있는 곳 (AI 페이지, ChatGPT 등) · 엑셀은 불편하면 연파랑</p></div>
+<p class="sublabel">붙이는 요령</p>
+<div class="tips">
+<div class="card grow"><p class="tip-t">한 장에 하나만</p><p class="tip-d">포스트잇 한 장엔 한 가지 일만</p></div>
+<div class="card grow"><p class="tip-t">구역 하나 = 페이지 하나</p><p class="tip-d">선 안의 일은 한 도구가 맡을 범위</p></div>
+<div class="card grow"><p class="tip-t">정답은 없어요</p><p class="tip-d">평소 하는 그대로 붙이면 돼요</p></div>
+</div>
+<div class="tmr-ph" style="left:1372px;top:112px"><p class="tmr-ph-t">5:00</p></div>
+
+
+</section>
+
+<section id="share" class="sttbig">
+<p class="eyebrow">에이전트에게 맡길 일 찾기 · 조별 공유 · 5분</p>
+<h2>우리 벽, 1분씩 소개해요</h2>
+<p class="soft shr-lead">조마다 대표 한 분이 벽 앞에서 세 문장으로</p>
+<div class="shr fragment fx-left visible" data-fragment-index="1"><div class="shr-tag pi-y"><p>연노랑 처음 → 끝</p></div><p class="shr-s"><b>우리 흐름은</b> ○○○이에요.</p></div>
+<div class="shr fragment fx-left visible" data-fragment-index="2"><div class="shr-tag pi-b"><p>연파랑 하나</p></div><p class="shr-s"><b>제일 막히는 곳은</b> ○○○이에요.</p></div>
+<div class="shr fragment fx-left visible" data-fragment-index="3"><div class="shr-tag pi-p"><p>연핑크 하나</p></div><p class="shr-s"><b>AI에게 맡기고 싶은 일은</b> ○○○, 기준은 ○○○이에요.</p></div>
+<p class="shr-foot fragment fx-up visible" data-fragment-index="4">📷 발표가 끝나면 우리 벽을 사진으로 남겨 주세요</p>
+
+</section>
+
+<section id="reveal" class="alt">
+<p class="eyebrow">알고 보니</p>
+<h2>사실 오늘, 에이전트 쓰는 법을 연습했어요</h2>
+<div class="rv fragment fx-left visible"><div class="note y"><p class="nt">2차 쪽지</p></div><p class="op">→</p><p class="rv-t">에이전트에게 주는 지시, 프롬프트</p></div>
+<div class="rv fragment fx-left visible"><div class="note pi-p"><p class="nt">연핑크 포스트잇</p></div><p class="op">→</p><p class="rv-t">에이전트에게 맡길 일</p></div>
+<div class="rv fragment fx-left visible"><div class="note pi-p"><p class="nt">옆에 적은 기준 한 줄</p></div><p class="op">→</p><p class="rv-t">지시에 꼭 넣어야 할 우리 사정</p></div>
+<div class="rv fragment fx-left visible"><div class="note pi-y"><p class="nt">선 안의 구역</p></div><p class="op">→</p><p class="rv-t">에이전트 하나, 도구 하나가 맡을 범위</p></div>
+
+</section>
+
+<section id="wrap" class="alt">
+<p class="eyebrow">마무리</p>
+<h2>이제, 직접 맡겨 봐요</h2>
+<div class="row grow big-cards">
+<div class="card grow fragment fx-up visible" data-fragment-index="1"><p class="wnum">01</p><p class="wt">오늘 붙인 벽은 사진으로 남겨 두세요</p></div>
+<div class="card grow fragment fx-up visible" data-fragment-index="2"><p class="wnum">02</p><p class="wt">연핑크 하나부터 AI에게 직접 맡겨 보세요</p></div>
+<div class="card grow fragment fx-up visible" data-fragment-index="3"><p class="wnum">03</p><p class="wt">해 보다 막히면 언제든 물어보세요</p></div>
+</div>
+
+</section>
+
+<section id="close" class="dark center">
+<p class="big close-t">AI가 모르는 것은 알려 주고,<br>AI가 할 줄 아는 것은 맡겨요</p>
+<p class="close-sub fragment fx-up visible" data-fragment-index="1">결국, 우리 일을 잘 아는 게 먼저예요</p>
+<p class="follow fragment visible" data-fragment-index="2">질문 받겠습니다</p>
+
+</section>
+
+</main>
+<nav id="nav" aria-label="슬라이드 이동">
+<button type="button" id="prev">← 이전</button>
+<span id="count" aria-live="polite"></span>
+<button type="button" id="next">다음 →</button>
+</nav>
+<script>
+const slides = [...document.querySelectorAll('#stage > section')], stage = document.getElementById('stage');
+const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index || 0));
+  slides.forEach((slide, i) => slide.classList.toggle('on', i === current));
+  count.textContent = (current + 1) + ' / ' + slides.length;
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  history.replaceState(null, '', '#' + (current + 1));
+}
+function fit() {
+  const w = innerWidth, h = innerHeight - 48, k = Math.min(w / 1920, h / 1080);
+  stage.style.transform = 'translate(' + (w - 1920 * k) / 2 + 'px,' + (h - 1080 * k) / 2 + 'px) scale(' + k + ')';
+}
+prev.onclick = () => show(current - 1);
+next.onclick = () => show(current + 1);
+addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const to = { ArrowRight: current + 1, PageDown: current + 1, ArrowLeft: current - 1, PageUp: current - 1, Home: 0, End: slides.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); show(to); }
+});
+let startX = 0;
+addEventListener('touchstart', (e) => { startX = e.touches.length === 1 ? e.touches[0].clientX : NaN; }, { passive: true });
+addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - startX; if (Math.abs(d) > 50) show(current + (d < 0 ? 1 : -1)); });
+addEventListener('hashchange', () => show(parseInt(location.hash.slice(1), 10) - 1));
+addEventListener('resize', fit);
+fit();
+show(parseInt(location.hash.slice(1), 10) - 1);
+</script>
+</body>
+</html>

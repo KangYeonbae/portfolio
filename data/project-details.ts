@@ -3,9 +3,22 @@ export type ProjectDetail = {
   architecture: string[];
   signals: string[];
   decisions: { title: string; detail: string }[];
+  designExplanation?: string;
 };
 
 export const projectDetails: Record<string, ProjectDetail> = {
+  "department-ai": {
+    designExplanation: "부서마다 화면은 달라도 같은 원본 데이터를 읽습니다. 계산과 권한은 코드가 맡고, AI는 문장 정리와 초안을 돕고, 마지막 판단은 담당자가 합니다.",
+    problem: "부서마다 따로 관리하는 데이터와 완료 기준, AI에 어디까지 맡길지 정해지지 않은 업무",
+    architecture: ["부서 업무·원본 데이터", "MCP 읽기 전용 연결", "코드 계산·권한", "AI 정리·초안", "담당자 판단"],
+    signals: ["Read-only data", "Source check", "Human decision", "Department ownership"],
+    decisions: [
+      { title: "문장은 AI, 숫자는 코드", detail: "업무 브리핑의 문장은 AI가 정리하고, 숫자와 날짜는 코드가 원문에서 가져오는 구조" },
+      { title: "AI를 여러 번 부르지 않기", detail: "호출을 늘려도 판정이 흔들린 시험 결과에 따라, 반복되는 줄은 재사용하고 새로운 줄만 AI에 맡기도록 재설계" },
+      { title: "챗봇은 안내까지", detail: "고객 상담 챗봇은 가능한 대안만 안내하고, 일정 변경 같은 신청은 회원이 직접 하는 경계" },
+      { title: "도입하지 않는 것도 결정", detail: "직접 비교한 뒤 오역이 많은 번역 모델과 정확도가 나아지지 않은 검색 방식은 제외" },
+    ],
+  },
   "amazon-ads-agent": {
     problem: "광고 데이터 수집·분석·차트·문서 작성의 분절로 인한 느린 리포트 작성과 불안정한 근거 일관성",
     architecture: ["Amazon APIs", "Scheduled ingestion", "BigQuery", "Generator ↔ Verifier", "Artifact / Report"],
@@ -17,6 +30,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   "multilingual-cms": {
+    designExplanation: "글 하나에 발행 상태를 하나만 두면 한국어가 공개될 때 검수 중인 번역까지 함께 공개될 수 있습니다. 발행 상태를 언어별로 저장해 이 두 작업을 분리했습니다.",
     problem: "언어별 번역·검수·발행 시점 차이로 단일 published 값만으로는 표현할 수 없는 운영 상태",
     architecture: ["Tiptap editor", "Locale state", "Prisma", "Signed media", "Publish / JSON-LD"],
     signals: ["Per-locale workflow", "Role boundary", "Signed URL", "SEO validation"],
@@ -104,6 +118,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   "did-cms": {
+    designExplanation: "큰 영상 파일은 MinIO가, 편성 정보는 PostgreSQL이 맡습니다. 재생 명령과 단말 상태는 MQTT로 주고받아, 운영 화면에서 단말 연결을 점검할 수 있습니다.",
     problem: "외부 인터넷이 제한된 폐쇄망에서 대용량 미디어와 다수 단말 재생 상태의 안정적 관리",
     architecture: ["Admin CMS", "FastAPI", "PostgreSQL / MinIO", "MQTT broker", "DID devices"],
     signals: ["Private network", "Object storage", "Device status", "Schedule sync"],
@@ -132,6 +147,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   "meetsub": {
+    designExplanation: "회의 탭의 소리를 브라우저에서 가져오고, 인식이 확정된 발화 구간을 바탕으로 번역합니다. 참가자가 이미 읽은 자막이 뒤늦게 바뀌는 일을 줄이기 위한 설계입니다.",
     problem: "설치 제한 회의 환경에서 전문용어 정확도와 이미 읽은 번역의 안정성을 함께 확보해야 하는 실시간 자막",
     architecture: ["Browser tab audio", "WebSocket / Deepgram", "용어집 보정", "Vertex Gemini", "Record / Report / PDF"],
     signals: ["무설치 브라우저", "전문용어 교정", "자막 안정화", "장기 인증키 없는 배포"],
@@ -154,6 +170,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   "sns-easyup": {
+    designExplanation: "문구와 이미지를 만드는 단계에서 실제 게시를 분리했습니다. 운영자가 초안을 확인하고 시간을 지정하면, 예약 작업이 각 채널에 맞는 방식으로 게시를 요청합니다.",
     problem: "아이디어·채널별 문구·이미지 생성·예약 발행이 여러 도구로 분산된 SNS 운영 흐름",
     architecture: ["Idea / Asset", "Prompt registry", "Copy / Image AI", "Schedule queue", "Meta publishing"],
     signals: ["BYO API key", "Prompt version", "Cron recovery", "Channel adapter"],
@@ -163,6 +180,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   "cloudrun-monitor": {
+    designExplanation: "개발자가 Google로 로그인하면 기존 IAM 권한으로 서비스와 로그를 조회하는 구조입니다. 권한을 새로 부여하거나 서비스 계정 키를 올리는 절차를 줄이는 것이 이 프로토타입의 목표입니다.",
     problem: "여러 GCP 프로젝트를 오가며 상태·로그를 확인하고 별도 서비스 계정을 등록해야 하는 모니터링 과정",
     architecture: ["Google OAuth", "Identity resolver", "Cloud Run adapter", "Logging API", "Unified dashboard"],
     signals: ["User IAM source", "Incremental scope", "Short cache", "Zero key upload"],
@@ -172,6 +190,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   "student-echo": {
+    designExplanation: "이미지 분류 결과를 폐기물 안내 목록과 연결했습니다. 사용자는 분류된 이름에서 멈추지 않고 그 물건의 배출 방법까지 확인할 수 있습니다.",
     problem: "폐기물 이름을 몰라도 사진으로 종류를 확인하고 배출 방법·재활용 추천까지 얻을 수 있는 안내 흐름",
     architecture: ["Camera / upload", "Image classifier", "Waste catalog", "Recommendation", "Chatbot + STT / TTS", "AWS"],
     signals: ["50% contribution", "Image classification", "Voice interface", "Recommendation flow"],
@@ -181,6 +200,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     ],
   },
   "student-spaceplace": {
+    designExplanation: "공간 정보와 예약 상태를 각각의 서비스에서 관리하고, 화면에서 두 API를 이어 붙였습니다. 운영자는 공간 정보를 관리하고, 사용자는 상세 확인에서 예약까지 한 흐름으로 진행합니다.",
     problem: "공간 검색과 예약을 서비스 단위로 나누고 팀별 독립 개발·운영을 연결해야 하는 MSA 과제",
     architecture: ["Web frontend", "API boundary", "Space service", "Reservation service", "Data stores", "Operations"],
     signals: ["35% contribution", "Service boundary", "REST integration", "Team operations"],
