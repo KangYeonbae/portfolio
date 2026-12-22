@@ -136,7 +136,7 @@ export const projects: Project[] = [
     period: "2025.09",
     category: "work",
     summary:
-      "Cafe24 리뷰와 AIHub 데이터를 정제해 한국어 리뷰 감성을 판별하고 운영 데이터로 제공하는 경량 분류 API.",
+      "리뷰 감정 분류를 범용 LLM 대신 1.2MB 자체 모델로 바꿔 AI API 비용을 약 99.9% 줄인(월 10만 건 기준) 한국어 리뷰 감성 분류 API.",
     role: "ML · Data · Backend / 단독 개발",
     tags: ["scikit-learn", "Linear SVM", "TF-IDF", "Flask", "Cafe24 API"],
     status: "운영",

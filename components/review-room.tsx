@@ -85,7 +85,7 @@ export default function ReviewRoom() {
           </div>
         </div>
         {!scaling ? <button type="button" className={styles.start} onClick={() => setScaling(true)}>같은 판독을 한 달치(10만 건)로 늘리기</button>
-          : <p className={styles.say}>{scaled ? "답은 같고, 비용은 약 99.9% 차이 납니다. (월 10만 건·당시 API 단가로 낸 추정치)" : "늘리는 중…"}</p>}
+          : <p className={styles.say}>{scaled ? "답은 같고, 비용은 약 99.9% 차이 납니다. (월 10만 건·당시 API 단가 기준)" : "늘리는 중…"}</p>}
       </section>
 
       {scaled && <section className={styles.train} aria-labelledby="train-title">

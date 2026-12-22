@@ -62,7 +62,7 @@ function CoverPage({ page }: { page: number }) {
     <div className={styles.coverProof}>
       <article><span>PERSONAL</span><strong>개인 제품 우선</strong><p>결제·모바일·실시간·도메인 제품의 직접 운영</p></article>
       <article><span>WORK</span><strong>{projects.filter((project) => project.category === "work").length}개 실무 프로젝트</strong><p>광고·커머스·교육 업무의 제품화</p></article>
-      <article><span>RESULT</span><strong>40% · 95%+</strong><p>CS 생산성 개선 · 리뷰 분류 정확도</p></article>
+      <article><span>RESULT</span><strong>40% · 99.9%</strong><p>CS 생산성 개선 · 리뷰 분류 AI 비용 절감</p></article>
     </div>
     <div className={styles.coverLinks}><a href="mailto:dusqo7951@gmail.com">dusqo7951@gmail.com</a><a href="https://github.com/KangYeonbae">github.com/KangYeonbae</a><a href="https://kangyeonbae.com">kangyeonbae.com</a></div>
   </section>;

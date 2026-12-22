@@ -24,6 +24,7 @@ const customRooms = {
   "text-to-sql": dynamic(() => import("./sql-room"), { loading: RoomLoading }),
   "instagram-insight": dynamic(() => import("./insta-room"), { loading: RoomLoading }),
   "review-classifier": dynamic(() => import("./review-room"), { loading: RoomLoading }),
+  meetsub: dynamic(() => import("./meetsub-room"), { loading: RoomLoading }),
 };
 const museumPage = "https://hallwylskamuseet.se/en/visit-us/visit-at-your-own-pace/the-great-drawing-room/";
 const modernGallerySource = "https://sketchfab.com/3d-models/art-gallery-720b507d814740278c713d100def4c99";
@@ -59,10 +60,10 @@ function ReportDemo() {
  return <div className={styles.demo}><div className={styles.demoHead}><span>INTERACTIVE / SAMPLE DATA</span><span>FACT CHECK</span></div><h3>리포트의 오류를 찾아보세요</h3><p>원본 표와 다른 숫자가 들어간 문장을 선택해 주세요.</p><div className={styles.table}><span>광고비 <b>$1,200</b></span><span>매출 <b>$3,200</b></span><span>전환 <b>18건</b></span></div><div className={styles.options}>{answers.map((answer, i) => <button type="button" key={answer} aria-pressed={selected === i} className={selected === i ? styles.selected : ""} onClick={() => { setSelected(i); setChecked(false); }}><span>{String(i + 1).padStart(2, "0")}</span>{answer}</button>)}</div><div className={styles.demoActions}><button type="button" onClick={() => setChecked(true)}>검증 실행</button><button type="button" onClick={() => { setSelected(null); setChecked(false); }}>초기화</button></div><p className={styles.feedback} aria-live="polite">{checked ? selected === null ? "먼저 문장을 선택해 주세요." : selected === 1 ? "정답입니다. 원본 매출은 $3,200인데 문장에는 $3,600으로 적혀 있습니다." : "이 문장은 원본과 일치합니다. 다른 문장도 확인해 보세요." : "실제 고객 데이터가 아닌 체험용 샘플입니다."}</p></div>;
 }
 const galleryStories = [
- { id: "amazon-ads-agent", name: "Amazon Ads Reporting Agent", label: "AI REPORTING / TRUST", title: "생성보다 중요한\n검증의 순간.", text: "AI가 리포트를 작성하고, 코드는 원본 데이터와 숫자를 대조합니다. 신뢰할 수 있는 결과를 만들기 위해 역할을 분리했습니다.", tags: "LLM GENERATION / PYTHON VALIDATION", media: "/project-media/amazon-reporting.png" },
- { id: "bid-master", name: "Bid Master", label: "WORKFLOW / AUTOMATION", title: "몇 시간의 반복을\n하나의 흐름으로.", text: "흩어진 입찰 공고와 문서를 모으고 품목을 정리해, 사용자가 판단에 집중할 수 있도록 만들었습니다.", tags: "COLLECT / MATCH / DECIDE", media: "/project-media/bid-master.webp" },
+ { id: "amazon-ads-agent", name: "Amazon Ads Reporting Agent", label: "AI REPORTING / TRUST", title: "생성보다 중요한\n검증의 순간.", text: "AI가 리포트를 작성하고, 코드는 원본 데이터와 숫자를 대조합니다. 신뢰할 수 있는 결과를 만들기 위해 역할을 분리했습니다.", tags: "LLM GENERATION / PYTHON VALIDATION", media: "/project-media/gallery-amazon-ads-agent.webp" },
+ { id: "bid-master", name: "Bid Master", label: "WORKFLOW / AUTOMATION", title: "몇 시간의 반복을\n하나의 흐름으로.", text: "흩어진 입찰 공고와 문서를 모으고 품목을 정리해, 사용자가 판단에 집중할 수 있도록 만들었습니다.", tags: "COLLECT / MATCH / DECIDE", media: "/project-media/gallery-bid-master.webp" },
  { id: "byeoljari", name: "Byeoljari.com", label: "PRODUCT / DELIVERY", title: "결제 이후까지\n제품의 경험이니까.", text: "계산과 AI 해석을 분리하고, 결제한 사용자가 끝내 결과를 받는 것까지 하나의 경험으로 설계했습니다.", tags: "CALCULATE / VERIFY / DELIVER", media: "/project-media/byeoljari.png" },
- { id: "dubby", name: "Dubby", label: "SOCIAL / MESSENGER", title: "대화하다가\n같이 게임하는 곳.", text: "1:1과 그룹 채팅, 스토리, 투표, 카드게임을 한 앱에 담은 소셜 메신저입니다.", tags: "FLUTTER / FIREBASE / REALTIME", media: "/project-media/dubby.jpg" },
+ { id: "dubby", name: "Dubby", label: "SOCIAL / MESSENGER", title: "대화하다가\n같이 게임하는 곳.", text: "1:1과 그룹 채팅, 스토리, 투표, 카드게임을 한 앱에 담은 소셜 메신저입니다.", tags: "FLUTTER / FIREBASE / REALTIME", media: "/project-media/gallery-dubby.webp" },
 ] as const;
 
 function portfolioStory<const Id extends string>(id: Id, media: string) {
@@ -76,7 +77,7 @@ function portfolioStory<const Id extends string>(id: Id, media: string) {
 // Same order as the walking route in modern-gallery-scene.tsx stops.
 const modernStories = [
   galleryStories[2],
-  portfolioStory("ga4-validator", "/project-media/ga4-validator.png"),
+  portfolioStory("ga4-validator", "/project-media/gallery-ga4-validator.webp"),
   {
     id: "local-browser-agent",
     name: "Local Browser Agent",
@@ -90,11 +91,12 @@ const modernStories = [
   portfolioStory("text-to-sql", "/project-media/text-to-sql-room.png"),
   galleryStories[0],
   galleryStories[3],
-  portfolioStory("snap-p", "/project-media/snap-p.webp"),
-  portfolioStory("exam-forge", "/project-media/exam-forge.webp"),
-  portfolioStory("review-classifier", "/project-media/review-classifier.png"),
-  portfolioStory("voc-analyzer", "/project-media/voc-collector.webp"),
-  portfolioStory("instagram-insight", "/project-media/instagram-insight.png"),
+  portfolioStory("meetsub", "/project-media/gallery-meetsub.webp"),
+  portfolioStory("snap-p", "/project-media/gallery-snap-p.jpg"),
+  portfolioStory("exam-forge", "/project-media/gallery-exam-forge.webp"),
+  portfolioStory("review-classifier", "/project-media/gallery-review-classifier.webp"),
+  portfolioStory("voc-analyzer", "/project-media/gallery-voc-analyzer.webp"),
+  portfolioStory("instagram-insight", "/project-media/gallery-instagram-insight.webp"),
 ] as const;
 const modernGalleryImages = modernStories.map((story) => story.media);
 // User's pick (11-30): these hang in large frames, the rest in smaller ones.
@@ -114,6 +116,7 @@ const rooms = {
   "ga4-validator": { theme: "control", name: "계측 점검실" },
   "text-to-sql": { theme: "control", name: "데이터 질문 창구" },
   "instagram-insight": { theme: "control", name: "댓글 분류대" },
+  meetsub: { theme: "control", name: "영어 회의실" },
 } as const;
 
 export function ProjectExploration({ scene = "modern", children }: { scene?: "museum" | "modern"; children?: ReactNode }) {

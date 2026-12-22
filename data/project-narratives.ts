@@ -185,8 +185,8 @@ export const projectNarratives: Record<string, ProjectNarrative> = {
     ],
     ownership: ["학습 데이터 정제", "TF-IDF·Linear SVM 학습", "Flask 추론 API", "Cafe24 수집·알림"],
     outcomes: [
-      { title: "정확도 95%+", detail: "긍정·부정 분류 기준" },
-      { title: "호출 비용 절감", detail: "반복 분류에서 범용 LLM 의존 제거" },
+      { title: "AI API 비용 99.9% 절감", detail: "월 10만 건 기준 월 약 80만 원 → 약 1천 원" },
+      { title: "정확도 86%", detail: "긍정·중립·부정 3분류, 고정 테스트 분할 기준" },
     ],
   },
   "local-browser-agent": {

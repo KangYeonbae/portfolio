@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./meetsub-scenario.module.css";
 
-const frames = [
+export const frames = [
   { label: "발화 시작", transcript: "Let’s push…", translation: "추진하죠." },
   { label: "말하는 중", transcript: "Let’s push the release…", translation: "출시를 추진하죠." },
   { label: "발화 종료", transcript: "Let’s push the release to Friday.", translation: "출시를 금요일로 미룹시다." },

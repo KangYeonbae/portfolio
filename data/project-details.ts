@@ -70,7 +70,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
   "review-classifier": {
     problem: "매 요청 LLM 호출의 비용·지연을 줄이면서 대량 판독이 가능한 경량 리뷰 분류 모델 필요",
     architecture: ["Cafe24 reviews", "Clean / Label", "Feature pipeline", "SVM classifier", "Flask API"],
-    signals: ["95%+ 긍·부정 정확도", "자체 학습 모델", "빠른 대량 판독", "부정 리뷰 조기 알림"],
+    signals: ["AI API 비용 99.9% 절감", "정확도 86%", "1.2MB · 10ms 자체 모델", "부정 리뷰 조기 알림"],
     decisions: [
       { title: "전통 ML을 선택", detail: "판단 경계가 명확한 반복 분류에 범용 LLM 대신 응답성과 비용 효율이 높은 scikit-learn 모델 선택" },
       { title: "도메인 다양성을 먼저 확보", detail: "단일 카테고리 정확도 40% 실패 이후 AI-Hub 5개 커머스 카테고리 10만 건으로 학습 범위 확장" },

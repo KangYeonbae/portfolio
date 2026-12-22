@@ -3,20 +3,20 @@ export const staticPosts = [
     id: "note-lightweight-sentiment-model",
     slug: "reduce-ai-api-cost-with-lightweight-model",
     title: "AI API 비용을 99.9% 줄인 방법",
-    excerpt: "월 80만원의 감정분석 API를 1.2MB Linear SVM으로 바꾼 기록. LinkedIn에서 4,609회 노출됐습니다.",
+    excerpt: "월 80만원의 감정분석 API를 1.2MB Linear SVM으로 바꾼 기록. LinkedIn에서 4,600회 이상 노출됐습니다.",
     published: true,
     publishedAt: "2026-08-11T00:00:00.000Z",
     createdAt: "2026-08-11T00:00:00.000Z",
     updatedAt: "2026-08-11T00:00:00.000Z",
     contentHtml: `
-      <p>LinkedIn에서 4,609회 노출된 글을 기술 기록으로 다시 정리했습니다.</p>
+      <p>LinkedIn에서 4,600회 이상 노출된 글을 기술 기록으로 다시 정리했습니다.</p>
       <p>팀의 AI API 비용이 빠르게 늘어나는 것을 보며 질문했습니다. <strong>단순한 감정분석까지 매번 범용 LLM을 호출해야 할까?</strong></p>
       <p>고객 리뷰 감정분석을 직접 학습한 경량 모델로 교체했습니다. 월 10만 건을 기준으로 GPT API는 건당 약 8원, 월 80만원이 필요했습니다. 자체 모델은 건당 약 0.01원, 월 약 1천원으로 추산했습니다. 같은 계산 기준에서 약 99.9%의 비용 차이입니다.</p>
       <h2>하루 동안 만든 첫 모델</h2>
       <p>AI-Hub의 라벨링된 커머스 리뷰 데이터를 정제하고 Linear SVM과 Logistic Regression을 비교했습니다. 가벼운 모델이라 한 번의 학습은 수십 초 안에 끝났고, 파라미터를 여러 번 조정하며 빠르게 실험할 수 있었습니다.</p>
       <h2>최종 결과</h2>
       <ul>
-        <li>운영용 긍·부정 분류 정확도 95% 이상</li>
+        <li>긍정·중립·부정 분류 정확도 86% (고정 테스트 분할 기준)</li>
         <li>약 10ms 추론 시간</li>
         <li>1.2MB 모델 크기</li>
         <li>TF-IDF 1–2gram + Linear SVM</li>

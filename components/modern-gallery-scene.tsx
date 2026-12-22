@@ -31,6 +31,7 @@ const southWall: View = { eye: [6.25, 1.55, 4.45], target: [7.18, 1.7, 7.45] };
 const northWall: View = { eye: [5.05, 1.55, -3.55], target: [4.96, 1.62, -7.46] };
 const lowerHall: View = { eye: [14.85, -.58, -3.3], target: [17.2, -.52, -7.46] };
 const eastWall: View = { eye: [17.85, -.58, 3.85], target: [18.9, -.48, 7.46] };
+const lowerSouthWall: View = { eye: [15, -.58, 3.85], target: [13.95, -.48, 7.46] };
 const rearPartition: View = { eye: [-3.65, 1.55, .85], target: [-.73, 1.65, .85] };
 const westWall: View = { eye: [-6.85, 1.55, -3.0], target: [-9.96, 1.65, -3.0] };
 const rearSouthWall: View = { eye: [-4.4, 1.55, 4.35], target: [-4.4, 1.65, 7.46] };
@@ -40,7 +41,7 @@ const southMidWall: View = { eye: [1.6, 1.55, 4.45], target: [1.6, 1.7, 7.45] };
 const northMidWall: View = { eye: [10.4, 1.55, -3.55], target: [10.4, 1.62, -7.46] };
 
 // Ordered along the walking route so "next" never doubles back past other frames.
-const stops = [statueWall, southMidWall, southWall, northWall, northMidWall, lowerHall, eastWall,
+const stops = [statueWall, southMidWall, southWall, northWall, northMidWall, lowerHall, eastWall, lowerSouthWall,
   rearPartition, rearSouthWall, westSouthWall, westWall, rearNorthWall];
 
 // Same order as stops: frame i hangs at the target of stop i.
@@ -50,6 +51,7 @@ const frameSizes = new Map<View, { angle: number; width: number; maxHeight: numb
   [northWall, { angle: 0, width: 2.75, maxHeight: 1.55 }],
   [lowerHall, { angle: 0, width: 2.7, maxHeight: 1.58 }],
   [eastWall, { angle: Math.PI, width: 2.45, maxHeight: 1.6 }],
+  [lowerSouthWall, { angle: Math.PI, width: 2.45, maxHeight: 1.6 }],
   [rearPartition, { angle: -Math.PI / 2, width: 2.85, maxHeight: 1.62 }],
   [westWall, { angle: Math.PI / 2, width: 2.8, maxHeight: 1.6 }],
   [rearSouthWall, { angle: Math.PI, width: 2.85, maxHeight: 1.62 }],

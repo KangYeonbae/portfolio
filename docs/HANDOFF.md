@@ -2,6 +2,41 @@
 
 새 항목은 맨 위에 `## 제목 (날짜)`로 적는다.
 
+## MeetSub 전시 추가 + 기획서 대조 (2026-12-22, 로컬·커밋 안 함)
+
+- 한 일: MeetSub을 3D 전시 13번째 작품으로 추가(아래층 남쪽 벽, 순서는 Dubby 다음). 방은 `components/meetsub-room.tsx`, 자막 문장은 `meetsub-scenario.tsx`의 `frames`를 같이 쓴다. 위치는 `modern-gallery-scene.tsx`의 `lowerSouthWall`. `stops`와 `modernStories`는 순서가 같아야 한다.
+- 확인: tsc·eslint·`npm run build` 통과. 1280 폭에서 13점 모두 걸어서 도착, 방의 진행·되감기·재시작·닫기(1280·390).
+- 주의: 사용자가 12-22 15:39에 커밋 `30938e9`를 올려 교육 자료 HTML 2개도 공개 저장소에 있다. 회사 공개 허락은 아직 확인 못 함.
+
+- 액자 대표 이미지: `gallery-dubby.webp`(앱 시작 화면을 가로로 재구성), `gallery-meetsub.webp`(앱 첫 화면 문구·로고 + 자막 예시), `gallery-snap-p.jpg`(서비스의 정식 OG 이미지), `gallery-exam-forge.webp`(Codex 그림 + 코드로 얹은 글자), `gallery-bid-master.webp`(운영 사이트 첫 화면을 재구성, 운영 사이트에는 OG 이미지 없음), `gallery-amazon-ads-agent.webp`(Amazon 공식 로고 원본 + 리포트 카드, 70% 자동화·동아일보 보도 배지를 크게. 사용자 요청으로 인물 그림은 뺌), `gallery-voc-analyzer.webp`(실체는 "AI가 CS 상담일지를 자동 작성", 40%·뉴스로드 보도, 고객사명 제외), `gallery-review-classifier.webp`(한글 제목 "리뷰 감정 분석", 99.9% 비용 절감·정확도 86%, 사용자 결정: 실제 계산한 값이라 "추정" 표기 쓰지 않음. 사용자 확인: 정확도는 86%가 맞고 포트폴리오 데이터의 95%+는 틀림), `gallery-instagram-insight.webp`(Instagram 공식 로고 원본 + 한글 제목, 성과 수치가 없어 방법 배지, 176/1,000은 체험방 예시 값으로 "예시" 표기), `gallery-ga4-validator.webp`(Google Analytics 공식 로고 + 한글 제목, 화면 ✓ / GA4 기록 ✗ 대비표)까지 걸었다. 별자리는 지금 그림 유지. 남은 것: BigQuery, Local Browser Agent 2장, 액자 옆 명판, 링크 공유 이미지. 사용자 기준: 별자리가 최고 예시. 작품을 먼저 파악하고, 보자마자 뭔지 아는 장면으로, 한 장씩. 같은 틀에 색만 바꾸는 방식은 거절됨.
+
+### 기획서(docs/experiences)와 실제 코드의 차이
+
+코드를 읽어 대조했다. 화면에서 직접 확인한 것은 MeetSub 방과 SpacePlace뿐이다. 아래 고치는 일은 사용자 승인 전이다.
+
+| 상태 | 작품 | 기획과 다른 점 |
+| --- | --- | --- |
+| 체험 없음 | Multilingual CMS | 한국어판 발행 → 독자 화면으로 뒤집기 |
+| 체험 없음 | SNS EasyUp | 메모 → 교정 → 퇴근 세 컷 |
+| 체험 없음 | Cloud Run Monitor | 알림 → 로그 → 인계 당직 기록 |
+| 체험 없음 | Echo Recycle Hub | 물건 뒤집어 보기 → 분류 → 배출 안내. 앞·뒷면 사진과 지역 안내 자료가 먼저 필요 |
+| 결말 노출 | 스토리 카드 7장 | 입장 전에 친구 질문·대답·결과를 모두 보여 준다 |
+| 결말 노출 | MeetSub 상세 | 제목이 "추진일까 연기일까?"로 답을 알려 준다 |
+| 크게 다름 | Instagram | "더 팔았다"로 묻는다. 기획은 구매 의도 댓글로 통일(판매 실적으로 오해됨) |
+| 크게 다름 | BigQuery | 날짜 범위가 좁아지는 달력이 없고 SQL이 먼저 나온다 |
+| 크게 다름 | Amazon | 방문자가 틀린 숫자를 짚는 단계가 없다. 자동으로 진행되고 대조표는 접힌 상세 안에 있다. 밤 장면을 건너뛰는 버튼도 없다 |
+| 크게 다름 | GA4 | 보고서의 빈칸에서 내가 한 쇼핑 단계로 돌아가는 연결이 없고, 답을 문장으로 먼저 말한다 |
+| 일부 다름 | Bid Master | 원문 한 줄을 눌러 표준 품목을 따라가는 조작이 없다(표로 나란히만 보임) |
+| 일부 다름 | Snap-p | 타깃을 바꾸기 전에 9장 생성 과정을 지나야 한다(건너뛰기 버튼은 있음) |
+| 일부 다름 | Review | 한 건이 아니라 네 건에서 시작. "답은 같고"가 두 모델 정확도가 같다는 말로 읽힌다 |
+| 일부 다름 | Local Browser Agent | 마지막에 장바구니 내용(색·사이즈)을 확인하는 화면이 없다 |
+| 일부 다름 | 별자리 | "어느 쪽 하늘을 볼까요?"가 입구가 아니라 별 관측 도구 안에 있다 |
+| 일부 다름 | Dubby | 체험용 친구라는 표시가 화면에 보이지 않는다 |
+| 거의 일치 | Exam Forge, VOC, DID CMS, SpacePlace, MeetSub 방 | 큰 차이 없음 |
+
+- 기획서 자체가 없음: `department-ai`(현 회사 작품).
+- 그 밖의 미완료: Amazon 설명 5곳이 아직 "검수 Agent"(기획은 코드 검증으로 통일), `public/Kang-Yeonbae-Portfolio.pdf`는 11-20 파일, 배포 환경의 실제 DB 연결 미확인.
+
 ## 현 직장 AI 디렉터 작품 추가 + SpacePlace 중복 해결 (2026-12-22, 로컬·커밋 안 함)
 
 - 한 일: `department-ai`(부서 AI 업무 시스템)를 `data/` 4개 파일에 추가, `/portfolio` 경력(허들러스 ~2026.09, 교육 기업 AI Director 2026.10~)·사례 1쪽·실무 프로젝트 수 자동 계산. `app/projects/[id]/page.tsx`의 SpacePlaceScene 중복 import·렌더 제거.
