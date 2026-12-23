@@ -14,9 +14,9 @@ const notices: Notice[] = [
   { school: "서울 A초", hour: 8.2, gu: "마포구", group: "축산", cost: 980000, total: 1250000, parse: "엑셀 규칙 파서" },
   { school: "서울 B중", hour: 9.7, gu: "노원구", group: "축산", cost: 606000, total: 740000, parse: "구조화 데이터" },
   { school: "서울 C고", hour: 11.3, gu: "강서구", group: "수산", cost: 0, total: 440000, parse: "엑셀 규칙 파서" },
-  { school: "서울 D초", hour: 13.1, gu: "용산구", group: "축산", cost: 628400, total: 680000, parse: "LLM 폴백" },
+  { school: "서울 D초", hour: 13.1, gu: "동작구", group: "축산", cost: 628400, total: 680000, parse: "LLM 폴백" },
   { school: "서울 E초", hour: 15.5, gu: "송파구", group: "축산", cost: 651200, total: 840000, parse: "구조화 데이터" },
-  { school: "서울 F중", hour: 17.8, gu: "은평구", group: "농산", cost: 0, total: 216000, parse: "엑셀 규칙 파서" },
+  { school: "서울 F중", hour: 17.8, gu: "종로구", group: "농산", cost: 0, total: 216000, parse: "엑셀 규칙 파서" },
 ];
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 const results = notices.map((notice) => {
@@ -26,9 +26,13 @@ const results = notices.map((notice) => {
   return { floor, profit, pick: handled && profit > 0, reason: !handled ? `${notice.group} · 취급 품목 아님` : profit > 0 ? `예상이익 +${won(profit)}` : "예상이익 마이너스" };
 });
 const picks = results.filter((result) => result.pick).length;
+// The map lies back like a slab: squash it vertically and leave room for its thickness.
+const TILT = .72;
+const DEPTH = 20;
+const mapHeight = mapSize.height * TILT + DEPTH;
 const spot = (gu: string) => {
   const district = districts.find((item) => item.name === gu)!;
-  return { left: `${district.x / mapSize.width * 100}%`, top: `${district.y / mapSize.height * 100}%` };
+  return { left: `${district.x / mapSize.width * 100}%`, top: `${(district.y * TILT - 13) / mapHeight * 100}%`, zIndex: Math.round(district.y) };
 };
 const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, "0")}:${String(Math.round(hour % 1 * 60)).padStart(2, "0")}`;
 const START = 7;
@@ -105,13 +109,19 @@ export default function BidRoom() {
         </div>
 
         <div className={styles.map} role="img" aria-label={`서울 지도: ${clock(hour)}까지 공고 ${posted.length}건, 메일 ${mailed}건`}>
-          <svg viewBox={`0 0 ${mapSize.width} ${mapSize.height}`} aria-hidden="true">
-            {districts.map((district) => <path key={district.name} d={district.d} fill={district.fill} />)}
-            {districts.map((district) => <text key={district.name} x={district.x} y={district.y}
+          <svg viewBox={`0 0 ${mapSize.width} ${mapHeight}`} aria-hidden="true">
+            <g className={styles.slab} transform={`translate(0 ${DEPTH}) scale(1 ${TILT})`}>{districts.map((district) => <path key={district.name} d={district.d} />)}</g>
+            <g className={styles.land} transform={`scale(1 ${TILT})`}>{districts.map((district) => <path key={district.name} d={district.d} />)}</g>
+            {districts.map((district) => <text key={district.name} x={district.x} y={district.y * TILT}
               data-posted={posted.some((notice) => notice.gu === district.name)}>{district.name}</text>)}
           </svg>
-          {posted.map((notice) => <b key={notice.school} className={styles.pin} style={spot(notice.gu)}
-            data-pick={results[notices.indexOf(notice)].pick}>{results[notices.indexOf(notice)].pick ? "✉" : "✕"}</b>)}
+          {posted.map((notice) => {
+            const { pick } = results[notices.indexOf(notice)];
+            return <svg key={notice.school} className={styles.pin} style={spot(notice.gu)} data-pick={pick} viewBox="0 0 24 32" aria-hidden="true">
+              <ellipse cx="17" cy="31" rx="10" ry="2.6" transform="rotate(-12 12 32)" />
+              <g><path className={styles.edge} d="M14 32 4.4 19.2a12 12 0 1 1 19.2 0Z" /><path d="M12 32 2.4 19.2a12 12 0 1 1 19.2 0Z" /><circle cx="12" cy="12" r="5" /></g>
+            </svg>;
+          })}
         </div>
 
         <div className={styles.controls}>
