@@ -15,6 +15,7 @@ type Point = [number, number, number];
 type View = { eye: Point; target: Point };
 type SceneProps = {
   images: string[];
+  names: string[];
   // true = large frame for the featured projects, false = smaller frame.
   featured: boolean[];
   onOpen: (index: number) => void;
@@ -95,22 +96,25 @@ function rectangularRing(width: number, height: number, border: number, depth: n
   });
 }
 
-function createArtworkLabel() {
+function createArtworkLabel(name: string) {
   const canvas = document.createElement("canvas");
-  canvas.width = 288;
-  canvas.height = 80;
+  canvas.width = 576;
+  canvas.height = 144;
   const context = canvas.getContext("2d");
   if (context) {
     context.fillStyle = "#795a37";
-    context.fillRect(0, 0, 288, 80);
+    context.fillRect(0, 0, 576, 144);
     context.fillStyle = "#fbf2e1";
-    context.fillRect(3, 3, 282, 74);
+    context.fillRect(5, 5, 566, 134);
     context.fillStyle = "#382617";
-    context.font = 'bold 35px "Malgun Gothic", sans-serif';
     context.textBaseline = "middle";
-    context.fillText("작품 보기", 27, 41);
-    context.font = "bold 34px sans-serif";
-    context.fillText("↗", 224, 41);
+    // Shrink long project names until they fit the plaque.
+    let size = 46;
+    do context.font = `bold ${size--}px "Malgun Gothic", sans-serif`; while (context.measureText(name).width > 520 && size > 20);
+    context.fillText(name, 28, 52);
+    context.fillStyle = "#795a37";
+    context.font = 'bold 30px "Malgun Gothic", sans-serif';
+    context.fillText("작품 보기 ↗", 28, 106);
   }
   const label = new CanvasTexture(canvas);
   label.colorSpace = SRGBColorSpace;
@@ -206,8 +210,8 @@ function ProjectArtwork({ index, large, texture, label, actor, paused, onOpen }:
         <meshPhysicalMaterial color="#fff6e9" transparent opacity={.055} depthWrite={false}
           roughness={.14} metalness={.24} clearcoat={.8} />
       </mesh>
-      <mesh position={[width / 2 - .26, -height / 2 - .11, .18]}>
-        <planeGeometry args={[.77, .214]} />
+      <mesh position={[width / 2 - .4, -height / 2 - .15, .18]}>
+        <planeGeometry args={[1.04, .26]} />
         <meshBasicMaterial map={label} toneMapped={false} />
       </mesh>
       <group position={[0, lampHeight, 0]}>
@@ -233,7 +237,7 @@ function ProjectArtwork({ index, large, texture, label, actor, paused, onOpen }:
   );
 }
 
-function Gallery({ assets, images, featured, onOpen, onReady, ...navigation }: SceneProps & { assets: GalleryAssets }) {
+function Gallery({ assets, images, names, featured, onOpen, onReady, ...navigation }: SceneProps & { assets: GalleryAssets }) {
   const { building: { scene }, walker, daylight, artworks: textures } = assets;
   const [destination, setDestination] = useState<Vector3 | null>(null);
   const actor = useRef<Group>(null);
@@ -242,7 +246,7 @@ function Gallery({ assets, images, featured, onOpen, onReady, ...navigation }: S
   }, []);
   const invalidate = useThree((state) => state.invalidate);
   const canvas = useThree((state) => state.gl.domElement);
-  const label = useMemo(() => createArtworkLabel(), []);
+  const labels = useMemo(() => names.map(createArtworkLabel), [names]);
   const sunTarget = useMemo(() => new Object3D(), []);
 
   const { building, sky, glassGeometries } = useMemo(() => {
@@ -313,7 +317,7 @@ function Gallery({ assets, images, featured, onOpen, onReady, ...navigation }: S
     const idle = window.setInterval(invalidate, 66);
     return () => window.clearInterval(idle);
   }, [invalidate, navigation.paused]);
-  useEffect(() => () => label.dispose(), [label]);
+  useEffect(() => () => labels.forEach((label) => label.dispose()), [labels]);
   useEffect(() => {
     if (navigation.paused) canvas.removeAttribute("data-gallery-cursor");
   }, [canvas, navigation.paused]);
@@ -347,7 +351,7 @@ function Gallery({ assets, images, featured, onOpen, onReady, ...navigation }: S
           if (event.delta < 8 && isGalleryFloor(event.object.name)) setDestination(event.point.clone());
         }} />
       {textures.map((texture, index) => (
-        <ProjectArtwork key={images[index]} index={index} large={featured[index]} texture={texture} label={label}
+        <ProjectArtwork key={images[index]} index={index} large={featured[index]} texture={texture} label={labels[index]}
           actor={actor} paused={navigation.paused} onOpen={onOpen} />
       ))}
       <GalleryWalker stops={stops} entrance={entrance} onActor={onActor} building={building} model={walker}

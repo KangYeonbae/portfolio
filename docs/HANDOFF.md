@@ -2,6 +2,13 @@
 
 새 항목은 맨 위에 `## 제목 (날짜)`로 적는다.
 
+## 액자 13장 완료 + 이름표 + 전시실 체험 개편 시작 (2026-12-23, 로컬·커밋 안 함)
+
+- 한 일: 액자 대표 이미지 13장 모두 `public/project-media/gallery-*.webp`로 연결. 3D 이름표가 액자마다 프로젝트 이름 + "작품 보기"(`modern-gallery-scene.tsx` createArtworkLabel(name), `names` prop). MeetSub 방(`meetsub-room.tsx`)을 대기실 → 입장 → 브라우저 음성 + 단어별 자막으로 다시 만듦(단계 버튼으로 소리 없이도 가능). 카메라 켜기(getUserMedia, 좌우 반전, 대기실·회의 내 칸)와 마이크 켜기(음량만 측정해 내 칸이 초록으로 빛남, 받아쓰기 안 함, 사용자 결정: 브라우저 받아쓰기는 품질이 떨어지고 라이브 사이트는 가입이 정비 안 돼 링크하지 않음). 끄거나 방을 닫으면 장치 해제.
+- 결정: 리뷰 정확도 86%, 비용 99.9% 절감은 "추정" 없이. 액자에는 안 보이는 작은 글씨를 넣지 않음.
+- 남은 일(사용자 승인한 계획, 한 곳씩 보여 주고 승인): VOC(전화벨→상담일지 자동 채움), Bid(메일 알림→입찰/패스), Instagram(폰 확대→댓글 바구니 분류), Review(리뷰 페이지→끌어다 놓기+요금 미터기), GA4(쇼핑몰 직접 클릭→실시간 이벤트 기록), BigQuery(질문 타이핑→SQL·도장·차트, 삭제 질문 차단), Local Browser Agent(커서가 스스로 클릭→번호표·버튼 이동 시 다른 방법).
+- 주의: 음성은 speechSynthesis라 기기마다 목소리·속도가 다름, 자막은 420ms/단어 타이머 기준. 미리보기 서버 3111은 이 세션이 켬.
+
 ## MeetSub 전시 추가 + 기획서 대조 (2026-12-22, 로컬·커밋 안 함)
 
 - 한 일: MeetSub을 3D 전시 13번째 작품으로 추가(아래층 남쪽 벽, 순서는 Dubby 다음). 방은 `components/meetsub-room.tsx`, 자막 문장은 `meetsub-scenario.tsx`의 `frames`를 같이 쓴다. 위치는 `modern-gallery-scene.tsx`의 `lowerSouthWall`. `stops`와 `modernStories`는 순서가 같아야 한다.

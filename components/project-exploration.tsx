@@ -99,6 +99,7 @@ const modernStories = [
   portfolioStory("instagram-insight", "/project-media/gallery-instagram-insight.webp"),
 ] as const;
 const modernGalleryImages = modernStories.map((story) => story.media);
+const modernGalleryNames = modernStories.map((story) => story.name);
 // User's pick (11-30): these hang in large frames, the rest in smaller ones.
 const featuredIds: string[] = ["byeoljari", "amazon-ads-agent", "voc-analyzer", "review-classifier"];
 const modernFeatured = modernStories.map((story) => featuredIds.includes(story.id));
@@ -276,7 +277,7 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
           <div className={styles.galleryCanvas} data-ready={sceneReady} aria-hidden="true">
             {!reduced && (
               <SceneBoundary onError={() => setSceneFailed(true)}>
-                <ModernScene images={modernGalleryImages} featured={modernFeatured}
+                <ModernScene images={modernGalleryImages} names={modernGalleryNames} featured={modernFeatured}
                   onOpen={openPreview} onReady={onSceneReady} exhibitRequest={exhibitRequest}
                   paused={scenePaused} onExhibit={setModernExhibit} startIndex={modernExhibit} />
               </SceneBoundary>
