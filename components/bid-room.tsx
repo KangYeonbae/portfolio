@@ -1,228 +1,175 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./bid-room.module.css";
 
-// Sample notices with made-up schools and prices. Rules follow Bid Master:
+// Sample notices with made-up schools, places and prices. Rules follow Bid Master:
 // floor price = item total × assessment rate, expected profit = floor price − our cost.
 const RATE = 0.88;
 const HANDLED = "축산";
-type Item = { raw: string; std: string; price: number; qty: number };
-type Notice = { school: string; source: "구조화 데이터" | "엑셀 규칙 파서" | "LLM 폴백"; group: string; cost: number; items: Item[] };
+type Notice = { school: string; hour: number; x: number; y: number; group: string; cost: number; total: number; parse: string };
 const notices: Notice[] = [
-  { school: "서울 A초", source: "엑셀 규칙 파서", group: "축산", cost: 980000, items: [
-    { raw: "한우양지(국거리용) 1kg", std: "쇠고기 › 양지", price: 18000, qty: 30 },
-    { raw: "돈육 앞다리 다짐", std: "돼지고기 › 앞다리", price: 9000, qty: 40 },
-    { raw: "계육 닭가슴살(냉장)", std: "닭고기 › 가슴살", price: 7000, qty: 50 },
-  ] },
-  { school: "경기 B중", source: "구조화 데이터", group: "축산", cost: 606000, items: [
-    { raw: "소고기 우둔 슬라이스", std: "쇠고기 › 우둔", price: 22000, qty: 20 },
-    { raw: "돈삼겹 구이용", std: "돼지고기 › 삼겹살", price: 15000, qty: 20 },
-  ] },
-  { school: "서울 C고", source: "엑셀 규칙 파서", group: "수산", cost: 0, items: [
-    { raw: "고등어 순살 필렛", std: "수산 › 고등어", price: 6000, qty: 40 },
-    { raw: "오징어 링 냉동", std: "수산 › 오징어", price: 8000, qty: 25 },
-  ] },
-  { school: "경기 D초", source: "LLM 폴백", group: "축산", cost: 628400, items: [
-    { raw: "우사태 (장조림)", std: "쇠고기 › 사태", price: 16000, qty: 25 },
-    { raw: "돈 목살-구이", std: "돼지고기 › 목심", price: 14000, qty: 20 },
-  ] },
-  { school: "서울 E초", source: "구조화 데이터", group: "축산", cost: 651200, items: [
-    { raw: "한우 불고기감", std: "쇠고기 › 불고기", price: 20000, qty: 15 },
-    { raw: "닭다리살 정육", std: "닭고기 › 다리살", price: 8000, qty: 40 },
-    { raw: "돈등심 돈까스용", std: "돼지고기 › 등심", price: 11000, qty: 20 },
-  ] },
-  { school: "경기 F중", source: "엑셀 규칙 파서", group: "농산", cost: 0, items: [
-    { raw: "감자(특) 10kg", std: "농산 › 감자", price: 21000, qty: 6 },
-    { raw: "깐양파", std: "농산 › 양파", price: 3000, qty: 30 },
-  ] },
+  { school: "서울 A초", hour: 8.2, x: 47, y: 44, group: "축산", cost: 980000, total: 1250000, parse: "엑셀 규칙 파서" },
+  { school: "경기 B중", hour: 9.7, x: 70, y: 26, group: "축산", cost: 606000, total: 740000, parse: "구조화 데이터" },
+  { school: "서울 C고", hour: 11.3, x: 56, y: 52, group: "수산", cost: 0, total: 440000, parse: "엑셀 규칙 파서" },
+  { school: "경기 D초", hour: 13.1, x: 24, y: 62, group: "축산", cost: 628400, total: 680000, parse: "LLM 폴백" },
+  { school: "서울 E초", hour: 15.5, x: 40, y: 36, group: "축산", cost: 651200, total: 840000, parse: "구조화 데이터" },
+  { school: "경기 F중", hour: 17.8, x: 66, y: 76, group: "농산", cost: 0, total: 216000, parse: "엑셀 규칙 파서" },
 ];
-
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
-function judge(notice: Notice) {
-  const total = notice.items.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const floor = Math.round(total * RATE);
+const results = notices.map((notice) => {
+  const floor = Math.round(notice.total * RATE);
   const profit = floor - notice.cost;
   const handled = notice.group === HANDLED;
-  return { total, floor, profit, pick: handled && profit > 0, reason: !handled ? "취급 품목 아님" : profit > 0 ? "검토 대상" : "예상이익 마이너스" };
-}
-const results = notices.map(judge);
+  return { floor, profit, pick: handled && profit > 0, reason: !handled ? `${notice.group} · 취급 품목 아님` : profit > 0 ? `예상이익 +${won(profit)}` : "예상이익 마이너스" };
+});
 const picks = results.filter((result) => result.pick).length;
-const peakCounts = [2, 4, notices.length, 5, 3, 2];
-const sheets = [
-  { heading: "현품설명서", columns: ["No.", "품명/규격", "단가", "수량"], numbered: true },
-  null,
-  { heading: "수산물 발주 내역", columns: ["식품명", "예정 단가", "신청량"], numbered: false },
-  { heading: "급식실 요청자료", columns: ["가", "나", "다"], numbered: false },
-  null,
-  { heading: "농산물 납품 목록", columns: ["순번", "품목", "단가(원)", "수량"], numbered: true },
+const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, "0")}:${String(Math.round(hour % 1 * 60)).padStart(2, "0")}`;
+const START = 7;
+const END = 19;
+
+// The race: what a person repeats by hand versus one scheduled Bid Master run (illustrative steps).
+const manual = [
+  "입찰 사이트 접속 · 로그인",
+  "지역별 공고 목록 넘겨 보기",
+  ...notices.map((notice) => `${notice.school} 첨부 엑셀 열기`),
+  "품목·단가·수량 옮겨 적기",
+  "단가 × 수량 × 평가율 계산",
+  "넣을 공고 골라 메모",
 ];
-const motionQuery = "(prefers-reduced-motion: reduce)";
-function subscribeMotion(notify: () => void) {
-  const query = window.matchMedia(motionQuery);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
-}
+const automatic = ["새 공고·첨부 자동 수집", "품목명을 표준 코드로 정리", "취급 품목·예상이익 판별", `검토할 ${picks}건만 메일 발송`];
+const MANUAL_MS = 700;
+const AUTO_MS = 650;
+const autoFinishTick = Math.ceil(automatic.length * AUTO_MS / MANUAL_MS);
 
 export default function BidRoom() {
-  const [opened, setOpened] = useState(false);
-  const [read, setRead] = useState<number[]>([]);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [step, setStep] = useState(0);
+  const [stage, setStage] = useState<"map" | "race" | "summary">("map");
+  const [hour, setHour] = useState(START);
+  const [playing, setPlaying] = useState(false);
+  const [racing, setRacing] = useState(false);
+  const [tick, setTick] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
-  const reduced = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => true);
-  const notice = selected === null ? null : notices[selected];
-  const result = selected === null ? null : results[selected];
-  const sheet = selected === null ? null : sheets[selected];
-  const fallback = notice?.source === "LLM 폴백";
-  const shown = selected !== null && read.includes(selected);
-  const finished = read.length === notices.length;
+  const posted = notices.filter((notice) => notice.hour <= hour);
+  const mailed = notices.filter((notice, index) => notice.hour <= hour && results[index].pick).length;
+  const dayOver = hour >= END;
+  const raceDone = tick >= manual.length;
+  const moving = playing && !dayOver;
+  const running = racing && !raceDone;
 
-  function focusHeading() {
-    const target = heading.current;
-    target?.focus({ preventScroll: true });
-    // On phones the sheet sits under the inbox; "nearest" would leave only its title peeking at the bottom.
-    if (target) target.scrollIntoView({ block: target.getBoundingClientRect().top > window.innerHeight * .6 ? "start" : "nearest" });
-  }
-  useEffect(() => {
-    if (opened) focusHeading();
-  }, [opened, selected]);
-  // When reading finishes the 읽기 button vanishes (focus falls to body); leave focus alone if the visitor moved on.
-  useEffect(() => {
-    if (shown && (!document.activeElement || document.activeElement === document.body)) focusHeading();
-  }, [shown]);
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [stage]);
 
   useEffect(() => {
-    if (!step || selected === null || shown) return;
-    const lastStep = fallback ? 4 : 3;
-    const timer = window.setTimeout(() => {
-      if (reduced || step === lastStep) {
-        setRead((previous) => [...previous, selected]);
-        setStep(0);
-      } else {
-        setStep(step + 1);
-      }
-    }, reduced ? 0 : 850);
-    return () => window.clearTimeout(timer);
-  }, [fallback, reduced, selected, shown, step]);
+    if (!moving) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = setTimeout(() => setHour((value) => reduced ? END : Math.min(END, value + .25)), 60);
+    return () => clearTimeout(timer);
+  }, [moving, hour]);
 
-  function openNotice(index: number) {
-    if (index === selected) return;
-    setStep(0);
-    setSelected(index);
-    if (!sheets[index] && !read.includes(index)) setRead([...read, index]);
-  }
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => setTick((value) => value + 1), MANUAL_MS);
+    return () => clearTimeout(timer);
+  }, [running, tick]);
 
-  const steps = fallback
-    ? ["머리글 줄을 찾지 못했습니다", "표준 열을 연결하지 못했습니다", "번호 열을 판별하지 못했습니다", "마지막 수단: LLM에게 넘김"]
-    : ["머리글 줄을 찾았습니다", "열 이름을 품목·단가·수량에 연결했습니다", sheet?.numbered ? "번호 열을 품목에서 제외했습니다" : "번호 열이 없는 양식입니다"];
+  const autoDone = Math.min(automatic.length, Math.floor(tick * MANUAL_MS / AUTO_MS));
 
   return <div className={styles.room}>
     <header className={styles.toolbar}>
       <form method="dialog"><button type="submit" autoFocus>← 전시관으로 돌아가기</button></form>
       <div className={styles.toolbarActions}>
-        {!opened && <button type="button" onClick={() => setOpened(true)}>바로 분류대 보기</button>}
+        {stage !== "summary" && <button type="button" onClick={() => setStage("summary")}>바로 정리 보기</button>}
         <Link href="/projects/bid-master" prefetch={false}>프로젝트 자세히 보기 ↗</Link>
       </div>
     </header>
+
     <div className={styles.body}>
       <div className={styles.intro}>
-        <p className={styles.roomName}>입찰 분류대</p>
+        <p className={styles.roomName}>BidMaster · 입찰 공고 알림</p>
         <h1 id="project-preview-title">Bid Master</h1>
-        <p>{opened ? "공고를 골라 학교마다 다른 첨부 양식을 읽어 보세요." : "18일부터 23일까지, 이 6일에 학교급식 공고가 몰립니다."}</p>
-        <p><strong>{finished ? "공고 검토 3~4시간 → 30분" : "공고 검토 3~4시간"}</strong></p>
-        <p>샘플 데이터</p>
+        <ol className={styles.steps} aria-label="진행 단계">
+          {["하루 빨리 감기", "사람 vs BidMaster", "오늘의 정리"].map((label, index) => <li key={label}
+            aria-current={["map", "race", "summary"][index] === stage ? "step" : undefined}>{index + 1}. {label}</li>)}
+        </ol>
       </div>
 
-      {!opened ? <section className={styles.calendar} aria-labelledby="calendar-title">
-        <h2 id="calendar-title">11월 공고 달력</h2>
-        <ol>
-          {Array.from({ length: 30 }, (_, index) => {
-            const day = index + 1;
-            const count = peakCounts[day - 18];
-            return <li key={day} data-peak={Boolean(count)}>
-              {day === 20
-                ? <button type="button" aria-label={`11월 20일 공고 ${count}건`} onClick={() => setOpened(true)}>
-                    {day}<small>{count}건</small>
-                  </button>
-                : <span>{day}{count && <small>{count}건</small>}</span>}
-            </li>;
-          })}
-        </ol>
-      </section> : <>
-      <section className={styles.inbox} aria-labelledby="inbox-title">
-        <h2 id="inbox-title" ref={selected === null ? heading : undefined} tabIndex={-1}>11월 20일 공고 {notices.length}건 · 취급: {HANDLED}</h2>
-        <ol>
-          {notices.map((item, index) => {
-            const state = !read.includes(index) ? "wait" : results[index].pick ? "pick" : "drop";
-            return <li key={item.school}>
-              <button type="button" data-state={state} aria-pressed={selected === index}
-                onClick={() => openNotice(index)}>
-                <span className={styles.school}>{item.school} <small>{item.group}</small></span>
-                <span className={styles.source} data-source={item.source}>{item.source}</span>
-                <span className={styles.verdict}>{state === "wait" ? "대기" : results[index].reason}</span>
-              </button>
-            </li>;
-          })}
-        </ol>
-        <p className={styles.mail} data-on={finished} aria-live="polite">
-          {finished ? `✉ 검토 대상 ${picks}건을 담당자 메일로 보냈습니다` : "분류가 끝나면 검토 대상만 메일로 보냅니다"}
-        </p>
-      </section>
+      {stage === "map" && <section className={styles.mapStage} aria-labelledby="map-title">
+        <div className={styles.copy}>
+          <h2 id="map-title" ref={heading} tabIndex={-1}>학교 급식 입찰 공고는 하루 종일, 여기저기서 올라옵니다</h2>
+          <p>시간 막대를 끌거나 재생해 하루를 빨리 감아 보세요. <b>내 조건(서울·경기 · 축산 · 남는 공고)</b>에 맞는 공고만 메일로 날아옵니다.</p>
+          <div className={styles.timebar}>
+            <button type="button" className={styles.primary} onClick={() => { if (dayOver) setHour(START); setPlaying(true); }} aria-pressed={moving}>
+              {moving ? "흐르는 중…" : dayOver ? "↺ 다시 보기" : "▶ 하루 빨리 감기"}
+            </button>
+            <label>
+              <span>{clock(hour)}</span>
+              <input type="range" min={START} max={END} step={.25} value={hour} aria-label="시간"
+                aria-valuetext={clock(hour)} onChange={(event) => { setPlaying(false); setHour(Number(event.target.value)); }} />
+            </label>
+          </div>
+          <p className={styles.mailbox} aria-live="polite">✉ 받은 메일 <b>{mailed}</b>건 · 올라온 공고 {posted.length}건</p>
+          {dayOver && <button type="button" className={styles.primary} onClick={() => setStage("race")}>사람이 직접 찾으면? →</button>}
+        </div>
 
-      {notice && result && <section className={styles.sheet} aria-labelledby="sheet-title">
-        <h2 id="sheet-title" ref={heading} tabIndex={-1}>{shown ? "분류 결과" : "첨부 현품설명서"} · {notice.school}{shown && ` · ${result.reason}`}</h2>
-        {!shown && sheet && <>
-          <div className={styles.tableScroll} role="region" aria-label="학교 첨부 엑셀" tabIndex={0}>
-            <table className={styles.excel}>
-              <tbody>
-                <tr><td colSpan={sheet.columns.length}>{notice.school} · {sheet.heading}</td></tr>
-                <tr><td colSpan={sheet.columns.length}>11월 20일</td></tr>
-                <tr data-mark={step === 1 && !fallback}>
-                  {sheet.columns.map((column, index) => <th key={column} scope="col" data-mark={!fallback && (step === 2 ? !sheet.numbered || index > 0 : step === 3 && sheet.numbered && index === 0)}>{column}</th>)}
-                </tr>
-                {notice.items.map((item, index) => <tr key={item.raw}>
-                  {sheet.numbered && <td data-mark={step === 3}>{index + 1}</td>}
-                  <td>{item.raw}</td><td>{item.price.toLocaleString("ko-KR")}</td><td>{item.qty}</td>
-                </tr>)}
-              </tbody>
-            </table>
-          </div>
-          <div className={styles.readActions}>
-            <button type="button" className={styles.start} aria-disabled={step > 0} onClick={() => {
-              if (step) return;
-              if (reduced && selected !== null) setRead([...read, selected]);
-              else setStep(1);
-            }}>읽기</button>
-            <p role="status" data-failed={fallback && step > 0 && step < 4}>
-              {step > 0 ? steps[step - 1] : "첨부 양식에서 머리글과 품목 열을 찾습니다."}
-            </p>
-          </div>
-        </>}
-        {shown && <>
-          {fallback && <p className={styles.placeholder}>머리글·표준 열·번호 열을 규칙으로 판별하지 못했습니다. 마지막 수단인 LLM으로 읽었습니다.</p>}
-          <div className={styles.tableScroll} role="region" aria-label="표준 품목" tabIndex={0}><table>
-            <thead><tr><th scope="col">학교가 쓴 표기</th><th scope="col">표준 품목</th><th scope="col">금액</th></tr></thead>
-            <tbody>
-              {notice.items.map((item) => <tr key={item.raw}>
-                <td>{item.raw}</td>
-                <td><span className={styles.code} data-handled={notice.group === HANDLED}>{item.std}</span></td>
-                <td>{won(item.price * item.qty)}</td>
-              </tr>)}
-            </tbody>
-          </table></div>
-          {notice.group === HANDLED ? <dl className={styles.calc}>
-            <div><dt>품목 합계</dt><dd>{won(result.total)}</dd></div>
-            <div><dt>하한가 (× 사정률 {RATE * 100}%)</dt><dd>{won(result.floor)}</dd></div>
-            <div><dt>내 물품가</dt><dd>− {won(notice.cost)}</dd></div>
-            <div data-profit={result.profit > 0 ? "plus" : "minus"}><dt>예상이익</dt><dd>{result.profit > 0 ? "+" : "−"} {won(Math.abs(result.profit))}</dd></div>
-          </dl> : <p className={styles.skip}>표준 품목이 {notice.group}이라 계산 전에 제외했습니다.</p>}
-          {/* The sheet comes after the inbox in tab order, so give keyboard users a way on to the next notice. */}
-          {!finished && <button type="button" className={styles.start} onClick={() => openNotice(notices.findIndex((_, index) => !read.includes(index)))}>다음 공고 보기 →</button>}
-        </>}
+        <div className={styles.map} role="img" aria-label={`지도 예시: ${clock(hour)}까지 공고 ${posted.length}건, 메일 ${mailed}건`}>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path className={styles.gyeonggi} d="M14 30 C10 14 34 6 52 8 C72 6 92 16 90 38 C96 58 88 84 66 90 C44 96 18 90 12 72 C4 58 16 46 14 30Z" />
+            <path className={styles.seoul} d="M32 38 C34 30 48 28 58 32 C66 34 68 44 64 52 C60 60 44 62 36 56 C30 52 30 44 32 38Z" />
+            <path className={styles.river} d="M8 50 C24 46 36 50 48 47 C60 44 74 48 94 42" />
+            <text x="35" y="59">서울</text><text x="16" y="24">경기</text>
+          </svg>
+          {notices.map((notice, index) => notice.hour <= hour && <span key={notice.school} className={styles.pin}
+            data-pick={results[index].pick} style={{ left: `${notice.x}%`, top: `${notice.y}%` } as CSSProperties}>
+            <b>{results[index].pick ? "✉" : "•"}</b>
+            <span>{notice.school}<small>{clock(notice.hour)} · {results[index].reason}</small></span>
+          </span>)}
+          <span className={styles.clock} aria-hidden="true">{clock(hour)}</span>
+        </div>
       </section>}
-      </>}
+
+      {stage === "race" && <section className={styles.race} aria-labelledby="race-title">
+        <div className={styles.copy}>
+          <h2 id="race-title" ref={heading} tabIndex={-1}>같은 공고 {notices.length}건, 누가 먼저 고를까요?</h2>
+          <p>왼쪽은 사람이 매일 하던 순서, 오른쪽은 BidMaster가 정해진 시간에 혼자 하는 일입니다. 단계는 예시입니다.</p>
+          {!racing ? <button type="button" className={styles.primary} onClick={() => setRacing(true)}>출발</button>
+            : raceDone && <button type="button" className={styles.primary} onClick={() => setStage("summary")}>오늘의 정리 보기 →</button>}
+        </div>
+        <div className={styles.lanes}>
+          <article data-lane="manual" aria-label="사람이 직접 찾기">
+            <h3>🙋 사람이 직접 <small>{Math.min(tick, manual.length)} / {manual.length} 단계</small></h3>
+            <ol>{manual.map((step, index) => <li key={step} data-state={index < tick ? "done" : index === tick && running ? "now" : "todo"}>{step}</li>)}</ol>
+            <div className={styles.meter}><i style={{ width: `${Math.min(tick, manual.length) / manual.length * 100}%` }} /></div>
+          </article>
+          <article data-lane="auto" aria-label="BidMaster 자동 알림">
+            <h3>⚡ BidMaster <small>{autoDone === automatic.length ? "메일 도착 ✓" : `${autoDone} / ${automatic.length} 단계`}</small></h3>
+            <ol>{automatic.map((step, index) => <li key={step} data-state={index < autoDone ? "done" : index === autoDone && running ? "now" : "todo"}>{step}</li>)}</ol>
+            <div className={styles.meter}><i style={{ width: `${autoDone / automatic.length * 100}%` }} /></div>
+            {autoDone === automatic.length && <p className={styles.arrived}>✉ 검토할 공고 {picks}건이 메일함에 도착했습니다. 그때 사람은 아직 {manual.length - autoFinishTick}단계가 남아 있었습니다.</p>}
+          </article>
+        </div>
+      </section>}
+
+      {stage === "summary" && <section className={styles.summary} aria-labelledby="summary-title">
+        <h2 id="summary-title" ref={heading} tabIndex={-1}>오늘의 정리</h2>
+        <div className={styles.funnel}>
+          <div><b>{notices.length}건</b><span>올라온 공고</span></div>
+          <div><b>{notices.filter((notice) => notice.group === HANDLED).length}건</b><span>취급 품목(축산)</span></div>
+          <div data-final="true"><b>{picks}건</b><span>남는 공고 → 메일</span></div>
+        </div>
+        <ul className={styles.mail} aria-label="메일로 받은 공고">
+          {notices.map((notice, index) => results[index].pick && <li key={notice.school}>
+            <b>{notice.school}</b><span>최저가 {won(results[index].floor)}</span><span className={styles.profit}>{results[index].reason}</span>
+          </li>)}
+        </ul>
+        <ol className={styles.how}>
+          <li><b>수집</b> 안정적인 곳은 API로, 파일을 내려받아야 하는 곳만 브라우저 자동화로</li>
+          <li><b>정리</b> 학교마다 다른 엑셀 양식은 규칙 파서로 읽고, 안 읽히는 양식만 LLM에게</li>
+          <li><b>판별</b> 품목명을 표준 코드로 맞춘 뒤 최저가(품목 합계 × 평가율 {RATE * 100}%)에서 원가를 빼 예상이익 계산</li>
+          <li><b>알림</b> 조건에 맞는 공고만 정해진 시간에 이메일로</li>
+        </ol>
+        <p className={styles.note}>학교·금액·위치는 지어낸 예시입니다. 판별 공식은 실제 서비스와 같습니다.</p>
+        <button type="button" onClick={() => { setStage("map"); setHour(START); setPlaying(false); setRacing(false); setTick(0); }}>처음부터 다시</button>
+      </section>}
     </div>
   </div>;
 }
