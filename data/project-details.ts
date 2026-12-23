@@ -64,7 +64,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     signals: ["Batch resume", "Prompt version", "Manual correction", "Packaged app"],
     decisions: [
       { title: "현업 도구에 맞춘 배포", detail: "새 SaaS 대신 Streamlit GUI를 데스크톱 앱으로 패키징한 비개발자 실행 환경" },
-      { title: "LLM과 규칙의 혼합", detail: "LLM 요약과 고정 운영 규칙의 결합으로 결과 일관성 확보" },
+      { title: "LLM과 규칙의 혼합", detail: "여러 판매처에서 오는 제각각의 문의를 키워드 규칙으로 먼저 분류하고, 규칙에 안 걸리는 상담만 LLM이 정해 둔 분류 목록 안에서 선택해 결과 일관성 확보" },
     ],
   },
   "review-classifier": {
