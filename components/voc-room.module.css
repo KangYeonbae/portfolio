@@ -42,6 +42,27 @@
 .titlebar h2 { flex: 1; margin: 0; font-size: .84rem; }
 .toolbarActions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
 
+/* Entry: new consultations pile up before the desk opens. */
+.inbox { display: grid; gap: .8rem; justify-items: start; max-width: 40rem; }
+.inbox h2 { margin: 0; font-size: 1.1rem; }
+.ringing { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; width: 100%; padding: 1.2rem 1.4rem; border: 1px solid var(--edge); border-radius: 1rem; background: var(--surface); box-shadow: 0 .8rem 2rem #0007; animation: toast .45s ease-out; }
+.ringing div { flex: 1; min-width: 12rem; }
+.room .ringing p { margin: .3rem 0 0; color: var(--secondary); }
+.ring { display: grid; width: 3.6rem; height: 3.6rem; place-items: center; border-radius: 50%; background: #16a34a; font-size: 1.6rem; animation: ring 1.2s ease-in-out infinite; }
+.room .answer { min-height: 48px; padding: .6rem 1.4rem; border: 0; border-radius: 99px; background: #16a34a; color: #fff; font-weight: 800; font-size: 1.05rem; }
+.room .answer:hover { background: #22c55e; }
+.chats header b { color: var(--ink); font-weight: 700; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .7rem .9rem; border-bottom: 1px solid var(--edge); background: #16203a; font-size: .9rem; }
+.pick span { margin-right: .3rem; font-weight: 700; }
+.room .pick button { min-height: 40px; padding: .35rem .8rem; border: 1px solid var(--edge); border-radius: 99px; background: transparent; color: var(--ink); }
+.room .pick button[aria-pressed="true"], .room .pick button:hover { border-color: var(--rule); background: var(--rule); color: #0d1424; }
+.row s { display: block; color: #9aa0a6; font-size: .72rem; font-weight: 500; }
+.row s[data-mine="true"] { color: #b06000; text-decoration: none; }
+.row i { color: #9aa0a6; }
+.why { padding: .4rem 1rem; border: 1px solid var(--edge); border-radius: .7rem; }
+.why summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; }
+.why .test { padding-block: .4rem .8rem; }
+
 /* Same chat, classified three times */
 .test { display: grid; gap: .9rem; max-width: 52rem; }
 .test h2 { margin: 0; font-size: 1.15rem; }
@@ -87,7 +108,7 @@
 .sheet h2 { margin: 0 0 .6rem; font-size: .84rem; font-weight: 650; }
 .sheet h2 span { color: #188038; }
 .grid { border: 1px solid #dadce0; font-size: .8rem; }
-.head, .row { display: grid; grid-template-columns: 3.6rem 5.4rem minmax(0, 1fr) 4.6rem; }
+.head, .row { display: grid; grid-template-columns: 3.6rem 6.4rem minmax(0, 1fr) 4.6rem; }
 .head span, .row span { padding: .45rem .5rem; border-right: 1px solid #e3e5e8; border-bottom: 1px solid #e3e5e8; }
 .head span:last-child, .row span:last-child { border-right: 0; }
 .head { background: #f1f3f4; color: #5f6368; font-weight: 650; }
@@ -100,14 +121,18 @@
 .facts dt { color: var(--secondary); font-size: .74rem; }
 .facts dd { margin: 0; font-weight: 700; }
 
+@keyframes ring { 0%, 100% { box-shadow: 0 0 0 0 #16a34a99; transform: rotate(0); } 10%, 30% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } 50% { box-shadow: 0 0 0 14px #16a34a00; transform: rotate(0); } }
+@keyframes toast { from { opacity: 0; transform: translateX(-1.2rem); } }
 @keyframes fold { from { opacity: 0; transform: scaleY(.85); } }
 @keyframes append { from { background: #e6f4ea; } }
 @media (max-width: 860px) {
   .panes { grid-template-columns: 1fr; }
   .chats { border-right: 0; border-bottom: 1px solid var(--edge); }
+  /* Sheet first on narrow screens so the self-filling log stays in view. */
+  .sheet { order: -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card, .row, .runs li { animation: none; }
+  .card, .row, .runs li, .ringing, .ring { animation: none; }
   .month li i { transition: none; }
   .chats article { transition: none; }
 }
