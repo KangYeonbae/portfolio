@@ -1,21 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
+import { districts, mapSize } from "./bid-map";
 import styles from "./bid-room.module.css";
 
 // Sample notices with made-up schools, places and prices. Rules follow Bid Master:
 // floor price = item total × assessment rate, expected profit = floor price − our cost.
 const RATE = 0.88;
 const HANDLED = "축산";
-type Notice = { school: string; hour: number; x: number; y: number; group: string; cost: number; total: number; parse: string };
+type Notice = { school: string; hour: number; gu: string; group: string; cost: number; total: number; parse: string };
 const notices: Notice[] = [
-  { school: "서울 A초", hour: 8.2, x: 47, y: 44, group: "축산", cost: 980000, total: 1250000, parse: "엑셀 규칙 파서" },
-  { school: "경기 B중", hour: 9.7, x: 70, y: 26, group: "축산", cost: 606000, total: 740000, parse: "구조화 데이터" },
-  { school: "서울 C고", hour: 11.3, x: 56, y: 52, group: "수산", cost: 0, total: 440000, parse: "엑셀 규칙 파서" },
-  { school: "경기 D초", hour: 13.1, x: 24, y: 62, group: "축산", cost: 628400, total: 680000, parse: "LLM 폴백" },
-  { school: "서울 E초", hour: 15.5, x: 40, y: 36, group: "축산", cost: 651200, total: 840000, parse: "구조화 데이터" },
-  { school: "경기 F중", hour: 17.8, x: 66, y: 76, group: "농산", cost: 0, total: 216000, parse: "엑셀 규칙 파서" },
+  { school: "서울 A초", hour: 8.2, gu: "마포구", group: "축산", cost: 980000, total: 1250000, parse: "엑셀 규칙 파서" },
+  { school: "서울 B중", hour: 9.7, gu: "노원구", group: "축산", cost: 606000, total: 740000, parse: "구조화 데이터" },
+  { school: "서울 C고", hour: 11.3, gu: "강서구", group: "수산", cost: 0, total: 440000, parse: "엑셀 규칙 파서" },
+  { school: "서울 D초", hour: 13.1, gu: "용산구", group: "축산", cost: 628400, total: 680000, parse: "LLM 폴백" },
+  { school: "서울 E초", hour: 15.5, gu: "송파구", group: "축산", cost: 651200, total: 840000, parse: "구조화 데이터" },
+  { school: "서울 F중", hour: 17.8, gu: "은평구", group: "농산", cost: 0, total: 216000, parse: "엑셀 규칙 파서" },
 ];
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 const results = notices.map((notice) => {
@@ -25,6 +26,10 @@ const results = notices.map((notice) => {
   return { floor, profit, pick: handled && profit > 0, reason: !handled ? `${notice.group} · 취급 품목 아님` : profit > 0 ? `예상이익 +${won(profit)}` : "예상이익 마이너스" };
 });
 const picks = results.filter((result) => result.pick).length;
+const spot = (gu: string) => {
+  const district = districts.find((item) => item.name === gu)!;
+  return { left: `${district.x / mapSize.width * 100}%`, top: `${district.y / mapSize.height * 100}%` };
+};
 const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, "0")}:${String(Math.round(hour % 1 * 60)).padStart(2, "0")}`;
 const START = 7;
 const END = 19;
@@ -96,9 +101,22 @@ export default function BidRoom() {
       {stage === "map" && <section className={styles.mapStage} aria-labelledby="map-title">
         <div className={styles.copy}>
           <h2 id="map-title" ref={heading} tabIndex={-1}>학교 급식 입찰 공고는 하루 종일, 여기저기서 올라옵니다</h2>
-          <p>시간 막대를 끌거나 재생해 하루를 빨리 감아 보세요. <b>내 조건(서울·경기 · 축산 · 남는 공고)</b>에 맞는 공고만 메일로 날아옵니다.</p>
+          <p><b>내 조건(서울 · 축산 · 남는 공고)</b>에 맞는 공고만 메일로 날아옵니다. 하루를 빨리 감아 보세요.</p>
+        </div>
+
+        <div className={styles.map} role="img" aria-label={`서울 지도: ${clock(hour)}까지 공고 ${posted.length}건, 메일 ${mailed}건`}>
+          <svg viewBox={`0 0 ${mapSize.width} ${mapSize.height}`} aria-hidden="true">
+            {districts.map((district) => <path key={district.name} d={district.d} fill={district.fill} />)}
+            {districts.map((district) => <text key={district.name} x={district.x} y={district.y}
+              data-posted={posted.some((notice) => notice.gu === district.name)}>{district.name}</text>)}
+          </svg>
+          {posted.map((notice) => <b key={notice.school} className={styles.pin} style={spot(notice.gu)}
+            data-pick={results[notices.indexOf(notice)].pick}>{results[notices.indexOf(notice)].pick ? "✉" : "✕"}</b>)}
+        </div>
+
+        <div className={styles.controls}>
           <div className={styles.timebar}>
-            <button type="button" className={styles.primary} onClick={() => { if (dayOver) setHour(START); setPlaying(true); }} aria-pressed={moving}>
+            <button type="button" className={styles.primary} onClick={() => { if (dayOver) setHour(START); setPlaying(true); }}>
               {moving ? "흐르는 중…" : dayOver ? "↺ 다시 보기" : "▶ 하루 빨리 감기"}
             </button>
             <label>
@@ -107,24 +125,20 @@ export default function BidRoom() {
                 aria-valuetext={clock(hour)} onChange={(event) => { setPlaying(false); setHour(Number(event.target.value)); }} />
             </label>
           </div>
-          <p className={styles.mailbox} aria-live="polite">✉ 받은 메일 <b>{mailed}</b>건 · 올라온 공고 {posted.length}건</p>
-          {dayOver && <button type="button" className={styles.primary} onClick={() => setStage("race")}>사람이 직접 찾으면? →</button>}
+          <div className={styles.status}>
+            <p className={styles.mailbox} aria-live="polite">✉ 받은 메일 <b>{mailed}</b>건 · 올라온 공고 {posted.length}건</p>
+            {dayOver && <button type="button" className={styles.primary} onClick={() => setStage("race")}>사람이 직접 찾으면? →</button>}
+          </div>
         </div>
 
-        <div className={styles.map} role="img" aria-label={`지도 예시: ${clock(hour)}까지 공고 ${posted.length}건, 메일 ${mailed}건`}>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path className={styles.gyeonggi} d="M14 30 C10 14 34 6 52 8 C72 6 92 16 90 38 C96 58 88 84 66 90 C44 96 18 90 12 72 C4 58 16 46 14 30Z" />
-            <path className={styles.seoul} d="M32 38 C34 30 48 28 58 32 C66 34 68 44 64 52 C60 60 44 62 36 56 C30 52 30 44 32 38Z" />
-            <path className={styles.river} d="M8 50 C24 46 36 50 48 47 C60 44 74 48 94 42" />
-            <text x="35" y="59">서울</text><text x="16" y="24">경기</text>
-          </svg>
-          {notices.map((notice, index) => notice.hour <= hour && <span key={notice.school} className={styles.pin}
-            data-pick={results[index].pick} style={{ left: `${notice.x}%`, top: `${notice.y}%` } as CSSProperties}>
-            <b>{results[index].pick ? "✉" : "•"}</b>
-            <span>{notice.school}<small>{clock(notice.hour)} · {results[index].reason}</small></span>
-          </span>)}
-          <span className={styles.clock} aria-hidden="true">{clock(hour)}</span>
-        </div>
+        <ol className={styles.feed} aria-label="올라온 공고">
+          {posted.map((notice) => {
+            const result = results[notices.indexOf(notice)];
+            return <li key={notice.school} data-pick={result.pick}>
+              <span>{clock(notice.hour)}</span><b>{notice.gu} · {notice.school}</b><small>{result.pick ? "✉ " : ""}{result.reason}</small>
+            </li>;
+          })}
+        </ol>
       </section>}
 
       {stage === "race" && <section className={styles.race} aria-labelledby="race-title">

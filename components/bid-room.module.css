@@ -7,10 +7,11 @@
   --blue: #3563ff;
   --purple: #8b4dff;
   --grad: linear-gradient(90deg, var(--blue), var(--purple));
-  --pick: #16a34a;
+  --pick: #15803d;
   --drop: #9aa1b8;
   min-height: 100%;
   color: var(--ink);
+  word-break: keep-all;
   background: radial-gradient(ellipse at 85% 0, #e4e3ff 0, transparent 55%), radial-gradient(ellipse at 0 100%, #e3ecff 0, transparent 50%), var(--base);
 }
 .toolbar, .body { width: min(92%, 84rem); margin-inline: auto; }
@@ -23,7 +24,7 @@
 .room .primary { border: 0; background: var(--grad); color: #fff; font-weight: 800; padding-inline: 1.3rem; }
 .room .primary:hover { filter: brightness(1.08); }
 .body { display: grid; gap: clamp(1rem, 2.4vw, 1.6rem); padding-block: clamp(1.2rem, 3vw, 2rem) 2.4rem; }
-.room .roomName { margin: 0 0 .3rem; color: var(--purple); font-weight: 800; }
+.room .roomName { margin: 0 0 .3rem; color: #6d28d9; font-weight: 800; }
 .intro h1 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.05; letter-spacing: -.05em; }
 .steps { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0; padding: 0; list-style: none; font-size: .85rem; color: var(--secondary); }
 .steps li { padding: .3rem .75rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--surface); }
@@ -34,25 +35,29 @@
 .copy b { color: var(--ink); }
 
 /* 1. Map with a time scrubber */
-.mapStage { display: grid; grid-template-columns: minmax(16rem, .8fr) minmax(0, 1.2fr); gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
-.timebar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; width: 100%; }
-.timebar label { display: flex; flex: 1; min-width: 12rem; align-items: center; gap: .7rem; font-variant-numeric: tabular-nums; font-weight: 800; }
-.timebar input { flex: 1; accent-color: var(--blue); min-height: 44px; }
-.room .mailbox { padding: .55rem .9rem; border-radius: .55rem; background: var(--surface); border: 1px solid var(--edge); color: var(--ink); }
+.mapStage { display: grid; grid-template: "copy map" auto "controls map" auto "feed map" 1fr / minmax(20rem, .85fr) minmax(0, 1.15fr); gap: 1rem clamp(1rem, 3vw, 2.4rem); }
+.mapStage .copy { grid-area: copy; }
+.controls { grid-area: controls; display: grid; gap: .7rem; }
+.timebar, .status { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+.timebar label { display: flex; flex: 1; min-width: 11rem; align-items: center; gap: .7rem; font-variant-numeric: tabular-nums; font-weight: 800; }
+.timebar input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--blue); }
+.room .mailbox { margin: 0; color: var(--ink); padding: .55rem .9rem; border: 1px solid var(--edge); border-radius: .55rem; background: var(--surface); }
 .mailbox b { color: var(--pick); font-size: 1.2em; }
-.map { position: relative; aspect-ratio: 1 / .86; border: 1px solid var(--edge); border-radius: 1.2rem; background: #eef1fb; overflow: hidden; }
-.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gyeonggi { fill: #dfe5f7; stroke: #c3cbe6; stroke-width: .6; }
-.seoul { fill: #cdd6f5; stroke: #9fafe4; stroke-width: .6; }
-.river { fill: none; stroke: #a8c3ff; stroke-width: 2.2; stroke-linecap: round; }
-.map text { fill: #7a84a6; font-size: 3.4px; font-weight: 700; }
-.clock { position: absolute; right: .8rem; top: .7rem; padding: .25rem .6rem; border-radius: .45rem; background: #141a33; color: #fff; font-weight: 800; font-variant-numeric: tabular-nums; }
-.pin { position: absolute; display: flex; align-items: center; gap: .3rem; transform: translate(-.9rem, -50%); animation: drop .35s ease-out; }
-.pin > b { display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border-radius: 50%; background: var(--drop); color: #fff; font-size: .95rem; box-shadow: 0 .3rem .8rem #141a3333; }
-.pin[data-pick="true"] > b { background: var(--grad); animation: glow 1.6s ease-in-out infinite; }
-.pin > span { display: grid; padding: .2rem .45rem; border-radius: .4rem; background: #ffffffe6; font-size: .74rem; font-weight: 700; white-space: nowrap; }
-.pin small { color: var(--secondary); font-weight: 600; font-size: .68rem; }
-.pin[data-pick="true"] small { color: var(--pick); }
+/* Seoul district map (colours from the author's eco-recycle-hub map), white borders. */
+.map { grid-area: map; position: relative; align-self: start; aspect-ratio: 800 / 656; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 .6rem 1.2rem #141a3326); }
+.map path { stroke: #fff; stroke-width: 2; stroke-linejoin: round; opacity: .85; }
+.map text { fill: #fff; font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #0006; stroke-width: 2.5px; }
+/* Pins sit just above the district name; details go to the feed so labels never collide. */
+.pin { position: absolute; display: grid; width: 2rem; height: 2rem; margin: -2.6rem 0 0 -1rem; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #6b7390; color: #fff; font-size: .9rem; box-shadow: 0 .3rem .8rem #141a3355; animation: drop .35s ease-out; }
+.pin[data-pick="true"] { z-index: 1; background: var(--grad); animation: drop .35s ease-out, glow 1.6s ease-in-out .35s infinite; }
+/* Room for all six rows is reserved so the page does not jump while the day runs. */
+.feed { grid-area: feed; display: grid; align-content: start; gap: .3rem; min-height: 15.6rem; margin: 0; padding: 0; list-style: none; font-size: .86rem; }
+.feed li { display: flex; align-items: center; gap: .7rem; min-height: 2.35rem; padding: .3rem .8rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--surface); color: var(--secondary); }
+.feed li[data-pick="true"] { border-color: #b9a6ff; color: var(--ink); }
+.feed span { font-variant-numeric: tabular-nums; }
+.feed small { margin-left: auto; font-size: .8rem; text-align: right; }
+.feed li[data-pick="true"] small { color: #15803d; font-weight: 700; }
 
 /* 2. Race: person vs Bid Master */
 .race { display: grid; gap: 1.2rem; }
@@ -62,7 +67,7 @@
 .lanes h3 { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin: 0; font-size: 1.05rem; }
 .lanes h3 small { color: var(--secondary); font-size: .82rem; font-weight: 700; }
 .lanes ol { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; font-size: .88rem; }
-.lanes li { padding: .35rem .6rem; border-radius: .4rem; color: var(--drop); }
+.lanes li { padding: .35rem .6rem; border-radius: .4rem; color: var(--secondary); }
 .lanes li[data-state="now"] { background: #eef1ff; color: var(--ink); font-weight: 700; }
 .lanes li[data-state="done"] { color: var(--ink); }
 .lanes li[data-state="done"]::before { content: "✓ "; color: var(--pick); font-weight: 800; }
@@ -87,13 +92,17 @@
 .how b { margin-right: .4rem; color: #b9a6ff; }
 .room .note { margin: 0; color: var(--secondary); font-size: .82rem; }
 
-@keyframes drop { from { opacity: 0; transform: translate(-.9rem, -110%); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-1.4rem); } }
 @keyframes glow { 50% { box-shadow: 0 0 0 .45rem #8b4dff22; } }
 @media (max-width: 860px) {
-  .mapStage, .lanes { grid-template-columns: 1fr; }
+  .mapStage { grid-template: "copy" "map" "controls" "feed" / minmax(0, 1fr); }
+  .lanes { grid-template-columns: 1fr; }
+  .map text { display: none; }
+  .map text[data-posted="true"] { display: inline; font-size: 28px; stroke-width: 5px; }
+  .pin { width: 1.6rem; height: 1.6rem; margin: -2.1rem 0 0 -.8rem; font-size: .75rem; }
   .funnel { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pin, .pin[data-pick="true"] > b { animation: none; }
+  .pin, .pin[data-pick="true"] { animation: none; }
   .meter i { transition: none; }
 }
