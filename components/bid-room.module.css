@@ -35,7 +35,7 @@
 .copy b { color: var(--ink); }
 
 /* 1. Map with a time scrubber */
-.mapStage { display: grid; grid-template: "copy map" auto "controls map" auto "feed map" 1fr / minmax(20rem, .85fr) minmax(0, 1.15fr); gap: 1rem clamp(1rem, 3vw, 2.4rem); }
+.mapStage { display: grid; grid-template: "copy map" auto "controls map" auto "feed map" 1fr / minmax(20rem, .8fr) minmax(0, 1.2fr); gap: 1rem clamp(1rem, 3vw, 2.4rem); }
 .mapStage .copy { grid-area: copy; }
 .controls { grid-area: controls; display: grid; gap: .7rem; }
 .timebar, .status { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
@@ -48,17 +48,28 @@
 .map > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1.1rem 1.2rem #2c376640); }
 .slab path { fill: #9dace2; stroke: #9dace2; stroke-width: 2; stroke-linejoin: round; }
 .land path { fill: #dbe3ff; stroke: #8a9bd8; stroke-width: 1.5; stroke-linejoin: round; }
-.map text { fill: #4a5480; font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+.map text { display: none; fill: #4a5480; font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
 /* Location pin with a white hole, standing on the slab: a darker edge gives it thickness, the ellipse is its shadow.
    Red = mailed, grey = filtered out. The tip is just above the district name. */
-.pin { --size: 1.7rem; position: absolute; width: var(--size); height: calc(var(--size) * 4 / 3); margin: calc(var(--size) * -4 / 3) 0 0 calc(var(--size) / -2); overflow: visible; fill: #6b7390; }
+.map text[data-posted="true"] { display: inline; }
+.spot { --size: 1.7rem; position: absolute; width: 0; height: 0; }
+.pin { position: absolute; width: var(--size); height: calc(var(--size) * 4 / 3); margin: calc(var(--size) * -4 / 3) 0 0 calc(var(--size) / -2); overflow: visible; fill: #6b7390; }
 .pin g { animation: stick .5s cubic-bezier(.3, 0, .6, 1); }
 .pin .edge { fill: #454c66; }
-.pin[data-pick="true"] { fill: #ed1c24; }
-.pin[data-pick="true"] .edge { fill: #a30f15; }
+.spot[data-pick="true"] .pin { fill: #ed1c24; }
+.spot[data-pick="true"] .edge { fill: #a30f15; }
 .pin circle { fill: #fff; }
 .pin ellipse { fill: #1a214a; opacity: .3; }
+.room .bubble { position: absolute; width: max-content; margin: 0; padding: .35rem .65rem; border: 1px solid #a9b1cc; border-radius: .55rem; background: #fff; box-shadow: 0 .3rem .8rem #2c376626; color: var(--secondary); font-size: .76rem; line-height: 1.4; animation: pop .25s .4s backwards; }
+.spot[data-pick="true"] .bubble { border-color: #ed1c24; color: var(--pick); font-weight: 700; }
+.bubble b { display: block; color: var(--ink); }
+.bubble[data-side="above"] { bottom: calc(var(--size) * 4 / 3 + .35rem); left: 0; transform: translateX(-62%); }
+.bubble[data-side="below"] { top: 1.6rem; left: 0; transform: translateX(-50%); }
+.bubble[data-side="left"] { right: 1.2rem; bottom: calc(var(--size) * 2 / 3); transform: translateY(50%); }
+.bubble[data-side="right"] { top: 0; left: 1.45rem; transform: translateY(-50%); }
 
+/* The bubbles say the same on wide screens, so the list is only for screen readers there. */
+@media (min-width: 1201px) { .mapStage .feed { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); } }
 /* Room for all six rows is reserved so the page does not jump while the day runs. */
 .feed { grid-area: feed; display: grid; align-content: start; gap: .3rem; min-height: 15.6rem; margin: 0; padding: 0; list-style: none; font-size: .86rem; }
 .feed li { display: flex; align-items: center; gap: .7rem; min-height: 2.35rem; padding: .3rem .8rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--surface); color: var(--secondary); }
@@ -102,16 +113,19 @@
 .how b { margin-right: .4rem; color: #b9a6ff; }
 .room .note { margin: 0; color: var(--secondary); font-size: .82rem; }
 
+@keyframes pop { from { opacity: 0; scale: .8; } }
 @keyframes stick { 0% { opacity: 0; translate: 0 -4rem; } 65% { opacity: 1; translate: 0 .25rem; } 82% { translate: 0 -.3rem; } }
+/* Six bubbles do not fit a small map: show only the newest one and keep the list. */
+@media (max-width: 1200px) { .spot:not(:last-child) .bubble { display: none; } }
 @media (max-width: 860px) {
   .mapStage { grid-template: "copy" "map" "controls" "feed" / minmax(0, 1fr); }
   .lanes { grid-template-columns: 1fr; }
-  .map text { display: none; }
-  .map text[data-posted="true"] { display: inline; font-size: 28px; transform: translateY(12px); }
-  .pin { --size: 1.4rem; }
+  .map text { font-size: 28px; transform: translateY(12px); }
+  .spot { --size: 1.4rem; }
+  .room .bubble { padding: .15rem .5rem; font-size: .72rem; line-height: 1.35; }
   .funnel { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pin g { animation: none; }
+  .pin g, .room .bubble { animation: none; }
   .meter i { transition: none; }
 }

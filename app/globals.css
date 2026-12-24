@@ -1,4 +1,6 @@
 :root {
+  /* Astryx CSS (insta-room) sets "light dark" on :root once loaded; keep the whole site as it was. */
+  color-scheme: normal;
   --ink: #18202a;
   --paper: #f7f8fa;
   --surface: #ffffff;

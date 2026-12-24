@@ -9,14 +9,15 @@ import styles from "./bid-room.module.css";
 // floor price = item total × assessment rate, expected profit = floor price − our cost.
 const RATE = 0.88;
 const HANDLED = "축산";
-type Notice = { school: string; hour: number; gu: string; group: string; cost: number; total: number; parse: string };
+// side: where the speech bubble sits around the pin, chosen so that no bubble covers another pin, name or bubble.
+type Notice = { school: string; hour: number; gu: string; side: "above" | "below" | "left" | "right"; group: string; cost: number; total: number; parse: string };
 const notices: Notice[] = [
-  { school: "서울 A초", hour: 8.2, gu: "마포구", group: "축산", cost: 980000, total: 1250000, parse: "엑셀 규칙 파서" },
-  { school: "서울 B중", hour: 9.7, gu: "노원구", group: "축산", cost: 606000, total: 740000, parse: "구조화 데이터" },
-  { school: "서울 C고", hour: 11.3, gu: "강서구", group: "수산", cost: 0, total: 440000, parse: "엑셀 규칙 파서" },
-  { school: "서울 D초", hour: 13.1, gu: "동작구", group: "축산", cost: 628400, total: 680000, parse: "LLM 폴백" },
-  { school: "서울 E초", hour: 15.5, gu: "송파구", group: "축산", cost: 651200, total: 840000, parse: "구조화 데이터" },
-  { school: "서울 F중", hour: 17.8, gu: "종로구", group: "농산", cost: 0, total: 216000, parse: "엑셀 규칙 파서" },
+  { school: "서울 A초", hour: 8.2, gu: "마포구", side: "above", group: "축산", cost: 980000, total: 1250000, parse: "엑셀 규칙 파서" },
+  { school: "서울 B중", hour: 9.7, gu: "노원구", side: "left", group: "축산", cost: 606000, total: 740000, parse: "구조화 데이터" },
+  { school: "서울 C고", hour: 11.3, gu: "강서구", side: "below", group: "수산", cost: 0, total: 440000, parse: "엑셀 규칙 파서" },
+  { school: "서울 D초", hour: 13.1, gu: "동작구", side: "below", group: "축산", cost: 628400, total: 680000, parse: "LLM 폴백" },
+  { school: "서울 E초", hour: 15.5, gu: "송파구", side: "below", group: "축산", cost: 651200, total: 840000, parse: "구조화 데이터" },
+  { school: "서울 F중", hour: 17.8, gu: "종로구", side: "right", group: "농산", cost: 0, total: 216000, parse: "엑셀 규칙 파서" },
 ];
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 const results = notices.map((notice) => {
@@ -32,7 +33,7 @@ const DEPTH = 20;
 const mapHeight = mapSize.height * TILT + DEPTH;
 const spot = (gu: string) => {
   const district = districts.find((item) => item.name === gu)!;
-  return { left: `${district.x / mapSize.width * 100}%`, top: `${(district.y * TILT - 13) / mapHeight * 100}%`, zIndex: Math.round(district.y) };
+  return { left: `${district.x / mapSize.width * 100}%`, top: `${(district.y * TILT - 13) / mapHeight * 100}%` };
 };
 const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, "0")}:${String(Math.round(hour % 1 * 60)).padStart(2, "0")}`;
 const START = 7;
@@ -116,11 +117,14 @@ export default function BidRoom() {
               data-posted={posted.some((notice) => notice.gu === district.name)}>{district.name}</text>)}
           </svg>
           {posted.map((notice) => {
-            const { pick } = results[notices.indexOf(notice)];
-            return <svg key={notice.school} className={styles.pin} style={spot(notice.gu)} data-pick={pick} viewBox="0 0 24 32" aria-hidden="true">
-              <ellipse cx="17" cy="31" rx="10" ry="2.6" transform="rotate(-12 12 32)" />
-              <g><path className={styles.edge} d="M14 32 4.4 19.2a12 12 0 1 1 19.2 0Z" /><path d="M12 32 2.4 19.2a12 12 0 1 1 19.2 0Z" /><circle cx="12" cy="12" r="5" /></g>
-            </svg>;
+            const { pick, reason } = results[notices.indexOf(notice)];
+            return <div key={notice.school} className={styles.spot} style={spot(notice.gu)} data-pick={pick}>
+              <svg className={styles.pin} viewBox="0 0 24 32" aria-hidden="true">
+                <ellipse cx="17" cy="31" rx="10" ry="2.6" transform="rotate(-12 12 32)" />
+                <g><path className={styles.edge} d="M14 32 4.4 19.2a12 12 0 1 1 19.2 0Z" /><path d="M12 32 2.4 19.2a12 12 0 1 1 19.2 0Z" /><circle cx="12" cy="12" r="5" /></g>
+              </svg>
+              <p className={styles.bubble} data-side={notice.side}><b>{clock(notice.hour)} {notice.school}</b>{pick ? "✉ " : ""}{reason}</p>
+            </div>;
           })}
         </div>
 
