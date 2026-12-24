@@ -79,9 +79,10 @@ export default function InstaRoom() {
   const done = finished && read >= TOTAL;
 
   // The pressed button disappears with its step, so focus moves to the next step's title.
-  const mounted = useRef(false);
+  const shownStep = useRef(step);
   useEffect(() => {
-    if (!mounted.current) { mounted.current = true; return; }
+    if (shownStep.current === step) return;
+    shownStep.current = step;
     stepTitle.current?.focus({ preventScroll: true });
     // On a phone the comments and baskets only fit together when the step starts at the top.
     stepTitle.current?.scrollIntoView({ block: window.innerWidth <= 760 ? "start" : "nearest" });

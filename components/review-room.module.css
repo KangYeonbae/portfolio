@@ -1,58 +1,89 @@
+/* Same look as the framed picture of this work: near-black green with a lime accent, red only for complaints. */
 .room {
-  --base: #10140f;
-  --surface: #1c241a;
-  --edge: #46573f;
-  --accent: #d4f08a;
-  --ink: #f4f8ee;
-  --secondary: #c3cfb8;
-  --pos: #9fe0a8;
-  --neu: #c9d2c0;
-  --neg: #ff9a8a;
+  --base: #13160e;
+  --surface: #20251a;
+  --edge: #4a5439;
+  --accent: #c6f26a;
+  --ink: #f6f9ee;
+  --secondary: #c2cab2;
+  --bad: #ff9c92;
   min-height: 100%;
   color: var(--ink);
-  background: radial-gradient(ellipse at 20% 0, #3d4f2266, transparent 55%), var(--base);
+  background: radial-gradient(ellipse at 90% 0, #4c6b1c88, transparent 50%), var(--base);
 }
-.toolbar, .body { width: min(92%, 84rem); margin-inline: auto; }
+.toolbar, .body { width: min(92%, 68rem); margin-inline: auto; }
 .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem 1.2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--edge); }
 .toolbar form { margin: 0; }
 .toolbarActions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.2rem; }
-.toolbar a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); text-underline-offset: .3em; text-decoration: underline; }
-.room .toolbar button { background: var(--surface); color: var(--ink); border: 1px solid var(--edge); padding: .55rem .8rem; border-radius: .45rem; }
-.room .toolbar button:hover { background: var(--accent); color: var(--base); border-color: var(--accent); }
-.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.toolbar a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
+.room.room button { padding: .55rem .9rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--surface); color: var(--ink); }
+.room.room button:hover { border-color: var(--accent); }
+.room.room .primary { justify-self: start; min-height: 48px; padding: .7rem 1.3rem; border-color: var(--accent); background: var(--accent); color: var(--base); font-weight: 700; }
+.room.room .primary:hover { background: #dbff8f; }
+.room :focus-visible { outline-color: var(--accent); }
 
-.body { display: grid; gap: clamp(1rem, 2.4vw, 1.6rem); padding-block: clamp(1.2rem, 3vw, 2.2rem) 2.4rem; }
-.intro { max-width: 48rem; }
-.room .roomName { margin: 0 0 .4rem; color: var(--accent); font-weight: 700; }
-.intro h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.05em; }
-.room .intro p { margin: .8rem 0 0; color: var(--secondary); line-height: 1.65; }
-.intro strong { color: var(--ink); }
+.body { display: grid; gap: clamp(1rem, 2.2vw, 1.4rem); padding-block: clamp(1.2rem, 3vw, 2rem) 2.4rem; word-break: keep-all; }
+.room.room p, .room h1, .room h2, .room h3 { margin: 0; }
+.room.room p { color: var(--secondary); line-height: 1.6; }
+.room.room .roomName { margin-bottom: .4rem; color: var(--accent); font-weight: 700; }
+.body h1 { font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.1; letter-spacing: -.03em; }
+.title { display: grid; gap: .4rem; scroll-margin-top: .8rem; }
+.title:focus { outline: none; }
+.title h2 { font-size: clamp(1.7rem, 3.8vw, 2.7rem); line-height: 1.2; letter-spacing: -.045em; text-wrap: balance; }
 
-.compare, .train { display: grid; gap: .9rem; max-width: 60rem; }
-.train { padding-top: 1.2rem; border-top: 1px solid var(--edge); }
-.train h2 { margin: 0; font-size: 1.15rem; }
-.reviews { width: 100%; border-collapse: collapse; background: var(--surface); font-size: .9rem; }
-.reviews caption { padding-bottom: .4rem; color: var(--secondary); font-size: .8rem; text-align: left; }
-.reviews th, .reviews td { padding: .5rem .7rem; border-bottom: 1px solid var(--edge); text-align: left; }
-.reviews thead th { color: var(--secondary); font-size: .78rem; }
-.reviews td[data-label="긍정"] { color: var(--pos); font-weight: 700; }
-.reviews td[data-label="중립"] { color: var(--neu); font-weight: 700; }
-.reviews td[data-label="부정"] { color: var(--neg); font-weight: 700; }
-.reviews td[data-wrong="true"] { color: var(--neg); font-weight: 800; }
-.reviews td[data-wrong="false"] { color: var(--pos); font-weight: 700; }
-.meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-.meter { display: grid; gap: .25rem; padding: .9rem 1rem; border: 1px solid var(--edge); border-radius: .6rem; background: var(--surface); }
-.meter span { color: var(--secondary); font-size: .82rem; }
-.meter b { font-size: clamp(1.6rem, 4vw, 2.4rem); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-.meter small { color: var(--secondary); font-variant-numeric: tabular-nums; }
-.meter[data-kind="llm"] b { color: var(--neg); }
-.meter[data-kind="small"] { border-color: var(--accent); }
-.meter[data-kind="small"] b { color: var(--accent); }
-.room .start { justify-self: start; min-height: 48px; padding: .7rem 1.3rem; border: 0; border-radius: .5rem; background: var(--accent); color: var(--base); font-weight: 700; }
-.room .say { margin: 0; color: var(--secondary); line-height: 1.6; }
-.say b { color: var(--ink); }
-.choices { display: flex; flex-wrap: wrap; gap: .5rem; }
-.room .choices button { min-height: 44px; padding: .55rem 1rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--surface); color: var(--ink); font-weight: 650; }
-.room .choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--base); }
+/* The shop page is light, like a real shop inside the dark room. */
+.shop { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.4rem; padding: 1.2rem; border-radius: 1rem; background: #fbfaf6; color: #23261d; }
+.product { display: grid; align-content: start; gap: .7rem; }
+.room.room .product img { width: 100%; height: auto; max-height: none; aspect-ratio: 1; object-fit: cover; border-radius: .7rem; }
+.product div { display: grid; gap: .15rem; }
+.product span { color: #5d6353; font-size: .9rem; }
+.reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.reviews li { display: grid; }
+.room.room .reviews button { min-height: 3.6rem; padding: .5rem .9rem; border: 2px solid #dcdfd2; border-radius: .7rem; background: #fff; color: #23261d; text-align: left; line-height: 1.4; }
+.room.room .reviews button:hover { border-color: #8a917c; }
+.room.room .reviews button[aria-pressed="true"] { border-color: #c4322a; background: #ffe9e6; color: #8c1d16; font-weight: 700; }
+.reviews .result { display: flex; justify-content: space-between; align-items: center; gap: .7rem; min-height: 3.6rem; padding: .5rem .9rem; border: 2px solid #dcdfd2; border-radius: .7rem; background: #fff; color: #23261d; line-height: 1.4; }
+.reviews .result[data-complaint="true"] { border-color: #c4322a; }
+.result small { display: block; color: #b3261e; font-size: .8rem; font-weight: 700; }
+.result b, .alerts b { flex-shrink: 0; padding: .15rem .6rem; border-radius: 1rem; background: #e6e8df; color: #3d4236; font-size: .82rem; }
+.result b[data-label="긍정"] { background: #dff5ad; color: #34490a; }
+.result b[data-label="부정"], .alerts b { background: #ffd3ce; color: #8c1d16; }
 
-@media (max-width: 640px) { .meters { grid-template-columns: 1fr; } }
+.versus, .facts, .meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.versus > div, .facts > div, .panel { display: grid; align-content: start; gap: .5rem; padding: 1.2rem; border: 1px solid var(--edge); border-radius: 1rem; background: var(--surface); }
+.versus span, .facts span, .meters span { color: var(--secondary); }
+.versus b { font-size: 1.4rem; }
+.versus [data-model], .facts > div:first-child { border-color: var(--accent); }
+.facts b { color: var(--accent); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.04em; }
+
+.panel { gap: 1.2rem; }
+.slider { display: grid; gap: .6rem; }
+.slider b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.slider input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.meters > div { display: grid; gap: .4rem; }
+.meters b { font-size: clamp(1.6rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.meters [data-small="true"] b { color: var(--accent); }
+.meters i { height: .8rem; overflow: hidden; border-radius: .4rem; background: #353c2a; }
+.meters em { display: block; height: 100%; min-width: 3px; background: var(--bad); }
+.meters [data-small="true"] em { background: var(--accent); }
+.meters small { color: var(--secondary); }
+.choices { display: flex; flex-wrap: wrap; gap: .7rem; }
+.room.room .choices button { min-height: 48px; padding: .6rem 1.2rem; }
+.room.room .choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--base); font-weight: 700; }
+.panel .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.accuracy b { margin-right: .5rem; color: var(--ink); font-size: 1.5rem; }
+
+.panel h3 { font-size: 1.15rem; }
+.alerts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+.alerts li { display: flex; align-items: center; gap: .7rem; }
+.closing { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.room.room .closing p { flex: 1 1 20rem; color: var(--ink); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .shop { grid-template-columns: minmax(0, 1fr); gap: .8rem; padding: .8rem; }
+  .product { grid-template-columns: 4.5rem 1fr; align-items: center; }
+  .reviews, .panel .reviews, .alerts, .versus, .facts, .meters { grid-template-columns: minmax(0, 1fr); }
+  .room.room .reviews button, .reviews .result { min-height: 2.9rem; }
+  .room.room .primary { justify-self: stretch; }
+  .shop + .primary { position: sticky; bottom: .8rem; }
+}

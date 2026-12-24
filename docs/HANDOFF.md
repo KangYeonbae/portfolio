@@ -2,6 +2,15 @@
 
 새 항목은 맨 위에 `## 제목 (날짜)`로 적는다.
 
+## Review 방 다시 만듦 (2026-12-24, 로컬·커밋 안 함)
+
+- 사용자 승인: 끌어다 나누기는 Instagram 방과 겹쳐 "불만 리뷰 찾기"로 바꿈. 결론을 먼저 정하고 짬.
+- 흐름(`review-room.tsx`·css): 니트 리뷰 12개에서 불만 고르기 → 모델과 비교(모델은 비꼬는 말 1개를 일부러 놓침) → 막대로 10만 건까지, 80만 원 vs 1천 원 → 학습 자료 고르기 40%/86% → 결론 "리뷰 읽기는 작은 모델에게, 사람은 불만 고객에게".
+- 사진 `public/project-media/review-knit.webp`는 Codex Sol Low. Astryx는 쓰지 않음. 액자 그림과 같은 검정+연두.
+- "화장품 리뷰만"은 자료 근거가 없어 "한 카테고리 리뷰만"으로 바꿈(사용자 확인 전).
+- 확인: tsc·eslint·build, 헤드리스 크롬 1280·390(고르기·되돌리기·막대 키보드·다시·건너뛰기, 넘침 0, 버튼 44px 이상). 실제 휴대폰은 확인 안 함.
+- 다음: GA4 → BigQuery → Local Browser Agent(각 방 결론부터 계획하고 승인받기).
+
 ## Instagram 방 다시 만듦 (Astryx 사용) (2026-12-24, 로컬·커밋 안 함)
 
 - 사용자 결정: Instagram 방은 메타 디자인 시스템 Astryx로 만든다(새 UI 라이브러리 금지 규칙의 이 방만의 예외). 패키지 `@astryxdesign/core`·`@astryxdesign/theme-neutral`·`@stylexjs/stylex` 추가.
