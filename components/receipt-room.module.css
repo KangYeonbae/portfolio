@@ -36,6 +36,12 @@
 .title:focus { outline: none; }
 .title h2 { font-size: clamp(1.7rem, 3.8vw, 2.7rem); line-height: 1.2; letter-spacing: -.045em; text-wrap: balance; }
 
+/* The film fills the row, so the button sits beside the title to keep it in view. */
+.body[data-step="film"] { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-top: 1.2rem; }
+.body[data-step="film"] h1 { margin-bottom: .4rem; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.film { grid-column: 1 / -1; }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--edge); border-radius: 1rem; background: #03141c; }
+
 .desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); align-items: center; gap: clamp(1.2rem, 5vw, 4rem); min-height: 19rem; }
 .ledger { display: grid; gap: .3rem; padding-block: 1.2rem; border-block: 1px solid var(--edge); }
 .ledger span { color: var(--secondary); }
@@ -93,6 +99,8 @@
 .room.room .closing p { flex: 1 1 20rem; color: var(--ink); font-weight: 700; }
 
 @media (max-width: 760px) {
+  .body[data-step="film"] { grid-template-columns: minmax(0, 1fr); }
+  .body[data-step="film"] > .primary { order: 1; }
   .desk, .cases, .facts { grid-template-columns: minmax(0, 1fr); }
   .desk { min-height: 0; }
   .ledger { padding-block: .8rem; }

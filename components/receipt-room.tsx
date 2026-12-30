@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ProjectVideo } from "./project-video";
 import styles from "./receipt-room.module.css";
 
 // Invented shops and amounts. The split of work is the real one: AI picks the total, code compares it, people decide the rest.
@@ -42,7 +43,7 @@ const titles = {
   review: ["남은 2건만 봐 주세요", "코드가 맞다고 할 수 없는 지출만 사람에게 옵니다."],
   end: ["읽기는 AI, 비교는 코드, 애매한 것은 사람", "사람이 모든 영수증을 처음부터 맞춰 보지 않아도 됩니다."],
 };
-type Step = keyof typeof titles;
+type Step = "film" | keyof typeof titles;
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 
 function Slip({ receipt, dimmed = false }: { receipt: Receipt; dimmed?: boolean }) {
@@ -62,7 +63,7 @@ function Slip({ receipt, dimmed = false }: { receipt: Receipt; dimmed?: boolean 
 }
 
 export default function ReceiptRoom() {
-  const [step, setStep] = useState<Step>("hand");
+  const [step, setStep] = useState<Step>("film");
   const [turn, setTurn] = useState(0);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const [right, setRight] = useState(0);
@@ -72,7 +73,7 @@ export default function ReceiptRoom() {
   const [total, setTotal] = useState<number | null>(null);
   const [excluded, setExcluded] = useState<number[]>([]);
   const startedAt = useRef(0);
-  const shownKey = useRef("hand0");
+  const shownKey = useRef("film");
   const title = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
 
@@ -126,15 +127,26 @@ export default function ReceiptRoom() {
         <Link href="/projects/department-ai" prefetch={false}>프로젝트 자세히 보기 ↗</Link>
       </div>
     </header>
-    <div className={styles.body}>
-      <div>
-        <p className={styles.roomName}>영수증 확인 창구 · 지어낸 가게와 금액</p>
-        <h1 id="project-preview-title">부서 AI 업무 시스템</h1>
-      </div>
-      <div ref={title} tabIndex={-1} className={styles.title}>
-        <h2>{titles[step][0]}</h2>
-        <p>{titles[step][1]}</p>
-      </div>
+    <div className={styles.body} data-step={step}>
+      {step !== "film" && <>
+        <div>
+          <p className={styles.roomName}>영수증 확인 창구 · 지어낸 가게와 금액</p>
+          <h1 id="project-preview-title">부서 AI 업무 시스템</h1>
+        </div>
+        <div ref={title} tabIndex={-1} className={styles.title}>
+          <h2>{titles[step][0]}</h2>
+          <p>{titles[step][1]}</p>
+        </div>
+      </>}
+
+      {step === "film" && <>
+        <div>
+          <h1 id="project-preview-title">부서 AI 업무 시스템</h1>
+          <p>34초 소개 영상 · AI로 만든 캐릭터와 목소리</p>
+        </div>
+        <button type="button" className={styles.primary} onClick={() => setStep("hand")}>영수증 3건 직접 확인하기</button>
+        <div className={styles.film}><ProjectVideo src="/project-media/department-ai-talk.mp4" poster="/project-media/department-ai-talk.webp" autoPlayAfter={1500} /></div>
+      </>}
 
       {step === "hand" && <>
         <section className={styles.desk} aria-label={`${byHand.length}건 중 ${turn + 1}번째 지출`}>
