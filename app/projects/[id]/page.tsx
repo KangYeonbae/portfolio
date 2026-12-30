@@ -111,7 +111,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           {project.video ? <figure className={styles.productMedia}>
             <ProjectVideo src={project.video} poster={project.videoPoster ?? project.image} />
-            <figcaption><span>제품 실행 화면</span>{project.videoCaption}</figcaption>
+            <figcaption><span>{project.videoLabel ?? "제품 실행 화면"}</span>{project.videoCaption}</figcaption>
           </figure> : project.image ? <figure className={`${styles.productMedia} ${project.imageAspect === "portrait" ? styles.portrait : ""}`}>
             <div className={styles.imageFrame}><Image src={project.image} alt={`${project.title} ${project.imageCaption ?? "대표 제품 화면"}`} fill priority sizes="(max-width: 760px) 92vw, 860px" className={project.imageFit === "contain" ? styles.contain : undefined} /></div>
             <figcaption><span>{project.imageCaption ?? "대표 제품 화면"}</span>{project.title}</figcaption>

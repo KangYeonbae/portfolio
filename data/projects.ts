@@ -19,6 +19,7 @@ export type Project = {
   imageAspect?: "landscape" | "portrait" | "square";
   video?: string;
   videoPoster?: string;
+  videoLabel?: string;
   videoCaption?: string;
 };
 
@@ -44,6 +45,10 @@ export const projects: Project[] = [
     image: "/project-media/gallery-department-ai.webp",
     imageCaption: "영수증 확인 대표 이미지",
     imageFit: "contain",
+    video: "/project-media/department-ai-talk.mp4",
+    videoPoster: "/project-media/department-ai-talk.webp",
+    videoLabel: "소개 영상",
+    videoCaption: "영수증과 장부를 맞추는 일을 AI·코드·사람이 어떻게 나눠 맡는지 34초로 소개합니다. AI로 만든 캐릭터와 목소리입니다.",
     links: [
       { label: "참여형 AI 교육 자료", url: "/project-media/ai-education-workshop.html" },
       { label: "개발팀 AI 교육 자료", url: "/project-media/ai-education-developers.html" },
@@ -60,6 +65,9 @@ export const projects: Project[] = [
     role: "기획 · 개발 · AI / 단독 개발",
     tags: ["Laravel", "LLM Classification", "Meta Graph API", "GA4", "Search API"],
     status: "진행",
+    image: "/project-media/gallery-marketing-ops.webp",
+    imageCaption: "인플루언서 찾기 대표 이미지",
+    imageFit: "contain",
   },
   {
     id: "amazon-ads-agent",

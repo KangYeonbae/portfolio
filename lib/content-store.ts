@@ -125,6 +125,7 @@ function toProject(row: DbProject): Project {
     imageAspect: media?.imageAspect,
     video: media?.video,
     videoPoster: media?.videoPoster,
+    videoLabel: media?.videoLabel,
     videoCaption: media?.videoCaption,
   };
 }
