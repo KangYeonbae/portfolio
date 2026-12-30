@@ -10,8 +10,8 @@ import { projectCount, projects, type Project } from "@/data/projects";
 import styles from "./portfolio.module.css";
 
 export const metadata: Metadata = {
-  title: "강연배 포트폴리오 — AI Full-stack Engineer",
-  description: "사용자 문제부터 배포와 운영까지 연결하는 AI 풀스택 엔지니어 강연배의 포트폴리오",
+  title: "강연배 포트폴리오 — AI Product Engineer",
+  description: "사용자 문제부터 배포와 운영까지 연결하는 AI Product Engineer 강연배의 포트폴리오",
 };
 
 const featuredIds = ["byeoljari", "meetsub", "exam-forge", "amazon-ads-agent", "bid-master"] as const;
@@ -53,7 +53,7 @@ export default function PortfolioPage() {
 function CoverPage({ page }: { page: number }) {
   return <section className={`${styles.page} ${styles.cover}`}>
     <PageMark page={page} label="PORTFOLIO 2026" />
-    <div className={styles.coverIdentity}><span>KYB</span><div><strong>Kang YeonBae</strong><small>AI Full-stack Engineer</small></div></div>
+    <div className={styles.coverIdentity}><span>KYB</span><div><strong>Kang YeonBae</strong><small>AI Product Engineer</small></div></div>
     <div className={styles.coverBody}>
       <p className={styles.kicker}>PRODUCT · AI · BACKEND · CLOUD</p>
       <h1>사용자 문제에서<br /><em>운영되는 제품</em>까지.</h1>
@@ -64,7 +64,7 @@ function CoverPage({ page }: { page: number }) {
       <article><span>WORK</span><strong>{projects.filter((project) => project.category === "work").length}개 실무 프로젝트</strong><p>광고·커머스·교육 업무의 제품화</p></article>
       <article><span>RESULT</span><strong>40% · 99.9%</strong><p>CS 생산성 개선 · 리뷰 분류 AI 비용 절감</p></article>
     </div>
-    <div className={styles.coverLinks}><a href="mailto:dusqo7951@gmail.com">dusqo7951@gmail.com</a><a href="https://github.com/KangYeonbae">github.com/KangYeonbae</a><a href="https://kangyeonbae.com">kangyeonbae.com</a></div>
+    <div className={styles.coverLinks}><a href="mailto:dusqo7951@gmail.com">dusqo7951@gmail.com</a><a href="https://github.com/KangYeonbae">github.com/KangYeonbae</a><a href="https://portfolio-one-navy-s47ebs4dp8.vercel.app">웹 포트폴리오 ↗</a></div>
   </section>;
 }
 
@@ -185,5 +185,5 @@ function PageMark({ page, label }: { page: number; label: string }) {
 }
 
 function PageFooter({ page }: { page: number }) {
-  return <footer className={styles.pageFooter}><span>KANG YEONBAE · AI FULL-STACK ENGINEER</span><span>{String(page).padStart(2, "0")} / {String(TOTAL_PAGES).padStart(2, "0")}</span></footer>;
+  return <footer className={styles.pageFooter}><span>KANG YEONBAE · AI PRODUCT ENGINEER</span><span>{String(page).padStart(2, "0")} / {String(TOTAL_PAGES).padStart(2, "0")}</span></footer>;
 }

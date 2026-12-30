@@ -14,6 +14,7 @@ const DubbyRoom = dynamic(() => import("./dubby-room").then((module) => module.D
 const ByeoljariRoom = dynamic(() => import("./byeoljari-room").then((module) => module.ByeoljariRoom), { loading: RoomLoading });
 // Each modern-gallery project opens its own room.
 const customRooms = {
+  "department-ai": dynamic(() => import("./receipt-room"), { loading: RoomLoading }),
   "amazon-ads-agent": dynamic(() => import("./report-room"), { loading: RoomLoading }),
   "exam-forge": dynamic(() => import("./exam-room"), { loading: RoomLoading }),
   "snap-p": dynamic(() => import("./studio-room"), { loading: RoomLoading }),
@@ -77,6 +78,7 @@ function portfolioStory<const Id extends string>(id: Id, media: string) {
 // Same order as the walking route in modern-gallery-scene.tsx stops.
 const modernStories = [
   galleryStories[2],
+  portfolioStory("department-ai", "/project-media/gallery-department-ai.webp"),
   portfolioStory("ga4-validator", "/project-media/gallery-ga4-validator.webp"),
   {
     id: "local-browser-agent",
@@ -105,6 +107,7 @@ const featuredIds: string[] = ["byeoljari", "amazon-ads-agent", "voc-analyzer", 
 const modernFeatured = modernStories.map((story) => featuredIds.includes(story.id));
 
 const rooms = {
+  "department-ai": { theme: "control", name: "영수증 확인실" },
   "amazon-ads-agent": { theme: "control", name: "데이터 관제실", action: "리포트 검증 체험" },
   "bid-master": { theme: "dispatch", name: "물류 작업장" },
   byeoljari: { theme: "observatory", name: "별자리 관측실" },

@@ -17,6 +17,19 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { title: "AI를 여러 번 부르지 않기", detail: "호출을 늘려도 판정이 흔들린 시험 결과에 따라, 반복되는 줄은 재사용하고 새로운 줄만 AI에 맡기도록 재설계" },
       { title: "챗봇은 안내까지", detail: "고객 상담 챗봇은 가능한 대안만 안내하고, 일정 변경 같은 신청은 회원이 직접 하는 경계" },
       { title: "도입하지 않는 것도 결정", detail: "직접 비교한 뒤 오역이 많은 번역 모델과 정확도가 나아지지 않은 검색 방식은 제외" },
+      { title: "영수증은 AI가 읽고 코드가 비교", detail: "사람이 한 장씩 맞추던 영수증의 총액을 AI가 읽고, 장부와 같은지는 코드가 판정. 번지거나 겹쳐 애매한 것은 담당자에게 넘기는 구조" },
+    ],
+  },
+  "marketing-ops": {
+    designExplanation: "먼저 AI가 이름과 소개글을 읽고 업체를 걸러 냅니다. 남은 사람의 최근 글 20개는 코드가 팀의 기준으로 판정합니다. AI가 연락할 이유를 덧붙이면 그 문장이 원문에 있는지 코드가 다시 확인하고, 연락은 담당자가 정합니다.",
+    problem: "숫자만 보면 좋아 보이는 업체·협찬 계정이 섞여, 후보가 늘수록 담당자가 열어 볼 계정도 늘어나는 문제",
+    architecture: ["키워드 검색", "AI 업체 거르기", "코드 기준 판정", "AI 의견·원문 확인", "담당자 결정"],
+    signals: ["Creator filter", "Team rules", "Quote check", "Human decision"],
+    decisions: [
+      { title: "거르기는 AI, 판정은 코드", detail: "단어만으로 구분하기 어려운 업체와 개인은 AI가 가리고, 섭외 기준은 코드가 같은 규칙으로 판정" },
+      { title: "원문에 없는 근거는 빼기", detail: "AI가 인용한 문장을 게시물 원문과 대조해, 없으면 근거에서 빼고 '직접 확인'으로 표시" },
+      { title: "AI에게 더 많이 읽히지 않기", detail: "글마다 읽는 길이를 800자에서 2,200자로 늘리자 원문과 맞지 않는 인용이 0건에서 7건으로 늘어 800자를 유지" },
+      { title: "기준은 팀이 바꾸게", detail: "좋아요 수, 협찬 비율, 교육 단어 같은 판정 기준을 담당자가 화면에서 직접 수정" },
     ],
   },
   "amazon-ads-agent": {
@@ -24,7 +37,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     architecture: ["Amazon APIs", "Scheduled ingestion", "BigQuery", "Generator ↔ Verifier", "Artifact / Report"],
     signals: ["Idempotent ingestion", "Task retry", "Evidence check", "Human approval"],
     decisions: [
-      { title: "생성과 검수를 분리", detail: "작성 Agent와 데이터 근거를 재대조하는 검수 Agent의 별도 경계 구성" },
+      { title: "생성과 검수를 분리", detail: "문장 작성과 교정은 AI, 숫자 대조와 최종 검수는 코드가 담당하는 구조" },
       { title: "원본 데이터가 진실의 원천", detail: "LLM 결과 저장 전 BigQuery 집계값·출처 재검증으로 환각 전파 차단" },
       { title: "비동기 작업으로 운영", detail: "수집과 리포트 생성을 Cloud Tasks·스케줄러로 분리해 재시도와 장애 범위 통제" },
     ],

@@ -40,9 +40,10 @@ const rearNorthWall: View = { eye: [-4.4, 1.55, -4.35], target: [-4.4, 1.65, -7.
 const westSouthWall: View = { eye: [-6.85, 1.55, 3.0], target: [-9.96, 1.65, 3.0] };
 const southMidWall: View = { eye: [1.6, 1.55, 4.45], target: [1.6, 1.7, 7.45] };
 const northMidWall: View = { eye: [10.4, 1.55, -3.55], target: [10.4, 1.62, -7.46] };
+const northEntryWall: View = { eye: [1.6, 1.55, -4], target: [1.6, 1.62, -7.46] };
 
 // Ordered along the walking route so "next" never doubles back past other frames.
-const stops = [statueWall, southMidWall, southWall, northWall, northMidWall, lowerHall, eastWall, lowerSouthWall,
+const stops = [statueWall, northEntryWall, southMidWall, southWall, northWall, northMidWall, lowerHall, eastWall, lowerSouthWall,
   rearPartition, rearSouthWall, westSouthWall, westWall, rearNorthWall];
 
 // Same order as stops: frame i hangs at the target of stop i.
@@ -60,6 +61,7 @@ const frameSizes = new Map<View, { angle: number; width: number; maxHeight: numb
   [westSouthWall, { angle: Math.PI / 2, width: 2.8, maxHeight: 1.6 }],
   [southMidWall, { angle: Math.PI, width: 2.8, maxHeight: 1.6 }],
   [northMidWall, { angle: 0, width: 2.75, maxHeight: 1.55 }],
+  [northEntryWall, { angle: 0, width: 2.75, maxHeight: 1.55 }],
 ]);
 const frames: { center: Point; angle: number; width: number; maxHeight: number }[] =
   stops.map((stop) => ({ center: stop.target, ...frameSizes.get(stop)! }));

@@ -8,6 +8,12 @@
 # local secrets
 .env*
 !.env.example
+*.pem
+*.key
+
+# this computer's tool settings
+.vercel/
+.claude/settings.local.json
 
 # logs and system files
 *.log
@@ -24,3 +30,18 @@
 /*.png
 /*.jpg
 /*.pdf
+
+# temporary pages for looking at a room before the gallery opens it
+/app/*-preview/
+
+# video and voice test material (the work itself lives outside this repo, in ../github-test)
+# only the finished, web-ready video goes into public/project-media
+/github-test/
+/voice-clone/
+.hyperframes/
+.venv/
+__pycache__/
+*.wav
+*.pt
+*.pth
+*.safetensors

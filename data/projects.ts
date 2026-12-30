@@ -41,10 +41,25 @@ export const projects: Project[] = [
     role: "AI 디렉터 / 부서 협업",
     tags: ["AI Direction", "MCP", "Laravel", "LLM Workflow", "AI Education"],
     status: "진행",
+    image: "/project-media/gallery-department-ai.webp",
+    imageCaption: "영수증 확인 대표 이미지",
+    imageFit: "contain",
     links: [
       { label: "참여형 AI 교육 자료", url: "/project-media/ai-education-workshop.html" },
       { label: "개발팀 AI 교육 자료", url: "/project-media/ai-education-developers.html" },
     ],
+  },
+  {
+    id: "marketing-ops",
+    title: "마케팅 운영 시스템",
+    eyebrow: "Creator discovery & content operations",
+    period: "2026.10 — 현재",
+    category: "work",
+    summary:
+      "함께할 인플루언서를 찾고 거르는 일부터 블로그 제작, 검색 노출, 광고 성과까지 마케팅팀의 하루를 한곳에 모은 업무 사이트.",
+    role: "기획 · 개발 · AI / 단독 개발",
+    tags: ["Laravel", "LLM Classification", "Meta Graph API", "GA4", "Search API"],
+    status: "진행",
   },
   {
     id: "amazon-ads-agent",
@@ -53,7 +68,7 @@ export const projects: Project[] = [
     period: "2025.10 — 2026.05",
     category: "work",
     summary:
-      "SP-API와 Ads API 데이터를 매일 수집하고, 생성·검수 Agent가 근거 기반 광고 리포트와 차트를 만드는 자동화 시스템.",
+      "SP-API와 Ads API 데이터를 매일 수집하고, AI가 쓴 광고 리포트의 숫자를 코드가 원본과 대조하는 자동화 시스템.",
     role: "기획 · AI · Backend · Cloud / 단독 개발",
     tags: ["Google ADK", "Gemini", "BigQuery", "Cloud Tasks", "Amazon API"],
     status: "운영",
