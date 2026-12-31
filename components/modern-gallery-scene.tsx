@@ -315,7 +315,7 @@ function Gallery({ assets, images, names, featured, onOpen, onReady, ...navigati
   useEffect(() => {
     if (navigation.paused) return;
     invalidate();
-    // Nathan's idle pose continues at a reduced rate when there is no input.
+    // The visitor's idle pose continues at a reduced rate when there is no input.
     const idle = window.setInterval(invalidate, 66);
     return () => window.clearInterval(idle);
   }, [invalidate, navigation.paused]);

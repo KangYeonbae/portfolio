@@ -55,7 +55,7 @@ export function loadGalleryAssets(images: string[]) {
 
   const ready: Promise<GalleryAssets> = Promise.all([
     own(gltf.loadAsync("/project-media/modern-gallery.glb"), disposeModel),
-    own(gltf.loadAsync("/project-media/gallery-nathan.glb"), disposeModel),
+    own(gltf.loadAsync("/project-media/gallery-visitor.glb"), disposeModel),
     own(hdr.loadAsync("/project-media/gallery-daylight-1k.hdr"), disposeTexture),
     Promise.all(images.map((url) => own(artwork.loadAsync(url), disposeTexture))),
   ]).then(([building, walker, daylight, artworks]) => {
