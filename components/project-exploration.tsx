@@ -76,6 +76,11 @@ function portfolioStory<const Id extends string>(id: Id, media: string) {
   };
 }
 
+// Seconds in entrance-greeting: the pause after the first sentence, and the end of the second.
+const firstSentenceEnd = 3.64;
+const greetingEnd = 8.2;
+const greetedKey = "gallery-greeted";
+
 // Same order as the walking route in modern-gallery-scene.tsx stops.
 const modernStories = [
   galleryStories[2],
@@ -134,6 +139,11 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
   const [sceneReady, setSceneReady] = useState(false);
   const [sceneFailed, setSceneFailed] = useState(false);
   const [entered, setEntered] = useState(false);
+  // The spoken welcome in front of the doors: first visit only, and never with reduced motion.
+  const [greeting, setGreeting] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [secondLine, setSecondLine] = useState(false);
+  const welcome = useRef<HTMLVideoElement>(null);
   const [modernExhibit, setModernExhibit] = useState(0);
   const [exhibitRequest, setExhibitRequest] = useState<{ index: number } | null>(null);
   const [museumViewerOpen, setMuseumViewerOpen] = useState(false);
@@ -154,13 +164,47 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
   const onSceneReady = useCallback(() => setSceneReady(true), []);
   const scenePaused = roomOpen || !galleryVisible;
   // The doors stay shut until the 3D scene is ready, and give way to the still poster if it fails.
-  const doors = !modern || sceneFailed || entered ? null : sceneReady ? "opening" : "closed";
+  const doors = !modern || sceneFailed || entered ? null : sceneReady && !greeting ? "opening" : "closed";
 
   useEffect(() => {
-    if (!sceneReady) return;
+    if (!sceneReady || greeting) return;
     const timer = window.setTimeout(() => setEntered(true), 1900); // end of the door animation in experience.module.css
     return () => window.clearTimeout(timer);
-  }, [sceneReady]);
+  }, [sceneReady, greeting]);
+
+  useEffect(() => {
+    if (!modern || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { if (localStorage.getItem(greetedKey)) return; } catch { return; } // storage blocked: skip it rather than greet on every visit
+    const frame = requestAnimationFrame(() => setGreeting(true));
+    return () => cancelAnimationFrame(frame);
+  }, [modern]);
+
+  useEffect(() => {
+    const video = welcome.current;
+    if (!greeting || !video) return;
+    video.play().catch((error: DOMException) => {
+      if (error.name !== "NotAllowedError") return;
+      video.muted = true; // sound needs a click first, which a direct visit has not had
+      setMuted(true);
+      video.play().catch(() => {});
+    });
+  }, [greeting]);
+
+  // Once the gallery is ready, let the current sentence finish and then open the doors.
+  useEffect(() => {
+    const video = welcome.current;
+    if (!greeting || !sceneReady || !video) return;
+    const now = video.currentTime;
+    const wait = video.paused || video.readyState < 3 ? 0 : (now < firstSentenceEnd ? firstSentenceEnd : greetingEnd) - now;
+    const timer = window.setTimeout(endGreeting, Math.max(0, wait) * 1000);
+    return () => window.clearTimeout(timer);
+  }, [greeting, sceneReady]);
+
+  function endGreeting() {
+    welcome.current?.pause();
+    try { localStorage.setItem(greetedKey, "1"); } catch {}
+    setGreeting(false);
+  }
 
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -283,7 +327,22 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
             <div className={styles.entranceWall} />
             <div className={styles.entranceFrame}><span /><span /></div>
           </div>
-          {doors === "closed" && <div className={styles.galleryLoading} role="status">
+          {greeting && <>
+            <video ref={welcome} className={styles.welcome} playsInline preload="auto" aria-label="강연배의 인사 영상"
+              onTimeUpdate={(event) => setSecondLine(event.currentTarget.currentTime >= firstSentenceEnd)}>
+              <source src="/project-media/entrance-greeting.webm" type="video/webm" />
+              <source src="/project-media/entrance-greeting.mp4" type="video/mp4" />
+            </video>
+            <div className={styles.welcomeBar}>
+              <p>{secondLine ? "번거롭던 일들을 쉽게 풀어낸 이야기, 저와 함께 둘러보실까요~?" : "안녕하세요, AI 프로덕트 엔지니어 강연배입니다!!"}</p>
+              <div>
+                <button type="button" onClick={() => { const next = !muted; if (welcome.current) welcome.current.muted = next; setMuted(next); }}>{muted ? "소리 켜기" : "소리 끄기"}</button>
+                <button type="button" onClick={endGreeting}>바로 들어가기</button>
+              </div>
+              <small role="status">{sceneReady ? "곧 문이 열립니다" : "전시관을 불러오는 중"}</small>
+            </div>
+          </>}
+          {doors === "closed" && !greeting && <div className={styles.galleryLoading} role="status">
             <span className={styles.spinner} aria-hidden="true" />전시관을 불러오는 중
           </div>}
         </div>}
