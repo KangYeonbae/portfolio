@@ -301,6 +301,21 @@ export const projects: Project[] = [
     urlLabel: "Live site",
   },
   {
+    id: "portfolio-gallery",
+    title: "걸어 들어가는 포트폴리오",
+    eyebrow: "Explorable 3D portfolio",
+    period: "2026.08 — 현재",
+    category: "product",
+    summary:
+      "프로젝트 설명을 읽는 대신, 3D 전시관을 걸으며 작품마다 그 일을 직접 해 보는 포트폴리오. 지금 보고 계신 이 사이트입니다.",
+    role: "Product · Design · Frontend / 단독 개발",
+    tags: ["Next.js", "Three.js", "React Three Fiber", "TypeScript", "Blender", "TRELLIS", "Qwen3-TTS"],
+    status: "운영",
+    image: "/project-media/gallery-portfolio.webp",
+    imageCaption: "3D 전시관",
+    links: [{ label: "전시관 들어가기", url: "/explore" }],
+  },
+  {
     id: "sns-easyup",
     title: "SNS EasyUp",
     eyebrow: "AI social publishing",

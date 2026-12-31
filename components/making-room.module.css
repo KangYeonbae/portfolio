@@ -1,0 +1,92 @@
+/* Each scene fills the page; the words sit on a cream card to the right (below the picture on a phone). */
+.room {
+  --surface: #fffaf1;
+  --edge: #bfae97;
+  --accent: #7a4a1e;
+  --ink: #322920;
+  --secondary: #5d5042;
+  --card: 25rem;
+  --bar: 4.6rem;
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) var(--bar) / minmax(0, 1fr) var(--card);
+  min-height: max(100%, 42rem);
+  overflow: clip;
+  color: var(--ink);
+  background: #e9e4dc;
+  word-break: keep-all;
+}
+.room.room button, .room .toolbar a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem 1rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--surface); color: var(--ink); }
+.room.room button:hover, .room .toolbar a:hover { border-color: var(--accent); background: #fff; }
+.room.room .primary { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 700; }
+.room.room .primary:hover { background: #5f3814; }
+.room :focus-visible { outline-color: var(--accent); }
+.room.room p, .room h1, .room h2 { margin: 0; }
+
+.stage { position: absolute; inset: 0 0 var(--bar); display: grid; place-items: center; overflow: hidden; }
+/* The figure and the drawing stand in the free space beside the card */
+.room:is([data-scene="rooms"], [data-scene="talk"], [data-scene="model"], [data-scene="walk"]) .stage { right: calc(var(--card) + 1.5rem); }
+.room[data-scene="talk"] { background: #e8e8e8; }
+/* The dialog caps its pictures at 42svh for the older rooms */
+.room.room .stage img { max-height: none; background: none; }
+.room .list { width: min(58vw, 60rem); height: auto; margin-right: calc(var(--card) + 1.5rem); box-shadow: 0 24px 70px #32292055; }
+.room.room .space, .room.room .opened { height: 100%; object-fit: cover; }
+/* The sides fade out so the edge of the video never shows as a line on the grey */
+.talk { position: absolute; inset: 0 auto 0 50%; height: 100%; aspect-ratio: 762 / 1080; transform: translateX(-50%); mask-image: linear-gradient(to right, transparent 1%, #000 6%, #000 94%, transparent 99%); }
+.walk { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 4rem); width: 88%; }
+.room.room .wall button { display: grid; gap: .9rem; padding: 0; border: 0; background: none; font-weight: 700; }
+.room.room .wall img { width: 100%; height: auto; aspect-ratio: 1.9; object-fit: cover; border: clamp(7px, 1vw, 14px) solid #6b4527; box-shadow: 0 18px 40px #32292059; }
+.wall span { justify-self: center; padding: .4rem .9rem; border: 1px solid var(--edge); background: var(--surface); }
+.room.room .wall button:hover span { border-color: var(--accent); }
+.opened { animation: makingSpaceIn .6s ease both; }
+/* The list grows past the viewer and the gallery is behind it */
+.list { animation: makingListAway 1.5s 1.4s cubic-bezier(.6, 0, .8, .5) both; }
+.space { animation: makingSpaceIn 1.5s 1.7s ease both; }
+@keyframes makingListAway { 60% { opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes makingSpaceIn { from { opacity: 0; transform: scale(.86); } }
+@media (prefers-reduced-motion: reduce) {
+  .list { animation-name: makingFadeOut; }
+  .space, .opened { animation-name: makingFadeIn; }
+}
+@keyframes makingFadeOut { to { opacity: 0; } }
+@keyframes makingFadeIn { from { opacity: 0; } }
+
+.toolbar { position: relative; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .5rem; padding: 1rem 1.5rem; }
+.room .toolbar form { margin: 0; }
+.story { position: relative; grid-area: 2 / 2; align-self: center; display: grid; gap: .85rem; margin: 0 1.5rem 1rem 0; padding: 1.5rem; border-radius: 1rem; background: #fffaf1f2; box-shadow: 0 14px 44px #32292033; }
+.story h1 { color: var(--accent); font-size: 1rem; line-height: 1.4; letter-spacing: 0; }
+.story h2 { margin-top: -.55rem; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.2; letter-spacing: -.045em; }
+.story h2:focus { outline: none; }
+.room.room .story p { color: var(--secondary); line-height: 1.65; }
+.story dl { margin: 0; }
+.story dl div { padding-block: .55rem; border-top: 1px solid var(--edge); }
+.story dt { font-weight: 700; }
+.story dd { margin: 0; color: var(--secondary); line-height: 1.5; }
+.control { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.control label { display: flex; flex: 1 1 11rem; align-items: center; gap: .7rem; white-space: nowrap; }
+.control input { flex: 1; min-width: 0; height: 44px; accent-color: var(--accent); }
+
+.steps { position: relative; grid-column: 1 / -1; background: var(--surface); }
+.steps ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: 100%; margin: 0; padding: 0; list-style: none; }
+.room.room .steps button { display: grid; justify-content: start; align-content: center; justify-items: start; gap: 0; width: 100%; height: 100%; padding: .3rem 1.5rem; border: 0; border-top: 4px solid var(--edge); border-radius: 0; background: none; text-align: left; line-height: 1.45; color: var(--secondary); }
+.room.room .steps button:hover { border-color: var(--accent); }
+.room.room .steps button[aria-current] { border-color: var(--accent); color: var(--ink); }
+.room .steps button:focus-visible { outline-offset: -4px; }
+.steps span { font-size: .88rem; }
+.steps b { font-weight: 400; }
+.steps [aria-current] b { font-weight: 700; }
+
+@media (max-width: 860px) {
+  .room { --bar: 3.4rem; grid-template: auto 46svh auto var(--bar) / minmax(0, 1fr); min-height: 100%; }
+  .stage, .room:is([data-scene="rooms"], [data-scene="talk"], [data-scene="model"], [data-scene="walk"]) .stage { inset: 0 0 auto; height: calc(46svh + 4.9rem); }
+  .wall { padding-top: 3rem; }
+  .room .list { width: 88vw; margin: 3rem 0 0; }
+  .toolbar { padding: .7rem; }
+  .room .toolbar :is(button, a) { padding: .4rem .65rem; font-size: .9rem; }
+  .story { grid-area: 3 / 1; align-self: stretch; margin: 0; padding: 1.3rem 1.1rem 1.6rem; border-radius: 1.1rem 1.1rem 0 0; background: var(--surface); box-shadow: none; }
+  .steps { grid-row: 4; position: sticky; bottom: 0; }
+  .room.room .steps button { justify-content: center; justify-items: center; padding: .2rem; }
+  .steps b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .steps span { font-size: .85rem; white-space: nowrap; }
+}

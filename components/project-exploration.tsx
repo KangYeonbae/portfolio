@@ -25,6 +25,7 @@ const customRooms = {
   "text-to-sql": dynamic(() => import("./sql-room"), { loading: RoomLoading }),
   "instagram-insight": dynamic(() => import("./insta-room"), { loading: RoomLoading }),
   "review-classifier": dynamic(() => import("./review-room"), { loading: RoomLoading }),
+  "portfolio-gallery": dynamic(() => import("./making-room"), { loading: RoomLoading }),
   meetsub: dynamic(() => import("./meetsub-room"), { loading: RoomLoading }),
 };
 const museumPage = "https://hallwylskamuseet.se/en/visit-us/visit-at-your-own-pace/the-great-drawing-room/";
@@ -94,6 +95,7 @@ const modernStories = [
   galleryStories[0],
   galleryStories[3],
   portfolioStory("meetsub", "/project-media/gallery-meetsub.webp"),
+  portfolioStory("portfolio-gallery", "/project-media/gallery-portfolio.webp"),
   portfolioStory("snap-p", "/project-media/gallery-snap-p.jpg"),
   portfolioStory("exam-forge", "/project-media/gallery-exam-forge.webp"),
   portfolioStory("review-classifier", "/project-media/gallery-review-classifier.webp"),
@@ -102,8 +104,8 @@ const modernStories = [
 ] as const;
 const modernGalleryImages = modernStories.map((story) => story.media);
 const modernGalleryNames = modernStories.map((story) => story.name);
-// User's pick (11-30): these hang in large frames, the rest in smaller ones.
-const featuredIds: string[] = ["byeoljari", "amazon-ads-agent", "voc-analyzer", "review-classifier"];
+// User's pick (11-30, portfolio-gallery 12-31): these hang in large frames, the rest in smaller ones.
+const featuredIds: string[] = ["byeoljari", "amazon-ads-agent", "voc-analyzer", "review-classifier", "portfolio-gallery"];
 const modernFeatured = modernStories.map((story) => featuredIds.includes(story.id));
 
 const rooms = {
@@ -120,6 +122,7 @@ const rooms = {
   "ga4-validator": { theme: "control", name: "계측 점검실" },
   "text-to-sql": { theme: "control", name: "데이터 질문 창구" },
   "instagram-insight": { theme: "control", name: "댓글 분류대" },
+  "portfolio-gallery": { theme: "control", name: "전시관 제작 과정" },
   meetsub: { theme: "control", name: "영어 회의실" },
 } as const;
 
@@ -130,6 +133,7 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
   const [roomOpen, setRoomOpen] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const [sceneFailed, setSceneFailed] = useState(false);
+  const [entered, setEntered] = useState(false);
   const [modernExhibit, setModernExhibit] = useState(0);
   const [exhibitRequest, setExhibitRequest] = useState<{ index: number } | null>(null);
   const [museumViewerOpen, setMuseumViewerOpen] = useState(false);
@@ -149,8 +153,14 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
   const CustomRoom = modern ? customRooms[preview.id as keyof typeof customRooms] : undefined;
   const onSceneReady = useCallback(() => setSceneReady(true), []);
   const scenePaused = roomOpen || !galleryVisible;
-  // Not tied to "reduced": that starts true until the media query is read, which would flash a sharp poster.
-  const sceneLoading = !sceneReady && !sceneFailed;
+  // The doors stay shut until the 3D scene is ready, and give way to the still poster if it fails.
+  const doors = !modern || sceneFailed || entered ? null : sceneReady ? "opening" : "closed";
+
+  useEffect(() => {
+    if (!sceneReady) return;
+    const timer = window.setTimeout(() => setEntered(true), 1900); // end of the door animation in experience.module.css
+    return () => window.clearTimeout(timer);
+  }, [sceneReady]);
 
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -262,14 +272,20 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
     <div ref={stage} id="work" className={styles.galleryTrack} data-scene={scene}>
       <div ref={viewport} className={styles.galleryViewport} data-scene={scene}>
         {modern && (
-          <picture className={styles.galleryPoster} data-loading={sceneLoading}>
+          <picture className={styles.galleryPoster}>
             <source media="(max-aspect-ratio: 4/5)" srcSet="/project-media/modern-gallery-poster-portrait.webp" />
             <Image src="/project-media/modern-gallery-poster.webp" alt=""
               fill unoptimized loading="eager" fetchPriority="high" />
           </picture>
         )}
-        {!museum && sceneLoading && <div className={styles.galleryLoading} role="status">
-          <span className={styles.spinner} aria-hidden="true" />전시관을 불러오는 중
+        {doors && <div className={styles.entrance} data-doors={doors}>
+          <div className={styles.entranceStage} aria-hidden="true">
+            <div className={styles.entranceWall} />
+            <div className={styles.entranceFrame}><span /><span /></div>
+          </div>
+          {doors === "closed" && <div className={styles.galleryLoading} role="status">
+            <span className={styles.spinner} aria-hidden="true" />전시관을 불러오는 중
+          </div>}
         </div>}
         {museum ? (
           <div className={styles.museumPreview}>
@@ -277,7 +293,7 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
             {museumViewerOpen && <MuseumViewer active={active} reduced={reduced} />}
           </div>
         ) : (
-          <div className={styles.galleryCanvas} data-ready={sceneReady} aria-hidden="true">
+          <div className={styles.galleryCanvas} data-ready={sceneReady} data-doors={doors ?? undefined} aria-hidden="true">
             {!reduced && (
               <SceneBoundary onError={() => setSceneFailed(true)}>
                 <ModernScene images={modernGalleryImages} names={modernGalleryNames} featured={modernFeatured}
@@ -287,7 +303,7 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
             )}
           </div>
         )}
-        <div className={styles.galleryIntro}>
+        <div className={styles.galleryIntro} inert={doors !== null}>
           <h1>{museum ? "할빌 박물관" : "모던 갤러리"}</h1>
           {museum ? (
             <div className={styles.museumActions}>
@@ -304,12 +320,13 @@ export function ProjectExploration({ scene = "modern", children }: { scene?: "mu
         </div>
         {modern && <Link href="/projects" className={styles.galleryDirectoryLink}>전체 프로젝트 <span aria-hidden="true">↗</span></Link>}
         <button ref={marker} type="button" className={styles.galleryMarker} data-mounted={!reduced && sceneReady}
+          inert={doors !== null}
           aria-haspopup="dialog" onClick={() => openPreview(active)}>
           {(reduced || !sceneReady) && <Image src={exhibit.media} alt="" width={192} height={108} sizes="192px" />}
           <span>{exhibit.name}</span>
           <span className={styles.galleryOpen}>{modern ? "작품 보기" : "보기"} <span aria-hidden="true">↗</span></span>
         </button>
-        <nav className={styles.galleryControls} aria-label="전시관 이동">
+        <nav className={styles.galleryControls} aria-label="전시관 이동" inert={doors !== null}>
           <button type="button" disabled={active === 0} onClick={() => goToExhibit(active - 1)} aria-label="이전 프로젝트">←</button>
           <span>{active + 1} / {stories.length}</span>
           <button type="button" disabled={active === lastStop} onClick={() => goToExhibit(active + 1)} aria-label="다음 프로젝트">→</button>

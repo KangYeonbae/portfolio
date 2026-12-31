@@ -176,9 +176,44 @@
   height: max(27rem, calc(100svh - 5.25rem));
 }
 .galleryPoster { position: absolute; inset: 0; pointer-events: none; }
-.galleryPoster img { object-fit: cover; transition: filter .5s ease, transform .5s ease; }
-/* Blur the still poster while the 3D scene loads so it does not read as the live, clickable gallery */
-.galleryPoster[data-loading="true"] img { filter: blur(14px) brightness(.85); transform: scale(1.06); }
+.galleryPoster img { object-fit: cover; }
+/* Entrance: doors stay shut while the 3D scene loads, then open and the view moves through them into the live gallery. */
+.entrance { --side: 30%; --top: 13%; --base: 90%; position: absolute; inset: 0; z-index: 2; overflow: hidden; perspective: 1100px; }
+@media (max-aspect-ratio: 4/5) { .entrance { --side: 13%; --top: 20%; } }
+.entrance[data-doors="opening"] { pointer-events: none; }
+.entranceStage { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* The doorway is a real hole, so the gallery behind shows through it */
+.entranceWall {
+  position: absolute; inset: 0;
+  background: linear-gradient(#0000 var(--base), #6f5a45 var(--base), #a58a6d), radial-gradient(ellipse at 50% 35%, #fffaf0, #ddd2c2 85%);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--side) var(--top), calc(100% - var(--side)) var(--top), calc(100% - var(--side)) var(--base), var(--side) var(--base), var(--side) var(--top));
+}
+.entranceFrame { position: absolute; inset: var(--top) var(--side) calc(100% - var(--base)); transform-style: preserve-3d; outline: 12px solid #322920; }
+.entranceFrame span { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #4a3929, #654e39 45%, #4a3929); box-shadow: inset 0 0 0 1px #2a1f16, inset 0 0 0 22px #5a4432, inset 0 0 0 23px #33271c; }
+.entranceFrame span:first-child { left: 0; transform-origin: left; }
+.entranceFrame span:last-child { right: 0; transform-origin: right; }
+.entranceFrame span::after { content: ""; position: absolute; top: 40%; width: 6px; height: 22%; border-radius: 3px; background: linear-gradient(90deg, #f0d9a4, #a98345); }
+.entranceFrame span:first-child::after { right: 9px; }
+.entranceFrame span:last-child::after { left: 9px; }
+.entrance .galleryLoading { inset: 27% 0 auto; }
+/* The gallery controls appear once the visitor is inside */
+.galleryIntro, .galleryMarker, .galleryControls { transition: opacity .35s ease; }
+.entrance ~ :is(.galleryIntro, .galleryMarker, .galleryControls) { opacity: 0; }
+/* 1.9s in total: project-exploration.tsx removes the entrance after that */
+@media (prefers-reduced-motion: no-preference) {
+  .entrance[data-doors="opening"] .entranceStage { will-change: transform; animation: entranceWalkIn 1.15s .7s cubic-bezier(.6, 0, .75, .6) both; }
+  .entrance[data-doors="opening"] .entranceFrame span { animation: entranceDoor 1.1s .2s cubic-bezier(.45, 0, .3, 1) both; }
+  .entrance[data-doors="opening"] .entranceFrame span:last-child { --swing: -84deg; }
+  /* On the canvas, not its box: the renderer measures the box */
+  .galleryCanvas[data-doors="opening"] canvas { animation: entranceArrive 1.2s .7s cubic-bezier(.3, 0, .2, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrance[data-doors="opening"] { animation: entranceFade .5s .2s ease both; }
+}
+@keyframes entranceDoor { to { transform: rotateY(var(--swing, 84deg)); } }
+@keyframes entranceWalkIn { to { transform: translateZ(1000px); } }
+@keyframes entranceArrive { from { transform: scale(.86); } }
+@keyframes entranceFade { to { opacity: 0; } }
 .galleryLoading { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: .8rem; color: #fff; font-size: .92rem; font-weight: 600; text-shadow: 0 1px 8px #0008; pointer-events: none; }
 .spinner { width: 2.6rem; height: 2.6rem; border: 3px solid #ffffff4d; border-top-color: #fff; border-radius: 50%; animation: gallerySpin .8s linear infinite; }
 @keyframes gallerySpin { to { transform: rotate(360deg); } }
@@ -204,7 +239,7 @@
 }
 .galleryDirectoryLink {
   position: absolute;
-  z-index: 1;
+  z-index: 3; /* above the entrance doors: a way on while the gallery loads */
   top: 7%;
   right: 6%;
   display: inline-flex;

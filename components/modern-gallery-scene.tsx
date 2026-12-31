@@ -40,11 +40,12 @@ const rearNorthWall: View = { eye: [-4.4, 1.55, -4.35], target: [-4.4, 1.65, -7.
 const westSouthWall: View = { eye: [-6.85, 1.55, 3.0], target: [-9.96, 1.65, 3.0] };
 const southMidWall: View = { eye: [1.6, 1.55, 4.45], target: [1.6, 1.7, 7.45] };
 const northMidWall: View = { eye: [10.4, 1.55, -3.55], target: [10.4, 1.62, -7.46] };
+const betweenStairs: View = { eye: [13.1, -.58, 2.2], target: [10.2, -.3, -.3] };
 const northEntryWall: View = { eye: [1.6, 1.55, -4], target: [1.6, 1.62, -7.46] };
 
 // Ordered along the walking route so "next" never doubles back past other frames.
 const stops = [statueWall, northEntryWall, southMidWall, southWall, northWall, northMidWall, lowerHall, eastWall, lowerSouthWall,
-  rearPartition, rearSouthWall, westSouthWall, westWall, rearNorthWall];
+  betweenStairs, rearPartition, rearSouthWall, westSouthWall, westWall, rearNorthWall];
 
 // Same order as stops: frame i hangs at the target of stop i.
 const frameSizes = new Map<View, { angle: number; width: number; maxHeight: number }>([
@@ -54,6 +55,7 @@ const frameSizes = new Map<View, { angle: number; width: number; maxHeight: numb
   [lowerHall, { angle: 0, width: 2.7, maxHeight: 1.58 }],
   [eastWall, { angle: Math.PI, width: 2.45, maxHeight: 1.6 }],
   [lowerSouthWall, { angle: Math.PI, width: 2.45, maxHeight: 1.6 }],
+  [betweenStairs, { angle: Math.PI / 2, width: 3.1, maxHeight: 1.75 }],
   [rearPartition, { angle: -Math.PI / 2, width: 2.85, maxHeight: 1.62 }],
   [westWall, { angle: Math.PI / 2, width: 2.8, maxHeight: 1.6 }],
   [rearSouthWall, { angle: Math.PI, width: 2.85, maxHeight: 1.62 }],
@@ -307,10 +309,12 @@ function Gallery({ assets, images, names, featured, onOpen, onReady, ...navigati
     glassGeometries.forEach((geometry) => geometry.dispose());
   }, [sky, glassGeometries]);
 
-  useEffect(() => {
-    invalidate();
-    onReady();
-  }, [invalidate, onReady]);
+  // The first draw prepares every material and can hold the page for seconds: ready means it is over, so the doors open smoothly.
+  const drawn = useRef(0);
+  useFrame(() => {
+    drawn.current += 1;
+    if (drawn.current === 3) onReady();
+  });
 
   useEffect(() => {
     if (navigation.paused) return;
@@ -365,6 +369,7 @@ function Gallery({ assets, images, names, featured, onOpen, onReady, ...navigati
 export default function ModernGalleryScene(props: SceneProps) {
   const { images } = props;
   const [loaded, setLoaded] = useState<{ images: string[]; assets: GalleryAssets } | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     let active = true;
     let loading: ReturnType<typeof loadGalleryAssets> | undefined;
@@ -372,7 +377,10 @@ export default function ModernGalleryScene(props: SceneProps) {
       loading = loadGalleryAssets(images);
       void loading.ready.then((assets) => {
         if (active) setLoaded({ images, assets });
-      }).catch(() => loading?.dispose());
+      }).catch(() => {
+        loading?.dispose();
+        if (active) setFailed(true);
+      });
     }, 0);
     return () => {
       active = false;
@@ -381,6 +389,7 @@ export default function ModernGalleryScene(props: SceneProps) {
     };
   }, [images]);
 
+  if (failed) throw new Error("Gallery assets failed to load"); // SceneBoundary shows the still poster
   if (!loaded || loaded.images !== images) return null;
 
   return (

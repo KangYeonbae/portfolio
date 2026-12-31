@@ -172,6 +172,11 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
         </section>
 
+        {detail.techniques && <section className={`${styles.section} shell`}>
+          <SectionTitle eyebrow="TECHNIQUES" title="쓴 기술과 이유" description="무엇을 해결하려고 썼는지" />
+          <CompactCards items={detail.techniques} />
+        </section>}
+
         {detail.decisions.length > 0 && <section className={`${styles.section} shell`}>
           <SectionTitle eyebrow="ENGINEERING DECISIONS" title="핵심 기술 판단" description="검토한 제약과 최종 선택" />
           <div className={styles.decisionContext}><span>검토한 문제</span><p>{detail.problem}</p></div>

@@ -4,6 +4,7 @@ export type ProjectDetail = {
   signals: string[];
   decisions: { title: string; detail: string }[];
   designExplanation?: string;
+  techniques?: { title: string; detail: string }[];
 };
 
 export const projectDetails: Record<string, ProjectDetail> = {
@@ -180,6 +181,26 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { title: "TikZ 렌더러 격리", detail: "TeX 컴파일을 별도 API로 분리하고 서버 간 토큰으로 보호한 렌더 경계" },
       { title: "교육과정과 난이도를 조립 규칙으로", detail: "성취기준·문항 수·배점·난이도 분포를 데이터와 조립 규칙으로 구성" },
       { title: "편집에서 인쇄까지 한 화면에", detail: "시험지 편집·A4 자동 분할·PWA 설치를 연결한 무설치 출력 흐름" },
+    ],
+  },
+  "portfolio-gallery": {
+    techniques: [
+      { title: "Octree 충돌 검사", detail: "벽과 의자를 뚫고 지나가지 않도록, 공간을 나눠 두고 걷는 사람 주변의 면만 확인" },
+      { title: "A* 길 찾기", detail: "누른 곳까지 가구를 돌아가는 길을 약 0.5m 칸에서 찾고, 불필요하게 꺾이는 곳은 펴서 이동" },
+      { title: "카메라 충돌 처리", detail: "사람과 카메라 사이에 벽이 있으면 카메라를 앞으로 당기고, 벗어나면 천천히 복귀" },
+      { title: "필요할 때 불러오고 그리기", detail: "체험방은 누를 때 불러오고(dynamic import), 가만히 서 있을 때는 그리는 횟수를 줄임(demand rendering)" },
+      { title: "그림에서 3D 캐릭터까지", detail: "앞·옆·뒤 그림 → TRELLIS로 3D 모양 생성 → Blender로 표면 펼치기(UV)와 색 입히기 → 뼈대 연결(리깅) → GLB 0.74MB" },
+      { title: "말하는 캐릭터 영상", detail: "본인 목소리를 본뜬 Qwen3-TTS 음성, LivePortrait 표정, 한글 모음과 받침에 맞춘 입 모양을 결합" },
+    ],
+    designExplanation: "전시관에 들어가면 3D 공간과 액자 그림을 먼저 불러옵니다. 작품마다 있는 체험방은 액자를 눌렀을 때만 불러와서, 작품이 늘어도 입장은 무거워지지 않게 했습니다.",
+    problem: "보여 주고 싶은 것이 늘수록 글은 길어지고 화면은 무거워져, 정작 방문자가 작품까지 가지 못하는 문제",
+    architecture: ["입장", "3D 전시관 걷기", "액자 고르기", "체험방", "상세 설명"],
+    signals: ["Load on demand", "Keyboard & touch", "Reduced motion", "3D fallback"],
+    decisions: [
+      { title: "멋져도 느리면 쓰지 않기", detail: "입찰 작품을 픽셀 게임으로도 만들었지만 처음 여는 데 약 98초가 걸려 빼고, 가벼운 웹 화면으로 다시 만든 체험방을 사용" },
+      { title: "숫자가 아니라 결정으로 끝내기", detail: "구매 의도 비율만 보여 주고 끝나던 방을, 마케터가 다음 협찬과 답글을 정하는 장면까지 이어지도록 수정" },
+      { title: "방마다 다른 체험", detail: "영수증은 맞춰 보고, 상담은 전화를 받고, 댓글은 바구니에 나눠 담는 식으로 실제 업무의 모양을 그대로 사용" },
+      { title: "걷는 사람까지 3D로 제작", detail: "가져다 쓰던 3D 인물을 빼고, 그림에서 시작해 모양·색·뼈대까지 갖춘 캐릭터를 새로 제작. 전에 쓰던 파일은 1.8MB, 새 파일은 0.74MB" },
     ],
   },
   "sns-easyup": {

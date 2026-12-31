@@ -42,7 +42,7 @@ function createContactShadow() {
   return new CanvasTexture(canvas);
 }
 
-function createMotion(source: AnimationClip) {
+export function createMotion(source: AnimationClip) {
   const walk = source.clone();
   const idleTracks = walk.tracks.map((track) => {
     const interpolant = track.InterpolantFactoryMethodLinear(new Float32Array(track.getValueSize()));
